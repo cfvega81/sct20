@@ -1,0 +1,27 @@
+<template>
+    <h1 class="text-center">${title}</h1>
+    <div class="card card-fit-size">
+        <div class="card-body">
+            <div class="row custom-slickgrid-container full" id="grid-registro-pagos-cliente-container">
+                <aurelia-slickgrid grid-id="grid-registro-pagos-cliente"
+                    on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
+                    column-definitions.bind="grid.columnDefinitions" grid-options.bind="grid.options"
+                    dataset.bind="items">
+                </aurelia-slickgrid>
+            </div>
+        </div>
+        <div class="card-footer text-right">
+            <button class="btn btn-circle btn-primary float-left" click.delegate="registrarPago()">
+                <em class="fas fa-plus"></em>
+            </button>
+            <div class="do-center">
+                <h3>
+                    El saldo total a pagar es de: ${saldoTotal|currencyFormat}
+                </h3>
+            </div>
+            <button class="btn btn-circle btn-success" click.delegate="next()">
+                <em class="fas fa-arrow-right"></em>
+            </button>
+        </div>
+    </div>
+</template>

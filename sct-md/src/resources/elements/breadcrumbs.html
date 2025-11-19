@@ -1,0 +1,12 @@
+<template bindable="steps, currentStep">
+   <nav class="cfv-bc" if.bind="steps.length">
+      <ul>
+         <li class="${step.name == currentStep ? 'active' : ''}" repeat.for="step of steps">
+            <a>
+               <em class="fa${step.isBrand ? 'b' : 's'} fa-${step.icon}"></em>
+               <span if.bind="step.name == currentStep">${step.title}</span>
+            </a>
+         </li>
+      </ul>
+   </nav>
+</template>

@@ -1,0 +1,823 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+      <TypeScriptOutFile />
+    </PropertyGroup>
+
+    <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+      <TypeScriptOutFile />
+    </PropertyGroup>
+
+    <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      <TypeScriptOutFile />
+    </PropertyGroup>
+
+    <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      <TypeScriptOutFile />
+    </PropertyGroup>
+
+    <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|x86'">
+      <TypeScriptOutFile />
+    </PropertyGroup>
+
+    <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|x86'">
+      <TypeScriptOutFile />
+    </PropertyGroup>
+
+    <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">
+      <TypeScriptOutFile />
+    </PropertyGroup>
+
+    <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">
+      <TypeScriptOutFile />
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <TargetFramework>netcoreapp3.1</TargetFramework>
+        <Platforms>AnyCPU;x64;x86;ARM64</Platforms>
+        <UserSecretsId>d1533c50-64da-4fb3-9fd6-348a87fd80eb</UserSecretsId>
+        <GenerateDocumentationFile>True</GenerateDocumentationFile>
+        <ProduceReferenceAssembly>False</ProduceReferenceAssembly>
+        <PlatformTarget>AnyCPU</PlatformTarget>
+        <StartupObject>SCT.MS.Program</StartupObject>
+  </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+      <PlatformTarget>AnyCPU</PlatformTarget>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">
+      <PlatformTarget>ARM64</PlatformTarget>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x86'">
+      <PlatformTarget>x86</PlatformTarget>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      <DefineConstants>DEBUG;TRACE</DefineConstants>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <Compile Remove="resources\layouts\porte\import\v2_0 - Copy\**" />
+      <Compile Remove="wwwroot\css\**" />
+      <Compile Remove="wwwroot\js\**" />
+      <Content Remove="resources\layouts\porte\import\v2_0 - Copy\**" />
+      <Content Remove="wwwroot\css\**" />
+      <Content Remove="wwwroot\js\**" />
+      <EmbeddedResource Remove="resources\layouts\porte\import\v2_0 - Copy\**" />
+      <EmbeddedResource Remove="wwwroot\css\**" />
+      <EmbeddedResource Remove="wwwroot\js\**" />
+      <None Remove="resources\layouts\porte\import\v2_0 - Copy\**" />
+      <None Remove="wwwroot\css\**" />
+      <None Remove="wwwroot\js\**" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Content Remove="appsettings.development.json" />
+      <Content Remove="nlog.Release.config" />
+      <Content Remove="web.Release.config" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Remove="resources\certificados\00001000000703547197.cer" />
+      <None Remove="resources\certificados\00001000000703547197.key" />
+      <None Remove="resources\cfdi\v4.0\CartaPorte30.xslt" />
+      <None Remove="resources\cfdi\v4.0\CartaPorte31.xslt" />
+      <None Remove="resources\cfdi\v4.0\nomina12.xslt" />
+      <None Remove="resources\layouts\cfdi-liquidacion.frx" />
+      <None Remove="resources\layouts\contrarecibo-full.frx" />
+      <None Remove="resources\layouts\documents\cfdi.xml" />
+      <None Remove="resources\layouts\liquidacion.frx" />
+      <None Remove="resources\layouts\pago.frx" />
+      <None Remove="resources\layouts\poliza-cheque.frx" />
+      <None Remove="resources\layouts\poliza-transferencia.frx" />
+      <None Remove="resources\layouts\porte\import\v3_1\autotransport.xml" />
+      <None Remove="resources\layouts\porte\import\v3_1\cities.xml" />
+      <None Remove="resources\layouts\porte\import\v3_1\colonies.xml" />
+      <None Remove="resources\layouts\porte\import\v3_1\locations.xml" />
+      <None Remove="resources\layouts\porte\import\v3_1\packing_types.xml" />
+      <None Remove="resources\layouts\porte\import\v3_1\permission_types.xml" />
+      <None Remove="resources\layouts\porte\import\v3_1\products.xml" />
+      <None Remove="resources\layouts\porte\import\v3_1\trailer_types.xml" />
+      <None Remove="resources\layouts\porte\import\v3_1\transport.xml" />
+      <None Remove="resources\layouts\porte\import\v3_1\weight_units.xml" />
+      <None Remove="resources\layouts\porte\import\v3_0\autotransport.xml" />
+      <None Remove="resources\layouts\porte\import\v3_0\cities.xml" />
+      <None Remove="resources\layouts\porte\import\v3_0\colonies.xml" />
+      <None Remove="resources\layouts\porte\import\v3_0\locations.xml" />
+      <None Remove="resources\layouts\porte\import\v3_0\packing_types.xml" />
+      <None Remove="resources\layouts\porte\import\v3_0\permission_types.xml" />
+      <None Remove="resources\layouts\porte\import\v3_0\products.xml" />
+      <None Remove="resources\layouts\porte\import\v3_0\trailer_types.xml" />
+      <None Remove="resources\layouts\porte\import\v3_0\transport.xml" />
+      <None Remove="resources\layouts\porte\import\v3_0\weight_units.xml" />
+      <None Remove="resources\layouts\rep-ingresos-manejo-cuenta.frx" />
+      <None Remove="resources\layouts\socios-deudores.frx" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <_WebToolingArtifacts Remove="Properties\PublishProfiles\iis_local.pubxml" />
+      <_WebToolingArtifacts Remove="Properties\PublishProfiles\local.pubxml" />
+      <_WebToolingArtifacts Remove="Properties\PublishProfiles\sct20.pubxml" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Content Include="resources\certificados\00001000000703547197.cer">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\certificados\00001000000703547197.key">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\cfdi\v3.3\cadenaoriginal_3_3.xslt">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\cfdi\v3.3\cadenaoriginal_TFD_1_1.xslt">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\cfdi\v3.3\CartaPorte.xslt">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\cfdi\v3.3\Pagos10.xslt">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\cfdi\v4.0\cadenaoriginal_4_0.xslt">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\cfdi\v4.0\cadenaoriginal_TFD_1_1.xslt">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\cfdi\v4.0\CartaPorte20.xslt">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+        <Content Include="resources\cfdi\v4.0\CartaPorte30.xslt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>            
+        </Content>
+        <Content Include="resources\cfdi\v4.0\CartaPorte31.xslt">
+          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="resources\cfdi\v4.0\nomina12.xslt">
+          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+      <Content Include="resources\cfdi\v4.0\Pagos20_cadenaoriginal.xslt">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\data-backup.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\contrarecibo-full.frx">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\cfdi-liquidacion.frx">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\liquidacion.frx">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\documents\cfdi.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\pago.frx">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\cfdi.frx">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\contrarecibo.frx">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\cuota.frx">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\documents\carta-coordinado.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v33\cfdi_uses.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v33\countries.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v33\currencies.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v33\factor_types.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v33\paid_methods.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v33\paid_ways.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v33\postal_codes.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v33\products.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v33\quotes.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v33\relation_types.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v33\taxes.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v33\tax_regimes.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v33\units.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v33\voucher_types.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v40\cfdi_uses.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v40\countries.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v40\currencies.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v40\factor_types.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v40\paid_methods.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v40\paid_ways.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v40\postal_codes.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v40\products.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v40\quotes.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v40\relation_types.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v40\taxes.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v40\tax_regimes.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v40\units.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\fe\v40\voucher_types.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\loads\import\catalogs.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\poliza-cheque.frx">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\poliza-transferencia.frx">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v2_0\autotransport.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v2_0\cities.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v2_0\colonies.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v2_0\locations.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v2_0\packing_types.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v2_0\permission_types.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v2_0\products.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v2_0\trailer_types.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v2_0\transport.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v2_0\weight_units.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_1\autotransport.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_1\cities.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_1\colonies.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_1\locations.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_1\packing_types.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_1\permission_types.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_1\products.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_1\trailer_types.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_1\transport.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_1\weight_units.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_0\autotransport.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_0\cities.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_0\colonies.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_0\locations.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_0\packing_types.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_0\permission_types.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_0\products.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_0\trailer_types.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_0\transport.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\porte\import\v3_0\weight_units.xml">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\rep-ingresos-manejo-cuenta.frx">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="resources\layouts\socios-deudores.frx">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="tempFiles\no_borrar.txt" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Extensions.ApiDescription.Client" Version="7.0.2">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="3.1.10" />
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+        <PackageReference Include="NLog.Web.AspNetCore" Version="4.14.0" />
+        <PackageReference Include="NSwag.ApiDescription.Client" Version="13.18.2">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+        <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="6.5.0" />
+        <PackageReference Include="System.ServiceModel.Duplex" Version="4.7.*" />
+        <PackageReference Include="System.ServiceModel.Http" Version="4.7.*" />
+        <PackageReference Include="System.ServiceModel.NetTcp" Version="4.7.*" />
+        <PackageReference Include="System.ServiceModel.Security" Version="4.7.*" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\SCT.Common\SCT.Common.csproj" />
+      <ProjectReference Include="..\SCT.Logic\SCT.Logic.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Content\" />
+      <Folder Include="wwwroot\img\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Include="appsettings.development.json">
+        <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      </None>
+      <None Include="nlog.Release.config" />
+      <None Include="web.Release.config">
+        <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      </None>
+    </ItemGroup>
+
+    <ItemGroup>
+      <OpenApiReference Include="..\openApi\alianza.json" CodeGenerator="NSwagCSharp" Namespace="SCT.Alianza.Services" ClassName="AlianzaServices" Link="OpenAPIs\alianza.json" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Update="Properties\Resources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>Resources.resx</DependentUpon>
+      </Compile>
+    </ItemGroup>
+
+    <ItemGroup>
+      <EmbeddedResource Update="Properties\Resources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Update="plugins\bearer\qgenericbearer.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\d3dcompiler_47.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\Html2Pdf.exe">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\HTMLConverter.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\HTMLConverterJava.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\iconengines\qsvgicon.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\imageformats\qgif.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\imageformats\qicns.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\imageformats\qico.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\imageformats\qjpeg.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\imageformats\qsvg.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\imageformats\qtga.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\imageformats\qtiff.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\imageformats\qwbmp.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\imageformats\qwebp.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\libEGL.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\libGLESV2.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\LICENSE">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\opengl32sw.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\platforms\qwindows.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\position\qtposition_geoclue.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\position\qtposition_positionpoll.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\position\qtposition_serialnmea.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\position\qtposition_winrt.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\printsupport\windowsprintersupport.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\Qt5Core.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\Qt5Gui.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\Qt5Network.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\Qt5Positioning.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\Qt5PrintSupport.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\Qt5Qml.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\Qt5QmlModels.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\Qt5Quick.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\Qt5QuickWidgets.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\Qt5SerialPort.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\Qt5Svg.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\Qt5WebChannel.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\Qt5WebEngineCore.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\Qt5WebEngineWidgets.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\Qt5Widgets.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\QtWebEngineProcess.exe">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\resources\icudtl.dat">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\resources\qtwebengine_devtools_resources.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\resources\qtwebengine_resources.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\resources\qtwebengine_resources_100p.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\resources\qtwebengine_resources_200p.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\styles\qwindowsvistastyle.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\am.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\ar.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\bg.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\bn.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\ca.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\cs.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\da.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\de.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\el.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\en-GB.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\en-US.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\es-419.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\es.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\et.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\fa.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\fi.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\fil.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\fr.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\gu.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\he.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\hi.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\hr.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\hu.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\id.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\it.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\ja.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\kn.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\ko.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\lt.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\lv.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\ml.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\mr.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\ms.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\nb.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\nl.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\pl.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\pt-BR.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\pt-PT.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\ro.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\ru.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\sk.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\sl.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\sr.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\sv.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\sw.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\ta.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\te.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\th.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\tr.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\uk.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\vi.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\zh-CN.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qtwebengine_locales\zh-TW.pak">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_ar.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_bg.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_ca.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_cs.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_da.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_de.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_en.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_es.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_fi.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_fr.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_gd.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_he.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_hu.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_it.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_ja.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_ko.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_lv.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_pl.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_ru.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_sk.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_uk.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\translations\qt_zh_TW.qm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\vcredist_x64.exe">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="plugins\vc_redist.x64.exe">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+    </ItemGroup>
+
+    <ProjectExtensions><VisualStudio><UserProperties appsettings_1json__JsonSchema="" /></VisualStudio></ProjectExtensions>
+
+</Project>

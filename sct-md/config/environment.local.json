@@ -1,0 +1,60 @@
+{
+   "debug": true,
+   "testing": true,
+   "environment": "local",
+   "enableLocalStorage": true,
+   "appTitle": "Alianza 2.0",
+   "version": "2.0.26.05",
+   "apis": {
+      "auth": "stage",
+      "dash": "stage",
+      "employee": "stage",
+      "settings": "stage",
+      "logger": "stage",
+      "fe": "stage",
+      "comprobantes": "stage",
+      "cliente": "stage",
+      "socio": "stage",
+      "camion": "stage",
+      "banco": "stage",
+      "permiso": "stage",
+      "viajes": "stage",
+      "cuota": "stage",
+      "printer": "stage",
+      "caja": "stage",
+      "liquidaciones": "stage",
+      "importador": "stage",
+      "reportes": "stage"
+   },
+   "paths": {
+      "img": "img",
+      "base": "/",
+      "port": 82
+   },
+   "lang": {
+      "dataTable": {
+         "decimal": ".",
+         "emptyTable": "No hay datos para mostrar",
+         "info": "Mostrando _START_ - _END_ / _TOTAL_",
+         "infoEmpty": "Mostrando 0 - 0 / 0",
+         "infoFiltered": "(filtrados de _MAX_)",
+         "infoPostFix": "",
+         "thousands": ",",
+         "lengthMenu": "Mostrar _MENU_ registros",
+         "loadingRecords": "Cargando...",
+         "processing": "Procesando...",
+         "search": "Buscar:",
+         "zeroRecords": "Sin coincidencias",
+         "paginate": {
+            "first": "Primera",
+            "last": "Ultima",
+            "next": "Siguiente",
+            "previous": "Anterior"
+         },
+         "aria": {
+            "sortAscending": ": ordenamiento ascendente",
+            "sortDescending": ": ordenamiento descendiente"
+         }
+      }
+   }
+}

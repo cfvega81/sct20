@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_ClaveProdServ" ver="3.3" table="fe_catalogs" type="cfdi" stype="pro" column="data" start="6" end="52518" pre-delete="true">
+        <data name="c_ClaveProdServ" column="A" property="code" type="string" />
+        <data name="Descripción" column="B" property="name" type="string" />
+        <data name="Incluir IVA trasladado" column="C" property="iva" type="string" />
+        <data name="Incluir IEPS trasladado" column="D" property="ieps" type="string" />
+        <data name="Palabras similares" column="I" property="sinonyms" type="string" />
+    </import-fe>
+</imports>

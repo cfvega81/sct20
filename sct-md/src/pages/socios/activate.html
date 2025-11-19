@@ -1,0 +1,67 @@
+<template>
+   <ux-dialog>
+      <ux-dialog-header>
+         Activar socio
+      </ux-dialog-header>
+      <ux-dialog-body>
+         <form class="user">
+            <div class="form-group row">
+               <div class="mb-3 col-12 col-sm-12 col-md-6 col-lg-4 col-xl-5" as-element="input-e" prop-name="nombre" model.bind="info" model-error.bind="errors" is-read-only.bind="true"
+                  label="Nombre(s)">
+               </div>
+               <div class="mb-3 col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3_5" as-element="input-e" prop-name="aPaterno" model.bind="info" model-error.bind="errors" is-read-only.bind="true"
+                  label="Apellido paterno">
+               </div>
+               <div class="mb-3 col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3_5" as-element="input-e" prop-name="aMaterno" model.bind="info" model-error.bind="errors" is-read-only.bind="true"
+                  label="Apellido materno">
+               </div>
+               <div class="mb-3 col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4" as-element="input-e" prop-name="fechaNacimiento" model.bind="info" model-error.bind="errors" is-read-only.bind="true"
+                  label="Fecha de Nacimiento" type="date">
+               </div>
+               <div class="mb-3 col-12 col-sm-12 col-md-12 col-lg-8 col-xl-8" as-element="input-e" prop-name="razonSocial" model.bind="info" model-error.bind="errors" is-read-only.bind="true"
+                  label="Razón social">
+               </div>
+               <div class="mb-3 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-3" as-element="input-e" prop-name="rfc" model.bind="info" model-error.bind="errors" is-read-only.bind="true" label="R.F.C"
+                  maxlength="13">
+               </div>
+               <div class="mb-3 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-3" as-element="input-e" prop-name="cuentaContable" model.bind="info" model-error.bind="errors" is-read-only.bind="true"
+                  label="Cuenta contable" maxlength="6">
+               </div>
+               <div class="mb-3 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-3" as-element="input-e" prop-name="telefono" model.bind="info" model-error.bind="errors" is-read-only.bind="true"
+                  label="Telefono" maxlength="10">
+               </div>
+               <div class="mb-3 col-12 col-sm-6 col-md-4 col-lg-3 col-xl-3" as-element="input-e" prop-name="movil" model.bind="info" model-error.bind="errors" is-read-only.bind="true" label="Celular"
+                  maxlength="10">
+               </div>
+               <div class="mb-3 col-12 col-sm-12 col-md-8 col-lg-4 col-xl-4" as-element="input-e" prop-name="eMail" model.bind="info" model-error.bind="errors" is-read-only.bind="true"
+                  label="Correo electrónico">
+               </div>
+               <div class="mb-3 col-12 col-sm-12 col-md-12 col-lg-8 col-xl-8" as-element="input-e" prop-name="calle" model.bind="info" model-error.bind="errors" is-read-only.bind="true" label="Calle">
+               </div>
+               <div class="mb-3 col-12 col-sm-4 col-md-4 col-lg-2_5 col-xl-2" as-element="input-e" prop-name="noExterior" model.bind="info" model-error.bind="errors" is-read-only.bind="true"
+                  label="N° exterior">
+               </div>
+               <div class="mb-3 col-12 col-sm-4 col-md-4 col-lg-2_5 col-xl-2" as-element="input-e" prop-name="noInterior" model.bind="info" model-error.bind="errors" is-read-only.bind="true"
+                  label="N° interior">
+               </div>
+               <div class="mb-3 col-12 col-sm-4 col-md-4 col-lg-2_5 col-xl-2" as-element="input-e" prop-name="cp" model.bind="info" model-error.bind="errors" is-read-only.bind="true"
+                  label="Código postal" maxlength="10">
+               </div>
+               <div class="mb-3 col-12 col-sm-6 col-md-6 col-lg-4_5 col-xl-6" as-element="input-e" prop-name="colonia" model.bind="info" model-error.bind="errors" is-read-only.bind="true"
+                  label="Colónia">
+               </div>
+               <div class="mb-3 col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4" as-element="input-e" prop-name="ciudad" model.bind="info" model-error.bind="errors" is-read-only.bind="true" label="Ciudad">
+               </div>
+               <div class="mb-3 col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4" as-element="input-e" prop-name="estado" model.bind="info" model-error.bind="errors" is-read-only.bind="true" label="Estado">
+               </div>
+               <div class="mb-3 col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4" as-element="input-e" prop-name="pais" model.bind="info" model-error.bind="errors" is-read-only.bind="true" label="País">
+               </div>
+            </div>
+         </form>
+      </ux-dialog-body>
+      <ux-dialog-footer>
+         <button class="btn" click.trigger="dc.cancel()">Cancelar</button>
+         <button class="btn btn-success" click.trigger="dc.ok()">Activar</button>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

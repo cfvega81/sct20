@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_Colonia_1" table="fe_catalogs" ver="2.0" type="port" stype="colo" column="data" start="6" end="60105" pre-delete="true">
+        <data name="c_Colonia" column="A" property="code" type="string" />
+        <data name="c_CodigoPostal" column="B" property="postalCode" type="string" />
+        <data name="Nombre del asentamiento" column="C" property="name" type="string" />
+    </import-fe>
+    <import-fe tab="c_Colonia_2" table="fe_catalogs" ver="2.0" type="port" stype="colo" column="data" start="6" end="60105" pre-delete="false">
+        <data name="c_Colonia" column="A" property="code" type="string" />
+        <data name="c_CodigoPostal" column="B" property="postalCode" type="string" />
+        <data name="Nombre del asentamiento" column="C" property="name" type="string" />
+    </import-fe>
+    <import-fe tab="c_Colonia_3" table="fe_catalogs" ver="2.0" type="port" stype="colo" column="data" start="6" end="25171" pre-delete="false">
+        <data name="c_Colonia" column="A" property="code" type="string" />
+        <data name="c_CodigoPostal" column="B" property="postalCode" type="string" />
+        <data name="Nombre del asentamiento" column="C" property="name" type="string" />
+    </import-fe>
+</imports>

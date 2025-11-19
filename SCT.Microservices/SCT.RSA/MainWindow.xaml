@@ -1,0 +1,30 @@
+﻿<Window x:Class="SCT.RSA.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SCT.RSA"
+        mc:Ignorable="d"
+        FontSize="14"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Label>Archivo Key:</Label>
+        <TextBox Grid.Column="1"  IsEnabled="False" Margin="3" Text="{Binding KeyPath, UpdateSourceTrigger=PropertyChanged}"></TextBox>
+        <Button Grid.Column="2" Margin="3" Command="{Binding SearchFile}" CommandParameter="{Binding}">Buscar...</Button>
+        <Label Grid.Row="1">Contraseña:</Label>
+        <TextBox Grid.Row="1" Grid.Column="1" Margin="3" Text="{Binding KeyPass, UpdateSourceTrigger=PropertyChanged}"></TextBox>
+        <Button Grid.Row="2" Grid.Column="1" Margin="3" Command="{Binding ValidatePrivateKey}" CommandParameter="{Binding}">Validar...</Button>
+    </Grid>
+</Window>

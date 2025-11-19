@@ -1,0 +1,14 @@
+<template>
+    <ux-dialog class="small">
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            ${message}
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn btn-danger" click.trigger="dc.cancel()">No</button>
+            <button class="btn btn-success" click.trigger="dc.ok()">Si</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

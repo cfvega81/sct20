@@ -1,0 +1,37 @@
+<template>
+    <require from="./datos-cfdi"></require>
+    <require from="./verificar"></require>
+    <require from="./finalizar"></require>
+    <ux-dialog>
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body style="width: 92vw;">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card shadow mb-4">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-1">
+                                    <button class="btn btn-circle" if.bind="flow.history.length"
+                                        click.trigger="flow.back()">
+                                        <em class="fas fa-arrow-left"></em>
+                                    </button>
+                                </div>
+                                <div class="col-10 breadcrumbs-paneler">
+                                    <div class="col-12 breadcrumbs-panels">
+                                        <div class="breadcrumbs-panel first" as-element="datos-cfdi"></div>
+                                        <div class="breadcrumbs-panel" as-element="verificar"></div>
+                                        <div class="breadcrumbs-panel" as-element="finalizar"></div>
+                                    </div>
+                                </div>
+                                <div class="col-1">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ux-dialog-body>
+    </ux-dialog>
+</template>

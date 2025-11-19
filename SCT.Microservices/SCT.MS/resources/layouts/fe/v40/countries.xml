@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_Pais" ver="4.0" table="fe_catalogs" type="cfdi" stype="pai" column="data" start="6" end="255" pre-delete="true">
+        <data name="c_Pais" column="A" property="code" type="string" />
+        <data name="Descripción" column="B" property="name" type="string" />
+        <data name="Formato de código postal" column="C" property="postalCode" type="string" />
+        <data name="Formato de Registro de Identidad Tributaria" column="D" property="identity" type="string" />
+    </import-fe>
+    <import-fe tab="c_Estado" ver="4.0" table="fe_catalogs" type="cfdi" stype="est" column="data" start="6" end="101" pre-delete="true">
+        <data name="c_Estado" column="A" property="code" type="string" />
+        <data name="c_Pais" column="B" property="parent_code" type="string" />
+        <data name="Nombre del estado" column="c" property="name" type="string" />
+    </import-fe>
+    <import-fe tab="C_Municipio" ver="4.0" table="fe_catalogs" type="cfdi" stype="mun" column="data" start="6" end="2469" pre-delete="true">
+        <data name="c_Municipio" column="A" property="code" type="string" />
+        <data name="c_Estado" column="B" property="parent_code" type="string" />
+        <data name="Descripción" column="c" property="name" type="string" />
+    </import-fe>
+    <import-fe tab="C_Localidad" ver="4.0" table="fe_catalogs" type="cfdi" stype="loc" column="data" start="6" end="670" pre-delete="true">
+        <data name="c_Localidad" column="A" property="code" type="string" />
+        <data name="c_Estado" column="B" property="parent_code" type="string" />
+        <data name="Descripción" column="c" property="name" type="string" />
+    </import-fe>
+</imports>

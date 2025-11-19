@@ -1,0 +1,109 @@
+<template>
+   <div class="card shadow mb-4">
+      <div class="card-header py-3">
+         <h6 class="m-0">
+            <span class="font-weight-bold text-primary" if.bind="showODT">Ordenes de viajes</span>
+            <span class="font-weight-bold text-primary" if.bind="!showODT">Contrarecibos de viajes</span>
+            <ul class="cfv-btn-gpo">
+               <!-- <li class="info">
+                  <a click.trigger="cambiarVista()" data-bs-toggle="tooltip" data-bs-placement="top"
+                     title="Cambiar vista">
+                     <em class="fas fa-retweet"></em>
+                  </a>
+               </li> -->
+               <li class="warning">
+                  <a click.trigger="verOdts()" data-bs-toggle="tooltip" data-bs-placement="top" title="Ver detalle"
+                     if.bind="showODT" show.bind="selected">
+                     <em class="fas fa-eye"></em>
+                  </a>
+               </li>
+               <li class="primary">
+                  <a click.trigger="verCliente()" data-bs-toggle="tooltip" data-bs-placement="top" title="Ver cliente"
+                     if.bind="!showODT" show.bind="selected">
+                     <em class="fas fa-eye"></em>
+                  </a>
+               </li>
+               <li class="success">
+                  <a click.trigger="registrarContrarecibo()" data-bs-toggle="tooltip" data-bs-placement="top"
+                     title="Registrar contrarecibos" if.bind="!showODT">
+                     <em class="fas fa-plus"></em>
+                  </a>
+                  <a click.trigger="registrarOrdenViaje()" data-bs-toggle="tooltip" data-bs-placement="top"
+                     title="Registrar orden de viaje" if.bind="showODT">
+                     <em class="fas fa-plus"></em>
+                  </a>
+               </li>
+            </ul>
+         </h6>
+      </div>
+      <div class="card-body" show.bind="showODT">
+         <div class="table-responsive">
+            <table class="table table-striped table-hover table-sm table-hover full-width" id="${tableIdODT}"
+               style="width: 100%;">
+               <caption style="display: none;">&nbsp;</caption>
+               <colgroup>
+                  <col class="col-2" />
+                  <col class="col-5" />
+                  <col class="col-1_5" />
+                  <col class="col-1_5" />
+                  <col class="col-2" />
+               </colgroup>
+               <thead class="thead-dark">
+                  <tr role="row">
+                     <th id="rfc">R.F.C.</th>
+                     <th id="razonSocial">Cliente</th>
+                     <th id="c1">N° de ODT</th>
+                     <th id="c2">N° de viajes</th>
+                     <th id="clavevehicular">Importe</th>
+                  </tr>
+               </thead>
+               <tbody></tbody>
+               <tfoot>
+                  <tr class="thead-light">
+                     <th scope="col">
+                        <input class="form-control" type="text" placeholder="Buscar por r.f.c." />
+                     </th>
+                     <th scope="col" colspan="2">
+                        <input class="form-control" type="text" placeholder="Buscar por cliente" />
+                     </th>
+                     <th scope="col" colspan="2"></th>
+                  </tr>
+               </tfoot>
+            </table>
+         </div>
+      </div>
+      <div class="card-body" show.bind="!showODT">
+         <div class="table-responsive">
+            <table class="table table-striped table-hover table-sm table-hover full-width" id="${tableId}"
+               style="width: 100%;">
+               <caption style="display: none;">&nbsp;</caption>
+               <colgroup>
+                  <col class="col-2" />
+                  <col class="col-6_5" />
+                  <col class="col-1_5" />
+                  <col class="col-2" />
+               </colgroup>
+               <thead class="thead-dark">
+                  <tr role="row">
+                     <th id="rfc">R.F.C.</th>
+                     <th id="razonSocial">Cliente</th>
+                     <th id="placas">N° de viajes</th>
+                     <th id="clavevehicular">Importe</th>
+                  </tr>
+               </thead>
+               <tbody></tbody>
+               <tfoot>
+                  <tr class="thead-light">
+                     <th scope="col">
+                        <input class="form-control" type="text" placeholder="Buscar por r.f.c." />
+                     </th>
+                     <th scope="col">
+                        <input class="form-control" type="text" placeholder="Buscar por cliente" />
+                     </th>
+                     <th scope="col" colspan="2"></th>
+                  </tr>
+               </tfoot>
+            </table>
+         </div>
+      </div>
+</template>

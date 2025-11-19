@@ -1,0 +1,19 @@
+<template>
+   <ux-dialog class="small">
+      <ux-dialog-header>
+         ${title}
+      </ux-dialog-header>
+      <ux-dialog-body>
+         <form class="user">
+            <div class="form-group row">
+               <textarea id="txt-motivo" class="col-12 form-control text-uppercase" keyup.capture="CaseEvent($event)"
+                  rows="5" value.bind="motivo"></textarea>
+            </div>
+         </form>
+      </ux-dialog-body>
+      <ux-dialog-footer>
+         <button class="btn" click.trigger="dc.cancel()">Cerrar</button>
+         <button class="btn btn-success" click.trigger="ok()" disabled.bind="!canOk">Aceptar</button>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

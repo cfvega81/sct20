@@ -1,0 +1,30 @@
+{
+    "profiles": {
+        "SCT.PrinterService": {
+            "commandName": "Project",
+            "launchBrowser": true,
+            "applicationUrl": "https://sct20.alianza.net:7000",
+            "environmentVariables": {
+                "SCTPS:THMB": "44B1DF990D6415B43B58DD15B004A43DA7E22CA7",
+                "ASPNETCORE_URLS": "https://sct20.alianza.net:7000",
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            },
+            "dotnetRunMessages": true
+        },
+        "IIS Express": {
+            "commandName": "IISExpress",
+            "launchBrowser": true,
+            "environmentVariables": {
+                "ASPNETCORE_ENVIRONMENT": "Production"
+            }
+        }
+    },
+    "iisSettings": {
+        "windowsAuthentication": false,
+        "anonymousAuthentication": true,
+        "iisExpress": {
+            "applicationUrl": "http://localhost:51998/",
+            "sslPort": 44334
+        }
+    }
+}

@@ -1,0 +1,60 @@
+{
+   "debug": false,
+   "testing": false,
+   "environment": "prod",
+   "enableLocalStorage": true,
+   "appTitle": "Alianza de Camioneros de Transportes de Carga y Materiales de Construccion de Culiacan SC - 2.0",
+   "version": "2.0.26.05",
+   "apis": {
+      "auth": "prod",
+      "dash": "prod",
+      "employee": "prod",
+      "settings": "prod",
+      "logger": "prod",
+      "fe": "prod",
+      "comprobantes": "prod",
+      "cliente": "prod",
+      "socio": "prod",
+      "camion": "prod",
+      "banco": "prod",
+      "permiso": "prod",
+      "viajes": "prod",
+      "cuota": "prod",
+      "printer": "prod",
+      "caja": "prod",
+      "liquidaciones": "prod",
+      "importador": "prod",
+      "reportes": "prod"
+   },
+   "paths": {
+      "img": "img",
+      "base": "/",
+      "port": 82
+   },
+   "lang": {
+      "dataTable": {
+         "decimal": ".",
+         "emptyTable": "No hay datos para mostrar",
+         "info": "Mostrando _START_ - _END_ / _TOTAL_",
+         "infoEmpty": "Mostrando 0 - 0 / 0",
+         "infoFiltered": "(filtrados de _MAX_)",
+         "infoPostFix": "",
+         "thousands": ",",
+         "lengthMenu": "Mostrar _MENU_ registros",
+         "loadingRecords": "Cargando...",
+         "processing": "Procesando...",
+         "search": "Buscar:",
+         "zeroRecords": "Sin coincidencias",
+         "paginate": {
+            "first": "Primera",
+            "last": "Ultima",
+            "next": "Siguiente",
+            "previous": "Anterior"
+         },
+         "aria": {
+            "sortAscending": ": ordenamiento ascendente",
+            "sortDescending": ": ordenamiento descendiente"
+         }
+      }
+   }
+}

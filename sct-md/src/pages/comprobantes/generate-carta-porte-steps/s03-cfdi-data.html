@@ -1,0 +1,72 @@
+<template>
+    <header class="text-center">
+        <h3>${title}</h3>
+    </header>
+    <content>
+        <div class="row">
+            <div class="form-group col-6">
+                <label for="fe-e-mon">Moneda</label>
+                <select
+                    class="form-control form-control-sm ${model.datosComprobante.moneda == null ? 'is-invalid' : ''}"
+                    name="fe-e-mon" value.bind="model.datosComprobante.moneda" change.delegate="selectedMon()" disabled>
+                    <option model.bind="null">Seleccione moneda</option>
+                    <option repeat.for="item of monedas" model.bind="item.code">${item.name} (${item.code})</option>
+                </select>
+            </div>
+            <div class="form-group ${requiereCuenta ? 'col-4' : 'col-6'}">
+                <label for="fe-e-fdp">Forma de pago</label>
+                <select
+                    class="form-control form-control-sm ${model.datosComprobante.formaPago == null ? 'is-invalid' : ''}"
+                    name="fe-e-fdp" value.bind="model.datosComprobante.formaPago" change.delegate="selectedFdp()">
+                    <option model.bind="null">Seleccione forma de pago</option>
+                    <option repeat.for="item of formasDePago" model.bind="item.code">${item.name} (${item.code})
+                    </option>
+                </select>
+            </div>
+            <div class="form-group col-2" if.bind="requiereCuenta">
+                <label for="abc-mode-def">Cuenta Contable</label>
+                <input type="text" id="abc-mode-def"
+                    class="form-control form-control-sm ${(model.datosComprobante.cuenta || '') == '' ? 'is-invalid' : ''}"
+                    value.bind="model.datosComprobante.cuenta" />
+                <div class="invalid-feedback">Debe especificar el número de cuenta</div>
+            </div>
+            <div class="form-group col-6">
+                <label for="fe-e-mdp">Metodo de pago</label>
+                <select
+                    class="form-control form-control-sm ${model.datosComprobante.metodoPago == null ? 'is-invalid' : ''}"
+                    name="fe-e-mdp" value.bind="model.datosComprobante.metodoPago" change.delegate="selectedMdp()">
+                    <option model.bind="null">Seleccione metodo de pago</option>
+                    <option repeat.for="item of metodosDePago" model.bind="item.code">${item.name} (${item.code})
+                    </option>
+                </select>
+            </div>
+            <div class="form-group col-6">
+                <label for="fe-e-uso">Uso de CFDI</label>
+                <select
+                    class="form-control form-control-sm ${model.datosComprobante.usoCFDI == null ? 'is-invalid' : ''}"
+                    name="fe-e-uso" value.bind="model.datosComprobante.usoCFDI" change.delegate="selectedUso()">
+                    <option model.bind="null">Seleccione el uso de CFDI</option>
+                    <option repeat.for="item of usosCfdi" model.bind="item.code">${item.name} (${item.code})</option>
+                </select>
+            </div>
+            <div class="form-group col-6">
+                <label for="fe-condiciones-de-pago">Condiciones de Pago</label>
+                <textarea class="form-control form-control-sm" id="fe-condiciones-de-pago"
+                    value.bind="model.datosComprobante.condicionesDePago" rows="3"></textarea>
+            </div>
+            <div class="form-group col-6">
+                <label for="fe-notas">Notas</label>
+                <textarea class="form-control form-control-sm" id="fe-notas" value.bind="model.datosComprobante.notas"
+                    rows="3" disabled.bind="model.cardinalidad == 2"></textarea>
+            </div>
+        </div>
+    </content>
+    <footer>
+        <div></div>
+        <action>
+            <button class="btn btn-circle btn-success" click.trigger="next()">
+                <em class="fas fa-arrow-right"></em>
+            </button>
+        </action>
+    </footer>
+</template>

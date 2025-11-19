@@ -1,0 +1,41 @@
+<template>
+   <div class="card shadow mb-4">
+      <div class="card-header py-3">
+         <h6 class="m-0 font-weight-bold text-primary">
+            Perfil del usuario
+         </h6>
+      </div>
+      <div class="card-body">
+         <form class="user">
+            <div class="form-group row">
+               <div class="col-12 col-sm-6 col-md-7 col-lg-8 col-xl-9 mb-2" as-element="input-e" prop-name="email"
+                  model.bind="info.user" model-error.bind="errors" is-read-only="true"
+                  label="Correo electrónico (cuenta de acceso)" type="email">
+               </div>
+               <div class="col-12 col-sm-6 col-md-5 col-lg-4 col-xl-3">
+                  <button type="button" class="btn btn-sm btn-warning text-white btn-block"
+                     click.trigger="changePassword()">
+                     <em class="fas fa-key"></em>
+                     Cambiar contraseña
+                  </button>
+               </div>
+               <div class="col-12 mt-2" as-element="input-e" prop-name="firstname" model.bind="info"
+                  model-error.bind="errors" label="Nombre(s)">
+               </div>
+               <div class="col-12 col-lg-6 mt-2" as-element="input-e" prop-name="lastnameF" model.bind="info"
+                  model-error.bind="errors" label="Apellido paterno">
+               </div>
+               <div class="col-12 col-lg-6 mt-2" as-element="input-e" prop-name="lastnameM" model.bind="info"
+                  model-error.bind="errors" label="Apellido materno">
+               </div>
+               <div class="col-12 col-sm-6 mt-2" as-element="input-e" prop-name="phone" model.bind="info"
+                  model-error.bind="errors" label="Teléfono" type="tel" maxlength="10">
+               </div>
+               <div class="col-12 col-sm-6 mt-2" as-element="input-e" prop-name="mobile" model.bind="info"
+                  model-error.bind="errors" label="Celular" type="tel" maxlength="10">
+               </div>
+            </div>
+         </form>
+      </div>
+   </div>
+</template>

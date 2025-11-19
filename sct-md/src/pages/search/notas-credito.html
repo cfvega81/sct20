@@ -1,0 +1,108 @@
+<template>
+   <require from="./notas-credito.css"></require>
+   <ux-dialog class="buscador-notas-credito">
+      <ux-dialog-header> Buscador de notas de credito </ux-dialog-header>
+      <ux-dialog-body>
+         <div class="filtros">
+            <div class="campos">
+               <div class="input">
+                  <span>Folio NC</span>
+                  <input type="text" value.bind="model.folioNC" />
+               </div>
+               <div class="input">
+                  <span>Folio Factura</span>
+                  <input type="text" value.bind="model.folioFac" />
+               </div>
+               <div class="input x2">
+                  <span>Razón social</span>
+                  <input type="text" value.bind="model.razonSoc" />
+               </div>
+            </div>
+            <div>
+               <button class="btn btn-icon" click.delegate="search()">
+                  <em class="fas fa-search fa-2x"></em>
+               </button>
+            </div>
+         </div>
+         <div class="resultados">
+            <div class="table-responsive">
+               <table
+                  class="table table-striped table-hover table-sm table-hover full-width"
+                  id="${tableId}"
+                  style="width: 100%"
+               >
+                  <caption style="display: none">
+                     &nbsp;
+                  </caption>
+                  <colgroup>
+                     <col class="col-1" />
+                     <col class="col-1" />
+                     <col class="col-2" />
+                     <col class="col-7 text-nowrap overflow-hidden" />
+                     <col class="col-1" />
+                     <col />
+                  </colgroup>
+                  <thead class="thead-dark">
+                     <tr role="row">
+                        <th id="folio">Folio NC</th>
+                        <th id="folioComprobante">Folio Factura</th>
+                        <th id="fecha">Fecha</th>
+                        <th id="razonSocial">Razón social</th>
+                        <th id="total">Total ($)</th>
+                        <th></th>
+                     </tr>
+                  </thead>
+                  <tbody></tbody>
+                  <tfoot>
+                     <tr class="thead-light">
+                        <th scope="col">
+                           <input
+                              class="form-control"
+                              type="text"
+                              placeholder="Buscar por folio NC"
+                           />
+                        </th>
+                        <th scope="col">
+                           <input
+                              class="form-control"
+                              type="text"
+                              placeholder="Buscar por folio factura"
+                           />
+                        </th>
+                        <th scope="col">
+                           <input
+                              class="form-control"
+                              type="text"
+                              placeholder="Buscar por razón social"
+                           />
+                        </th>
+                        <th scope="col">
+                           <input
+                              class="form-control"
+                              type="text"
+                              placeholder="Buscar por fecha"
+                           />
+                        </th>
+                     </tr>
+                  </tfoot>
+               </table>
+            </div>
+         </div>
+      </ux-dialog-body>
+      <ux-dialog-footer>
+         <div></div>
+         <div class="actions">
+            <button class="btn btn-default" click.delegate="dc.cancel()">
+               Cerrar
+            </button>
+            <button
+               class="btn btn-primary"
+               disabled.bind="!selected"
+               click.delegate="dc.ok(selected)"
+            >
+               Seleccionar
+            </button>
+         </div>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

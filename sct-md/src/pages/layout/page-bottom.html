@@ -1,0 +1,8 @@
+<template bindable="steps, currentStep">
+   <div class="container my-auto">
+      <div class="copyright text-center my-auto" if.bind="!steps">
+         <span>Copyright &copy; SCT20 2021</span>
+      </div>
+      <div as-element="breadcrumbs" steps.bind="steps" current-step.bind="currentStep"></div>
+   </div>
+</template>

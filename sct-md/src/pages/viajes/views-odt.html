@@ -1,0 +1,81 @@
+<template>
+    <div class="row">
+        <div class="col-12 mb-2">
+            ${title} <b>${cliente.razonSocial} (${cliente.rfc})</b>
+        </div>
+        <div class="col-12 mb-2">
+            <ul class="cfv-btn-gpo">
+                <li class="warning">
+                    <a click.trigger="verOdt()" data-bs-toggle="tooltip" data-bs-placement="top" title="Ver detalle"
+                        show.bind="selected">
+                        <em class="fas fa-eye"></em>
+                    </a>
+                    <a click.trigger="editOdt()" data-bs-toggle="tooltip" data-bs-placement="top"
+                        title="Editar orden de trabajo" show.bind="selected">
+                        <em class="fas fa-edit"></em>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="col-2 mb-3">
+            <input type="text"
+            class="form-control form-control-sm ${!entity.folio ? '' : 'not-empty' }"
+            maxlength="9999" value.bind="entity.folio" read-only />
+            <span class="form-label">Folio</span>
+        </div>
+        <div class="col-1">
+            <input type="text"
+            class="form-control form-control-sm ${!entity.serie ? '' : 'not-empty' }"
+            maxlength="9999" value.bind="entity.serie" read-only />
+            <span class="form-label">Serie</span>
+        </div>
+        <div class="col-2">
+            <input type="text"
+            class="form-control form-control-sm ${!entity.serie ? '' : 'not-empty' }"
+            maxlength="9999" value.bind="entity.fechaRegistro.fecha | dateFormat" read-only />
+            <span class="form-label">Fecha de Registro</span>
+        </div>
+        <div class="col-1">
+            <label class="col-12 text-white bg-${entity.estatus ? 'success' : 'danger'} px-2 py-1 text-center" style="border-radius: 5px;" for="estatus">
+                ${entity.estatus ? 'Activa' : 'Inactiva'}
+            </label>
+        </div>
+        <div class="col-12" id="view-odt-slick-grid-container">
+            <aurelia-slickgrid grid-id="grid-view-odt" column-definitions.bind="columnDefinitions"
+                on-selected-rows-changed.delegate="onSelected($event.detail.eventData, $event.detail.args)"
+                grid-options.bind="gridOptions" dataset.bind="entity.detalle" dataview.bind="dataview">
+            </aurelia-slickgrid>
+        </div>
+    </div>
+    <footer style="position: absolute; bottom: 80px; right: 35px; font-weight: bold;">
+        <div class="row">
+            <div class="cfv2-float top-left offset-7 col-3" style="text-align: left;">Sub-Total:</div>
+            <div class="cfv2-float top-right col-2" style="text-align: right;">${entity.subTotal |
+                currencyFormat:'($0,0.00)'}</div>
+            <div class="cfv2-float offset-7 col-3" style="text-align: left;">Impuestos trasladados:</div>
+            <div class="cfv2-float col-2" style="text-align: right;">${entity.impuestosRetenidos |
+                currencyFormat:'($0,0.00)'}</div>
+            <div class="cfv2-float offset-7 col-3" style="text-align: left;">Impuestos retenidos:</div>
+            <div class="cfv2-float col-2" style="text-align: right;">${entity.impuestosTrasladados |
+                currencyFormat:'($0,0.00)'}</div>
+            <div class="cfv2-float bottom-left offset-7 col-3" style="text-align: left;">Total: </div>
+            <div class="cfv2-float bottom-right col-2" style="text-align: right;">${entity.total |
+                currencyFormat:'($0,0.00)'}
+            </div>
+        </div>
+    </footer>
+    <footer style="position: absolute; bottom: 80px; left: 99px; font-weight: bold;">
+        <div class="row">
+            <template repeat.for="imp of entity.impuestos">
+                <div class="cfv2-float ${$index == 0 ? 'top-left' : ''} ${$index == entity.impuestos.length - 1 ? 'bottom-left' : ''} col-5" style="text-align: left;">
+                    Impuesto
+                    <span if.bind="imp.tipoImpuesto === 'T'">Trasladado:</span>
+                    <span if.bind="imp.tipoImpuesto === 'R'">Retenido:</span>
+                </div>
+                <div class="cfv2-float ${$index == 0 ? 'top-right': ''} ${$index == entity.impuestos.length - 1 ? 'bottom-right' : ''} col-2" style="text-align: right;">${imp.porcentajeImpuesto * 100} %
+                </div>
+                <div class="col-5"></div>
+            </template>
+        </div>
+    </footer>
+</template>

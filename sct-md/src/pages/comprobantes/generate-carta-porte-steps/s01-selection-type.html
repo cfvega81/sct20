@@ -1,0 +1,55 @@
+<template>
+   <header class="text-center">
+      <h3>${title}</h3>
+   </header>
+   <content class="row">
+      <div class="col-6">
+         <div
+            class="card border-left shadow h-100 py-2 on-over-resalt to-primary"
+            click.delegate="conViaje()"
+         >
+            <div class="card-body">
+               <div class="row no-gutters align-items-center">
+                  <div class="col mr-2">
+                     <div
+                        class="text-xs font-weight-bold text-primary text-uppercase mb-1"
+                     ></div>
+                     <div class="h5 mb-0 font-weight-bold text-gray-800">
+                        Con contrarecibo(s) de viaje
+                     </div>
+                     <p if.bind="model.cardinalidad === 1">Genera el comprobante con carta porte a partir de viaje registrado en un contrarecibo.</p>
+                     <p if.bind="model.cardinalidad === 2">Genera el comprobante con carta porte a partir de viajes registrados en uno o mas contrarecibos.</p>
+                  </div>
+                  <div class="col-auto">
+                     <em class="fas fa-route fa-6x text-gray-300"></em>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <div class="col-6">
+         <div
+            class="card border-left shadow h-100 py-2 on-over-resalt to-orange"
+            click.delegate="sinViaje()"
+         >
+            <div class="card-body">
+               <div class="row no-gutters align-items-center">
+                  <div class="col mr-2">
+                     <div
+                        class="text-xs font-weight-bold text-primary text-uppercase mb-1"
+                     ></div>
+                     <div class="h5 mb-0 font-weight-bold text-gray-800">
+                        Sin contrarecibo(s) de viaje
+                     </div>
+                     <p>Genera el comprobante con carta porte por captura directa, el contrarecibo deberá ser registrado mas adelante y relacionado a el comprobante con carta porte generado.</p>
+                  </div>
+                  <div class="col-auto">
+                     <em class="fas fa-road fa-6x text-gray-300"></em>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </content>
+   <footer></footer>
+</template>

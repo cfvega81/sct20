@@ -1,0 +1,44 @@
+<template>
+    <ux-dialog class="small">
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row">
+                <div class="col-3">
+                    <input type="text" list="desc-data" autocomplete="off"
+                        class="form-control form-control-sm ${errors.numero ? 'is-invalid' : ''} ${!modelo.numero ? '' : 'not-empty' }"
+                        maxlength="9999" value.bind="modelo.numero | upperCase" />
+                    <span class="form-label">Número de concesión</span>
+                </div>
+                <div class="col-6">
+                    <input type="text" list="desc-data" autocomplete="off"
+                        class="form-control form-control-sm ${errors.razonSocial ? 'is-invalid' : ''} ${!modelo.razonSocial ? '' : 'not-empty' }"
+                        maxlength="9999" value.bind="modelo.razonSocial | upperCase" />
+                    <span class="form-label">Razon Social</span>
+                </div>
+                <div class="col-3 mb-2">
+                    <input type="text" list="desc-data" autocomplete="off"
+                        class="form-control form-control-sm ${errors.numeroCamion ? 'is-invalid' : ''} ${!modelo.numeroCamion ? '' : 'not-empty' }"
+                        maxlength="9999" value.bind="modelo.numeroCamion | upperCase" />
+                    <span class="form-label">Número de camión</span>
+                </div>
+                <div class="col-2 offset-10">
+                    <button class="btn btn-sm btn-primary btn-block" click.delegate="buscar()">Buscar</button>
+                </div>
+            </div>
+            <div class="row custom-slickgrid-container busqueda-socio">
+                <div class="col-12" id="permiso-slick-grid-container">
+                    <aurelia-slickgrid grid-id="grid-permisos" column-definitions.bind="columnDefinitions"
+                        on-selected-rows-changed.delegate="onSelected($event.detail.eventData, $event.detail.args)"
+                        grid-options.bind="gridOptions" dataset.bind="dataset">
+                    </aurelia-slickgrid>
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn btn-success" disabled.bind="!selected"
+                click.trigger="dc.ok(selected)">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

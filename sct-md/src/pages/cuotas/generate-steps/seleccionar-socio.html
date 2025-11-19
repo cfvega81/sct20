@@ -1,0 +1,24 @@
+<template>
+    <h1 class="text-center">¿A que socio aplicará la cuota?</h1>
+    <div class="card card-fit-size">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12 input-group mb-2">
+                    <input type="text" disabled="disabled" aria-describedby="button-addon1"
+                        class="form-control form-control-sm ${errors.socio ? 'is-invalid' : ''} ${!socio ? '' : 'not-empty' }"
+                        maxlength="9999" value.bind="socio.razonSocial | upperCase" placeholder="Buscar socios" />
+                    <div class="invalid-feedback">${errors.socio}</div>
+                    <div class="input-group-append">
+                        <button class="btn btn-outline-secondary btn-sm" click.delegate="buscarSocio()" type="button"
+                            id="button-addon1">Buscar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-right">
+            <button class="btn btn-circle btn-success" click.delegate="next()">
+                <em class="fas fa-arrow-right"></em>
+            </button>
+        </div>
+    </div>
+</template>

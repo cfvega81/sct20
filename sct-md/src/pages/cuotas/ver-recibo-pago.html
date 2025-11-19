@@ -1,0 +1,57 @@
+<template>
+    <ux-dialog>
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row mb-2">
+                <div class="col-1" as-element="input-e" prop-name="folio" model.bind="info" is-read-only.bind="true"
+                    model-error.bind="errors" label="Folio" maxlength="6">
+                </div>
+                <div class="col-1" as-element="input-e" prop-name="serie" model.bind="info" is-read-only.bind="true"
+                    model-error.bind="errors" label="Serie" maxlength="6">
+                </div>
+                <div class="col-8 mb-2" as-element="input-e" prop-name="razonSocial" model.bind="info"
+                    is-read-only.bind="true" model-error.bind="errors" label="Socio" maxlength="6">
+                </div>
+                <div class="col-2" as-element="input-e" prop-name="rfc" model.bind="info" is-read-only.bind="true"
+                    model-error.bind="errors" label="R.F.C." maxlength="6">
+                </div>
+                <div class="col-6" as-element="input-e" prop-name="idPago" model.bind="info" is-read-only.bind="true"
+                    model-error.bind="errors" label="Id" maxlength="6">
+                </div>
+                <div class="col-3" as-element="input-e" prop-name="noCuotas" model.bind="info" is-read-only.bind="true"
+                    model-error.bind="errors" label="N° cuotas" maxlength="6">
+                </div>
+                <div class="col-3" as-element="input-c" prop-name="importe" model.bind="info" is-read-only.bind="true"
+                    model-error.bind="errors" label="Importe" maxlength="6">
+                </div>
+            </div>
+            <div class="row">
+                <div as-element="table-e" class="col-12 px-0" options.bind="options" items.bind="items">
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <div class="float-left">
+                <button class="btn btn-sm btn-primary" click.delegate="descargarRecibo()"
+                    title="Descargar recibo de pago de cuotas">
+                    <em class="fas fa-download"></em>
+                </button>
+                <button class="btn btn-sm btn-warning" click.delegate="imprimirRecibo()"
+                    title="Imprimir recibo de pago de cuotas">
+                    <em class="fas fa-print"></em>
+                </button>
+                <button class="btn btn-sm btn-danger" click.delegate="cancelarRecibo()"
+                    title="Cancelar recibo de pago de cuotas">
+                    <em class="fas fa-ban"></em>
+                </button>
+                <button class="btn btn-sm btn-danger" click.delegate="cancelarCuotasPagadas()"
+                    disabled.bind="!puedeCancelarCuotasPagadas" title="Cancelar cuotas pagadas">
+                    <em class="fas fa-backspace"></em>
+                </button>
+            </div>
+            <button class="btn btn-success" click.trigger="dc.ok()">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

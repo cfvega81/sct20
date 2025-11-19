@@ -1,0 +1,22 @@
+<template>
+   <ux-dialog>
+      <ux-dialog-header>
+         Escriba el código
+      </ux-dialog-header>
+      <ux-dialog-body class="pb-2">
+         <div
+            class="col-12 mb-2"
+            as-element="input-s-e"
+            prop-name="codigo"
+            model.bind="info"
+            label="Codigo de respuesta"
+            symbol=""
+            type="number"
+         ></div>
+      </ux-dialog-body>
+      <ux-dialog-footer>
+         <button class="btn" click.trigger="dc.cancel()">Cerrar</button>
+         <button class="btn btn-primary" disabled.bind="desabilitado" click.trigger="dc.ok(info.codigo)">Agregar</button>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

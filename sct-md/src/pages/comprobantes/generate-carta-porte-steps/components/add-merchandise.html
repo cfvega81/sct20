@@ -1,0 +1,60 @@
+<template>
+    <ux-dialog class="x-large">
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row mb-2">
+                <div class="col-6 mb-2" as-element="buscar-carta-porte-producto-servicio" id="producto"
+                    error.bind="errors.producto" version="${model.version}" selected.two-way="producto">
+                </div>
+                <div class="col-6" as-element="buscar-carta-porte-unidad" id="unidad" error.bind="errors.unidad"
+                    version="${model.version}" selected.two-way="unidad">
+                </div>
+                <div class="col-2 mb-2" >
+                    <input type="text" if.bind="model.cardinalidad == 1"
+                        class="form-control form-control-sm text-right ${errors.cantidad ? 'is-invalid' : ''} not-empty }"
+                        maxlength="9999" aria-describedby="cantidad" keydown.capture="cantidad.onKeyDown($event) & self"
+                        keypress.capture="cantidad.onKeyPress($event) & self"
+                        keyup.capture="cantidad.onKeyUp($event) & self" value.bind="vCantidad" />
+                    <span class="form-label" if.bind="model.cardinalidad == 1">Cantidad</span>
+                    <div class="invalid-feedback" if.bind="model.cardinalidad == 1">${errors.cantidad}</div>
+                </div>
+                <div class="col-8">
+                    <input type="text"
+                        class="form-control form-control-sm ${errors.descripcion ? 'is-invalid' : ''} ${!model.descripcion ? '' : 'not-empty' }"
+                        maxlength="9999" aria-describedby="descripcion" value.bind="model.descripcion | upperCase" />
+                    <span class="form-label">Descripción</span>
+                    <div class="invalid-feedback">${errors.descripcion}</div>
+                </div>
+                <div class="col-2">
+                    <input type="text"
+                        class="form-control form-control-sm text-right ${errors.pesoKG ? 'is-invalid' : ''} not-empty }"
+                        maxlength="9999" aria-describedby="pesoKG" keydown.capture="pesoKG.onKeyDown($event) & self"
+                        keypress.capture="pesoKG.onKeyPress($event) & self" if.bind="model.cardinalidad == 1"
+                        keyup.capture="pesoKG.onKeyUp($event) & self" value.bind="vPesoKG" />
+                    <span class="form-label" if.bind="model.cardinalidad == 1">Peso en KG</span>
+                    <div class="invalid-feedback" if.bind="model.cardinalidad == 1">${errors.pesoKG}</div>
+                </div>
+            </div>
+            <div class="row mb-2">
+                <div as-element="table-e" class="col-12 fill-content" options.bind="options" items.bind="model.transportadas"></div>
+            </div>
+            <div class="row">
+                <div class="col-4">
+                    <button class="btn btn-circle btn-primary" click.trigger="add()" title="Agregar transportación">
+                        <em class="fas fa-plus"></em>
+                    </button>
+                </div>
+                <div class="col-8">
+                    <div class="text-danger">${errors.transportadas}</div>
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn" click.trigger="dc.cancel()">${cancelLabel}
+            </button>
+            <button class="btn btn-success" click.trigger="ok()">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

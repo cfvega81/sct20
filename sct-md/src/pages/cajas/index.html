@@ -1,0 +1,48 @@
+<template>
+    <div class="card shadow mb-4">
+        <div class="card-header py-2">
+            <h6 class="m-0 p-0 font-weight-bold text-primary">Movimientos de Caja</h6>
+        </div>
+        <div class="card-body">
+            <div class="row mb-1">
+                <div class="col-2">
+                    <label for="" class="form-label">
+                        Saldo de la caja:
+                    </label>
+                </div>
+                <div class="col-2">
+                    <input type="text" class="form-control form-control-sm" value.bind="saldoCaja | currencyFormat"
+                        readonly disabled>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-sm table-hover full-width" id="${tableId}"
+                    style="width: 100%;">
+                    <caption style="display: none;">&nbsp;</caption>
+                    <thead class="thead-dark">
+                        <tr role="row">
+                            <th class="col-1">Fecha</th>
+                            <th class="col-1">Hora</th>
+                            <th class="col-1">Tipo</th>
+                            <th class="col-7">Concepto</th>
+                            <th class="col-2">Importe</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                    <tfoot>
+                        <tr class="thead-light">
+                            <th scope="col"><input class="form-control" type="text" placeholder="Buscar por fecha" />
+                            </th>
+                            <th scope="col"></th>
+                            <th scope="col"><input class="form-control" type="text" placeholder="Buscar por tipo" />
+                            </th>
+                            <th scope="col"><input class="form-control" type="text" placeholder="Buscar por concepto" />
+                            </th>
+                            <th scope="col"></th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_RegimenFiscal" ver="4.0" table="fe_catalogs" type="cfdi" stype="ref" column="data" start="7" end="25" pre-delete="true">
+        <data name="c_RegimenFiscal" column="A" property="code" type="string" />
+        <data name="Descripción" column="B" property="name" type="string" />
+        <data name="Física" column="C" property="person" type="string" />
+        <data name="Moral" column="D" property="enterprise" type="string" />
+    </import-fe>
+</imports>

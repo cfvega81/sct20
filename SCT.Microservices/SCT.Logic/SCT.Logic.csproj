@@ -1,0 +1,81 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+    <PropertyGroup>
+        <AssemblyName>SCT.Logic</AssemblyName>
+        <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+        <OutputType>Library</OutputType>
+        <TargetFramework>netcoreapp3.1</TargetFramework>
+        <PlatformTarget>AnyCPU</PlatformTarget>
+        <Platforms>AnyCPU;x86;ARM64;x64</Platforms>
+    </PropertyGroup>
+    <PropertyGroup>
+        <LangVersion>Preview</LangVersion>
+        <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    </PropertyGroup>
+    <PropertyGroup />
+    <ItemGroup>
+        <Compile Remove="FacturacionLogic.cs" />
+        <Compile Remove="Utils\Generadores\GeneradorFacturaCuotaSocio.cs" />
+    </ItemGroup>
+    <ItemGroup>
+      <OpenApiReference Include="..\openApi\alianza.json" CodeGenerator="NSwagCSharp" Namespace="SCT.Alianza.Services" ClassName="AlianzaServices" Link="OpenAPIs\alianza.json" />
+    </ItemGroup>
+    <ItemGroup>
+        <PackageReference Include="EPPlus" Version="5.8.9" />
+        <PackageReference Include="FastReport.OpenSource" Version="2022.2.7" />
+        <PackageReference Include="FastReport.OpenSource.Data.Postgres" Version="2021.4.0" />
+        <PackageReference Include="FastReport.OpenSource.Export.PdfSimple" Version="2022.2.7" />
+        <PackageReference Include="FreeSpire.PDF" Version="8.2.0" />
+        <PackageReference Include="Google.Apis.Gmail.v1" Version="1.57.0.2650" />
+        <PackageReference Include="Humanizer.Core.es" Version="2.14.1" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="3.1.24" />
+        <PackageReference Include="Microsoft.Extensions.ApiDescription.Client" Version="7.0.2">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+        <PackageReference Include="NSwag.ApiDescription.Client" Version="13.18.2">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="System.Drawing.Common" Version="5.0.3" />
+        <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="6.17.0" />
+        <PackageReference Include="System.Text.Encoding.CodePages" Version="5.0.0" />
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\SCT.CFDI.33\SCT.CFDI.33.csproj" />
+        <ProjectReference Include="..\SCT.CFDI.40\SCT.CFDI.40.csproj" />
+        <ProjectReference Include="..\SCT.CFDI\SCT.CFDI.csproj" />
+        <ProjectReference Include="..\SCT.Common\SCT.Common.csproj" />
+        <ProjectReference Include="..\SCT.Data\SCT.Data.csproj" />
+        <ProjectReference Include="..\SolucionFactible\SolucionFactible.csproj" />
+    </ItemGroup>
+    <ItemGroup>
+        <Reference Include="FastReport">
+            <HintPath>..\..\..\Tareas\FastReport.dll</HintPath>
+        </Reference>
+        <Reference Include="FastReport.OpenSource.Export.PdfSimple">
+            <HintPath>..\..\..\Tareas\FastReport.OpenSource.Export.PdfSimple.dll</HintPath>
+        </Reference>
+        <Reference Include="EPPlus">
+            <HintPath>..\..\..\Tareas\EPPlus.dll</HintPath>
+        </Reference>
+        <Reference Include="System.IdentityModel.Tokens.Jwt">
+            <HintPath>..\..\..\Tareas\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+        </Reference>
+        <Reference Include="Microsoft.IdentityModel.Tokens">
+            <HintPath>..\..\..\Tareas\Microsoft.IdentityModel.Tokens.dll</HintPath>
+        </Reference>
+        <Reference Include="System.Drawing.Common">
+            <HintPath>..\..\..\Tareas\System.Drawing.Common.dll</HintPath>
+        </Reference>
+        <Reference Include="FastReport.Data.Postgres">
+            <HintPath>..\..\..\Tareas\FastReport.Data.Postgres.dll</HintPath>
+        </Reference>
+        <Reference Include="Spire.Pdf">
+            <HintPath>..\..\..\Tareas\Spire.Pdf.dll</HintPath>
+        </Reference>
+        <Reference Include="Microsoft.EntityFrameworkCore">
+            <HintPath>..\..\..\Tareas\Microsoft.EntityFrameworkCore.dll</HintPath>
+        </Reference>
+    </ItemGroup>
+</Project>

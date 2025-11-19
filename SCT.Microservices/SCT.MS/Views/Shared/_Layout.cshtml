@@ -1,0 +1,19 @@
+﻿@using SCT.MS.Helpers
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - SCT.Web</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="@ViewBag.BasePath">
+    <link rel="icon" href="icons8-truck-color-32.png">
+    @RenderSection("script", true)
+</head>
+<body id="page-top" aurelia-app="main">
+    @RenderBody()
+    @Html.SetFingerprint()
+    @Html.InitExtractor()
+    @Html.BeginExtractor()
+    @Html.EndExtractor()
+</body>
+</html>

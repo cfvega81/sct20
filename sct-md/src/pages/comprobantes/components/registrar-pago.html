@@ -1,0 +1,54 @@
+<template>
+    <ux-dialog class="small">
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row">
+                <div class="mb-3 col-12" as-element="input-e" prop-name="fechaPago" model.bind="model"
+                    model-error.bind="errors" label="Fecha de pago" type="date">
+                </div>
+                <div class="form-group col-12">
+                    <label for="fe-e-fdp">Forma de pago</label>
+                    <select class="form-control form-control-sm ${model.formaDePago == null ? 'is-invalid' : ''}"
+                        name="fe-e-fdp" value.bind="model.formaDePago">
+                        <option model.bind="null">Seleccione forma de pago</option>
+                        <option repeat.for="item of formasDePago" model.bind="item">${item.name} (${item.code})
+                        </option>
+                    </select>
+                </div>
+                <div class="col-12 alert alert-primary" role="alert" if.bind="model.formaDePago.banked">
+                    Se puede registrar el número de cheque, número de autorización, número de referencia,
+                    clave de rastreo en caso de ser SPEI, línea de captura o algún número de referencia o
+                    identificación análogo que permita identificar la operación correspondiente al pago
+                    efectuado.
+                </div>
+                <div class="col-12 text-right mb-1">
+                    <input type="numeric" value.bind="model.cantidad | currencyFormat:'($0,0.00)'"
+                        class="form-control form-control-sm ${errors.cantidad ? 'is-invalid' : ''} ${!model.cantidad ? '' : 'not-empty' } text-right"
+                        keydown.capture="ccantidad.onKeyDown($event) & self"
+                        keypress.capture="ccantidad.onKeyPress($event) & self"
+                        keyup.capture="ccantidad.onKeyUp($event) & self" data-cantidad />
+                    <span class="form-label">Cantidad</span>
+                    <div class="invalid-feedback">${errors.cantidad}</div>
+                </div>
+                <div class="col-12 text-right mb-1" if.bind="model.formaDePago.code !== '01'">
+                    <input type="text"
+                        class="form-control form-control-sm ${errors.referencia ? 'is-invalid' : ''} ${!model.referencia ? '' : 'not-empty' }"
+                        maxlength="9999" keyup.capture="CaseEvent($event)" aria-describedby="referencia"
+                        value.bind="model.referencia" />
+                    <span class="form-label">Referencia</span>
+                    <div class="invalid-feedback">${errors.referencia}</div>
+                </div>
+                <div class="col-12 mb-1">
+                    <button class="btn btn-primary btn-sm btn-block" click.trigger="pagarTotal()">Pagar total</button>
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn" click.trigger="dc.cancel()">${cancelLabel}
+            </button>
+            <button class="btn btn-success" click.trigger="ok()">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

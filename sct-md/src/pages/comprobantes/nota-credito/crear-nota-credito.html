@@ -1,0 +1,48 @@
+<template>
+   <require from="./crear-nota-credito.css"></require>
+   <require from="./steps/home"></require>
+   <require from="./steps/merma"></require>
+   <require from="./steps/datos"></require>
+   <require from="./steps/fin"></require>
+   <require from="./steps/none"></require>
+
+   <ux-dialog class="xx-large">
+      <ux-dialog-header>
+         Crear nota de crédito
+         <button
+            class="btn btn-circle btn-sm text-white float-right"
+            click.trigger="dc.close(false)"
+         >
+            <em class="fas fa-times"></em>
+         </button>
+      </ux-dialog-header>
+      <ux-dialog-body>
+         <div class="shadow">
+            <div class="sequence">
+               <button
+                  class="btn btn-circle"
+                  if.bind="flow.history.length"
+                  click.trigger="flow.back()"
+               >
+                  <em class="fas fa-arrow-left"></em>
+               </button>
+            </div>
+            <div>
+               <div class="col-12 breadcrumbs-paneler">
+                  <div class="col-12 breadcrumbs-panels">
+                     <div
+                        class="breadcrumbs-panel first"
+                        as-element="home"
+                     ></div>
+                     <div class="breadcrumbs-panel" as-element="merma"></div>
+                     <div class="breadcrumbs-panel" as-element="datos"></div>
+                     <div class="breadcrumbs-panel" as-element="fin"></div>
+                     <div class="breadcrumbs-panel" as-element="none"></div>
+                  </div>
+               </div>
+            </div>
+            <div class="sequence"></div>
+         </div>
+      </ux-dialog-body>
+   </ux-dialog>
+</template>

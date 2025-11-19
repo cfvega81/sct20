@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_ConfigAutotransporte" table="fe_catalogs" ver="3.1" type="port" stype="auto" column="data" start="6" end="39" pre-delete="true">
+        <data name="Clave nomenclatura" column="A" property="code" type="string" />
+        <data name="Descripción" column="B" property="name" type="string" />
+        <data name="Número de ejes" column="C" property="axis" type="string" />
+        <data name="Número de llantas" column="D" property="tires" type="string" />
+    </import-fe>
+    <import-fe tab="c_FiguraTransporte" table="fe_catalogs" ver="3.1" type="port" stype="figt" column="data" start="6" end="9" pre-delete="true">
+        <data name="Clave figura transporte" column="A" property="code" type="string" />
+        <data name="Descripción" column="B" property="name" type="string" />
+    </import-fe>
+</imports>
+
+

@@ -1,0 +1,64 @@
+<template>
+    <ux-dialog class="small">
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row">
+                <div class="col-6 text-right mb-1">
+                    <input type="text" value.bind="comprobante.folio" class="form-control form-control-sm not-empty"
+                        disabled />
+                    <span class="form-label">Folio</span>
+                </div>
+                <div class="col-6 text-right mb-1">
+                    <input type="text" value.bind="pago.referencia" class="form-control form-control-sm not-empty"
+                        disabled />
+                    <span class="form-label">Referencia</span>
+                </div>
+                <div class="col-6 text-right mb-1">
+                    <input type="numeric" value.bind="comprobante.saldo | currencyFormat:'($0,0.00)'" disabled
+                        class="form-control form-control-sm ${!comprobante.saldo ? '' : 'not-empty' } text-right" />
+                    <span class="form-label">Saldo del comprobante</span>
+                </div>
+                <div class="col-6 text-right mb-1">
+                    <input type="numeric" value.bind="pago.pendiente | currencyFormat:'($0,0.00)'" disabled
+                        class="form-control form-control-sm ${!pago.pendiente ? '' : 'not-empty' } text-right" />
+                    <span class="form-label">Pendiente por distribuir</span>
+                </div>
+                <div class="col-6 text-right mb-1">
+                    <input type="numeric" value.bind="cantidad | currencyFormat:'($0,0.00)'"
+                        class="form-control form-control-sm ${errors.cantidad ? 'is-invalid' : ''} ${!cantidad ? '' : 'not-empty' } text-right"
+                        keydown.capture="ucantidad.onKeyDown($event) & self"
+                        keypress.capture="ucantidad.onKeyPress($event) & self"
+                        keyup.capture="ucantidad.onKeyUp($event) & self" />
+                    <span class="form-label">Cantidad</span>
+                    <div class="invalid-feedback">${errors.cantidad}</div>
+                </div>
+                <div class="col-6 text-right mb-1">
+                    <input type="numeric" value.bind="cantidad2 | currencyFormat:'($0,0.00)'"
+                        class="form-control form-control-sm ${errors.cantidad2 ? 'is-invalid' : ''} ${!cantidad2 ? '' : 'not-empty' } text-right"
+                        keydown.capture="ucantidad2.onKeyDown($event) & self"
+                        keypress.capture="ucantidad2.onKeyPress($event) & self"
+                        keyup.capture="ucantidad2.onKeyUp($event) & self" />
+                    <span class="form-label">Confirmar cantidad</span>
+                    <div class="invalid-feedback">${errors.cantidad2}</div>
+                </div>
+                <div class="col-6 mb-1">
+                    <button class="btn btn-primary btn-block btn-sm" click.delegate="pagarSaldo()">
+                        Pagar el saldo total
+                    </button>
+                </div>
+                <div class="col-6 mb-1">
+                    <button class="btn btn-primary btn-block btn-sm" click.delegate="pagarPendiente()">
+                        Asignar todo el pendiente.
+                    </button>
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn" click.trigger="dc.cancel()">${cancelLabel}
+            </button>
+            <button class="btn btn-success" click.trigger="ok()">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

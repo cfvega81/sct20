@@ -1,0 +1,35 @@
+<template>
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">
+                Tipos de Remolque
+            </h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-sm table-hover full-width" id="${tableId}" style="width: 100%;">
+                    <caption style="display: none;">&nbsp;</caption>
+                    <colgroup>
+                        <col />
+                        <col />
+                        <col />
+                    </colgroup>
+                    <thead class="thead-dark">
+                        <tr>
+                            <th scope="col" id="code">Clave tipo remolque</th>
+                            <th scope="col" id="name">Remolque o semirremolque</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                    <tfoot>
+                        <tr class="thead-light">
+                            <th scope="col"><input class="form-control" type="text" placeholder="Buscar por clave tipo remolque" />
+                            </th>
+                            <th scope="col"><input class="form-control" type="text" placeholder="Buscar por remolque o semirremolque" /></th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,207 @@
+{
+   "auth": {
+      "login": "/login",
+      "authorize": "/authorize",
+      "requestAuthorize": "/request-authorize",
+      "logout": "/logout",
+      "validate": "/validate",
+      "changePassword": "/change-password",
+      "restorePassword": "/restore-password",
+      "getPermissions": "/get-permissions"
+   },
+   "dash": {
+      "facturacion": "/facturacion",
+      "cuotas": "/facturacion/cuota",
+      "viajes": "/facturacion/viajes"
+   },
+   "employee": {
+      "current": "/current",
+      "getByEmail": "/get/by/email",
+      "register": "/register",
+      "update": "/update",
+      "suspend": "/suspend",
+      "activate": "/activate",
+      "getPaginated": "/paginated",
+      "getAll": "/get-all"
+   },
+   "settings": {
+      "get": "/get",
+      "update": "/update",
+      "updateEmail": "/update/email"
+   },
+   "logger": {
+      "getPaginated": "/paginated"
+   },
+   "fe": {
+      "loadGeneralCatalogs": "/load/general-catalogs/:ver",
+      "loadProductCatalogs": "/load/product-catalogs/:ver",
+      "loadPorteCatalogs": "/load/porte-catalogs/:ver",
+      "loadPorteProductCatalogs": "/load/porte-product-catalogs/:ver",
+      "loadGeneralCer": "/load/file/cer",
+      "loadGeneralKey": "/load/file/key",
+      "loadGeneralPfx": "/load/file/pfx",
+      "changeKeyPassword": "/change/password/key",
+      "getPaginated": "/paginated",
+      "get": "/:type/:ver/:stype/:code",
+      "getAllFiltered": "/:type/:ver/:stype/:prop/:code",
+      "getAll": "/:type/:ver/:stype",
+      "guardarConfigComprobante": "/guardar/config/comprobante",
+      "obtenerConfigComprobante": "/obtener/config/comprobante/:name",
+      "guardarConfigFE": "/guardar/config/fe",
+      "obtenerConfigFE": "/obtener/config/fe"
+   },
+   "comprobantes": {
+      "generate": "/generate",
+      "generateConsignmentNote": "/generate/consignment-note",
+      "generateCreditNote": "/generate/credit-note",
+      "getPaginated": "/paginated",
+      "getPaginatedCanceled": "/paginated/canceled",
+      "getPaginatedNC": "/paginated/credit-notes",
+      "getDetail": "/:uuid/detail",
+      "cancel": "/cancel",
+      "cancelPays": "/cancelar/pagos",
+      "pagar": "/pagar",
+      "buscar": "/buscar",
+      "buscarNC": "/buscar/nc",
+      "send": "/send",
+      "getPays": "/:uuid/pays",
+      "export": "/export",
+      "getMonitorCancellation": "/monitor-cancelaciones",
+      "getMonitorCancellationDetail": "/monitor-cancelaciones/:uuid",
+      "retryCancel": "/cancel/retry/:uuid",
+      "linkTravel": "/link-travel"
+   },
+   "cliente": {
+      "get": "",
+      "register": "/register",
+      "update": "/update",
+      "suspend": "/suspend",
+      "activate": "/activate",
+      "getPaginated": "/paginated",
+      "getAssigned": "/get-assigned/partner",
+      "getUnassigned": "/get-unassigned",
+      "getAll": "/get-all",
+      "changeRfc": "/update/:id/rfc"
+   },
+   "socio": {
+      "get": "/:id",
+      "register": "/register",
+      "update": "/update",
+      "suspend": "/suspend",
+      "activate": "/activate",
+      "getPaginated": "/paginated",
+      "getConcessions": "/:id/concessions",
+      "getTrucks": "/:id/trucks",
+      "saveConcessions": "/:id/concessions/save",
+      "saveTrucks": "/:id/trucks/save",
+      "generateLetter": "/:id/document/letter",
+      "getSelection": "/selection",
+      "getAll": "",
+      "load": "/load",
+      "changeRfc": "/update/:id/rfc",
+      "find": "/find",
+      "loadLetter": "/:id/document/letter/load",
+      "tasks": "/:id/tasks",
+      "getRFCs": "/rfc/download/all"
+   },
+   "camion": {
+      "get": "/:id",
+      "register": "/register",
+      "update": "/update",
+      "suspend": "/suspend",
+      "activate": "/activate",
+      "getPaginated": "/paginated",
+      "getAssigned": "/assigned/partner/:id",
+      "getUnassigned": "/unassigned",
+      "getAll": ""
+   },
+   "banco": {
+      "get": "/:id",
+      "register": "/register",
+      "update": "/update",
+      "suspend": "/suspend",
+      "activate": "/activate",
+      "getPaginated": "/paginated",
+      "getAll": "",
+      "getByStatus": "/status/:status"
+   },
+   "permiso": {
+      "get": "/:id",
+      "register": "/register",
+      "update": "/update",
+      "suspend": "/suspend",
+      "activate": "/activate",
+      "getPaginated": "/paginated",
+      "getAssigned": "/assigned/partner/:id",
+      "getUnassigned": "/unassigned",
+      "getUntrucked": "/untrucked/:id",
+      "getSelection": "/selection",
+      "find": "/find",
+      "getAll": ""
+   },
+   "viajes": {
+      "getPaginated": "/paginated",
+      "getPaginatedODT": "/paginated/odt",
+      "getContrareciboPaginated": "/paginated/contrarecibos",
+      "getContrareciboDetallePaginated": "/paginated/contrarecibos/:id/detalle",
+      "registrarContrarecibo": "/registrar/contrarecibo",
+      "registrarOdt": "/registrar/odt",
+      "doOperation": "/operacion/:id",
+      "find": "/find",
+      "find2": "/find/v2",
+      "obtenerOdts": "/obtener/odt/cliente/:id",
+      "obtenerOdt": "/obtener/odt/:id",
+      "consultar": "/consultar",
+      "conciliacion": "/conciliacion",
+      "obtenerContrarecibo": "/obtener/contrarecibo/:id",
+      "editarContrarecibo": "/editar/contrarecibo/:id",
+      "cancelarContrarecibo": "/cancelar/contrarecibo/:id",
+      "obtenerPorNC": "/obtener/por-nc/:id",
+      "limpiarPorNC": "/limpiar/por-nc/:id"
+   },
+   "cuota": {
+      "getPaginated": "/paginated",
+      "getPaginatedPagadas": "/paginated/pagadas",
+      "getPaginatedCanceladas": "/paginated/canceladas",
+      "generate": "/generate",
+      "porPagarSocio": "/:id/por-pagar",
+      "pagadasSocio": "/:id/pagadas",
+      "pagadasSocioSinComprobante": "/:id/pagadas/no-cfdi",
+      "canceladasSocio": "/:id/canceladas",
+      "cancelar": "/cancelar",
+      "cancelarPago": "/cancelar/pago",
+      "cancelarCuotasPagadas": "/cancelar/pagadas",
+      "pagar": "/pagar"
+   },
+   "printer": {
+      "generate": "/generate",
+      "print": "{local}/print",
+      "settings": "{local}/settings",
+      "hostname": "{local}/hostname"
+   },
+   "caja": {
+      "getPaginated": "/paginated",
+      "registrar": "/register",
+      "getSaldo": "/saldo"
+   },
+   "liquidaciones": {
+      "getPaginated": "/paginated",
+      "get": "/:id",
+      "generate": "/generate",
+      "cancel": "/cancel",
+      "search": "/search",
+      "generateTransfer": "/transfer/generate",
+      "generateCheck": "/check/generate",
+      "deliver": "/deliver",
+      "registrarRelacionNC": "/registrar/viajes-nc"
+   },
+   "importador": {
+      "obtenerSociosDeudores": "/obtener/socios/deudores",
+      "obtenerSocios": "/obtener/socios",
+      "obtenerCuotasImportadas": "/obtener/cuotas/importadas/:socioId",
+      "importarCuotas": "/importar/cuotas"
+   },
+   "reportes": {
+      "relacionCuotasPendientesPorPagar": "/relacion-cuotas-pendientes-por-pagar"
+   }
+}

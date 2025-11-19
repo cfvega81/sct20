@@ -1,0 +1,27 @@
+<template>
+    <ux-dialog class="small">
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row">
+                <div class="col-12 form-group mb-2">
+                    <label for="motivo-cancelacion-component-descripcion">Motivo:</label>
+                    <textarea name="motivo-cancelacion-component-descripcion"
+                        id="motivo-cancelacion-component-descripcion" cols="30" rows="5" value.bind="info.motivo"
+                        class="form-control form-control-sm"></textarea>
+                </div>
+                <div class="form-group col-12 float-left" as-element="select-motivo-cancelacion-cfdi"
+                    if.bind="options.mostrarMotivoComprobante" title-select="Motivo de Cancelación CFDI:"
+                    selected.two-way="info.motivoComprobante">
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn" click.trigger="dc.cancel()">${cancelLabel}
+            </button>
+            <button class="btn btn-success" disabled.bind="!puedeAceptar"
+                click.trigger="dc.ok(info)">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

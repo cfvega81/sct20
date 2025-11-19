@@ -1,0 +1,47 @@
+import { inject } from "aurelia-dependency-injection";
+import { bindable, bindingMode, observable } from "aurelia-framework";
+import { Config, Configuration } from "components/config";
+import { DataTable_DefaultConverter, DataTables } from "components/data-tables";
+
+@inject(DataTables, Config)
+export class Colonias {
+   tableId = "colonias-catalogo";
+   cfg: Configuration;
+   @bindable({ defaultBindingBehavior: bindingMode.fromView })
+   @observable
+   version: string;
+
+   constructor(private dt: DataTables, config: Config) {
+      this.cfg = config.get();
+   }
+
+   attached() {
+      this.dt.init({
+         tableId: this.tableId,
+         context: this,
+         onloadcomplete: DataTable_DefaultConverter,
+         options: {
+            columnDefs: [
+               {
+                  targets: "_all",
+                  visible: true,
+                  searchable: true,
+                  orderable: true,
+               },
+            ],
+            ajax: {
+               url: `${this.cfg.apis.fe.getPaginated}/port/${this.version}/colo`,
+            },
+            columns: [
+               { data: "code" },
+               { data: "postalCode" },
+               { data: "name" },
+            ],
+         },
+      });
+   }
+
+   detached() {
+      this.dt.destroy();
+   }
+}

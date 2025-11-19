@@ -1,0 +1,65 @@
+<template class="row">
+    <div class="col-8 col-lg-4 offset-2 offset-lg-4">
+        <form class="card">
+            <div class="card-header">
+                <h6>Configuración de Correo Electrónico</h6>
+            </div>
+            <div class="card-body ">
+                <div class="row">
+                    <div class="col-12 mb-2">
+                        <input type="text" id="server" name="server" alt="server"
+                            class="form-control form-control-sm ${errors.server ? 'is-invalid' : ''} ${!modelo.Server ? '' : 'not-empty' }"
+                            maxlength="9999" value.bind="modelo.Server" />
+                        <span class="form-label">Servidor</span>
+                        <div class="invalid-feedback">${errors.server}</div>
+                    </div>
+                    <div class="col-12 mb-2">
+                        <input type="text" id="port" name="port" alt="port"
+                            class="form-control form-control-sm ${errors.port ? 'is-invalid' : ''} ${!modelo.Port ? '' : 'not-empty' }"
+                            maxlength="9999" value.bind="modelo.Port | stringToNumber" only-number />
+                        <span class="form-label">Puerto</span>
+                        <div class="invalid-feedback">${errors.port}</div>
+                    </div>
+                    <div class="col-12 mb-2 custom-control custom-switch">
+                        <input type="checkbox" id="auth" alt="auth" class="custom-control-input"
+                            checked.bind="modelo.Auth" />
+                        <label class="custom-control-label" for="auth">Auth</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 mb-2">
+                        <input type="email" id="user" name="user" alt="user"
+                            class="form-control form-control-sm ${errors.user ? 'is-invalid' : ''} ${!modelo.User ? '' : 'not-empty' }"
+                            maxlength="9999" value.bind="modelo.User" />
+                        <span class="form-label">Usuario</span>
+                        <div class="invalid-feedback">${errors.user}</div>
+                    </div>
+                    <div class="col-12 mb-2">
+                        <button class="btn btn-block btn-sm btn-warning" title="Establecer contraseña"
+                            click.delegate="setPassword()">
+                            <em class="fas fa-key text-white"></em>
+                        </button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 mb-2 custom-control custom-switch">
+                        <input type="checkbox" id="isGmail" alt="isGmail" class="custom-control-input"
+                            checked.bind="modelo.IsGmail" />
+                        <label class="custom-control-label" for="isGmail">¿Es Gmail?</label>
+                    </div>
+                    <div class="col-12 mb-2">
+                        <button class="btn btn-block btn-sm btn-warning" title="Establecer token de api"
+                            disabled.bind="!modelo.IsGmail" click.delegate="setToken()">
+                            <em class="fas fa-lock text-white"></em>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-success float-right" click.delegate="guardar()">
+                    Guardar
+                </button>
+            </div>
+        </form>
+    </div>
+</template>

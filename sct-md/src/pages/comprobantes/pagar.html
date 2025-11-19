@@ -1,0 +1,35 @@
+<template>
+    <require from="./pagar-steps/home"></require>
+    <require from="./pagar-steps/seleccion-comprobantes"></require>
+    <require from="./pagar-steps/registro-pagos"></require>
+    <require from="./pagar-steps/distribucion-pagos"></require>
+    <require from="./pagar-steps/validar"></require>
+    <require from="./pagar-steps/fin"></require>
+    <require from="./pagar-steps/none"></require>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-0_5">
+                    <button class="btn btn-sm btn-circle" if.bind="flow.history.length" click.trigger="flow.back()">
+                        <em class="fas fa-arrow-left"></em>
+                    </button>
+                </div>
+                <div class="col-11 breadcrumbs-paneler">
+                    <div class="col-12 breadcrumbs-panels">
+                        <div class="breadcrumbs-panel first" as-element="home"></div>
+                        <div class="breadcrumbs-panel" as-element="seleccion-comprobantes"></div>
+                        <div class="breadcrumbs-panel" as-element="registro-pagos"></div>
+                        <div class="breadcrumbs-panel" as-element="distribucion-pagos"></div>
+                        <div class="breadcrumbs-panel" as-element="validar"></div>
+                        <div class="breadcrumbs-panel" as-element="fin"></div>
+                        <div class="breadcrumbs-panel" as-element="none"></div>
+                    </div>
+                </div>
+                <div class="col-0_5">
+                </div>
+            </div>
+        </div>
+    </div>
+
+</template>

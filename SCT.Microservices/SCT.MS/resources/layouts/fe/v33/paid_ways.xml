@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_FormaPago" ver="3.3" table="fe_catalogs" type="cfdi" stype="fdp" column="data" start="7" end="28" pre-delete="true">
+        <data name="c_FormaPago" column="A" property="code" type="string" />
+        <data name="Descripción" column="B" property="name" type="string" />
+        <data name="Bancarizado" column="C" property="banked" type="string" />
+        <data name="Patrón para cuenta ordenante" column="G" property="patternOrd" type="string" />
+        <data name="Patrón para cuenta Beneficiaria" column="J" property="patternBen" type="string" />
+    </import-fe>
+</imports>

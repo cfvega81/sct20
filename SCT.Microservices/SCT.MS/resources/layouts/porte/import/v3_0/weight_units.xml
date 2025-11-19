@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_ClaveUnidadPeso" table="fe_catalogs" ver="3.0" type="port" stype="peso" column="data" start="6" end="477" pre-delete="true">
+        <data name="Clave unidad" column="A" property="code" type="string" />
+        <data name="Nombre" column="B" property="name" type="string" />
+        <data name="Descripción" column="C" property="description" type="string" />
+        <data name="Nota" column="D" property="note" type="string" />
+        <data name="Símbolo" column="G" property="symbol" type="string" />
+        <data name="Bandera" column="H" property="flag" type="string" />
+    </import-fe>
+</imports>
+
+

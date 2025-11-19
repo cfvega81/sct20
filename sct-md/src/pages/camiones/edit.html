@@ -1,0 +1,29 @@
+<template>
+   <ux-dialog>
+      <ux-dialog-header>
+         Editar camión
+      </ux-dialog-header>
+      <ux-dialog-body>
+         <form class="user">
+            <div class="form-group row">
+               <div class="col-lg-3 col-md-3" as-element="input-e" prop-name="numero" model.bind="info"
+                  model-error.bind="errors" label="N° económico" maxlength="16">
+               </div>
+               <div class="col-lg-3 col-md-3" as-element="input-e" prop-name="placas" model.bind="info"
+                  model-error.bind="errors" label="Placas" maxlength="16">
+               </div>
+               <div class="col-lg-3 col-md-3" as-element="input-e" prop-name="claveVehicular" model.bind="info"
+                  model-error.bind="errors" label="Clave vehicular" maxlength="16">
+               </div>
+               <div class="col-lg-3 col-md-3" as-element="input-e" prop-name="modelo" model.bind="info"
+                  model-error.bind="errors" label="Modelo" maxlength="4">
+               </div>
+            </div>
+         </form>
+      </ux-dialog-body>
+      <ux-dialog-footer>
+         <button class="btn" click.trigger="dc.cancel()">Cancelar</button>
+         <button class="btn btn-success" click.trigger="dc.ok()">Editar camión</button>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

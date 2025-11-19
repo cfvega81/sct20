@@ -1,0 +1,53 @@
+<template>
+   <h1 class="text-center">Cuotas de socio</h1>
+   <div class="card card-fit-size">
+      <div class="card-body overflow-auto">
+         <div class="row">
+            <table class="table table-sm">
+               <colgroup>
+                  <col class="col-1_5" />
+                  <col class="col-6_5 overflow-hidden" />
+                  <col class="col-2_5" />
+                  <col class="col-1_5" />
+               </colgroup>
+               <thead>
+                  <tr>
+                     <th>
+                        <div class="form-check">
+                           <input class="form-check-input position-static" type="checkbox" checked.bind="allSelected" />
+                        </div>
+                     </th>
+                     <th>Concepto</th>
+                     <th>Fecha</th>
+                     <th>Importe</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr scope="row" repeat.for="item of items" class="${isSelected(item.cuotaId)}">
+                     <td>
+                        <div class="form-check">
+                           <input class="form-check-input position-static" type="checkbox" model.bind="item.cuotaId"
+                              checked.bind="model.idsParaTimbrar" />
+                        </div>
+                     </td>
+                     <td>
+                        ${item.concepto}
+                     </td>
+                     <td>
+                        ${item.fecha | dateFormat}
+                     </td>
+                     <td>
+                        ${item.importe | currencyFormat}
+                     </td>
+                  </tr>
+               </tbody>
+            </table>
+         </div>
+      </div>
+      <div class="card-footer text-right">
+         <button class="btn btn-circle btn-success" click.trigger="avanzar()">
+            <em class="fas fa-arrow-right"></em>
+         </button>
+      </div>
+   </div>
+</template>

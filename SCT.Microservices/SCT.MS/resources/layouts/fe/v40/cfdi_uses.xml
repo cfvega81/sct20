@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_UsoCFDI" ver="4.0" table="fe_catalogs" type="cfdi" stype="usc" column="data" start="7" end="30" pre-delete="true">
+        <data name="c_UsoCFDI" column="A" property="code" type="string" />
+        <data name="Descripción" column="B" property="name" type="string" />
+        <data name="Física" column="C" property="person" type="string" />
+        <data name="Moral" column="D" property="enterprise" type="string" />
+        <data name="Receptor" column="G" property="receptor" type="string" />
+    </import-fe>
+</imports>

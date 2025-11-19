@@ -1,0 +1,13 @@
+<template bindable="model">
+   <tr>
+      <td>${model.tipoCuota|cuotaTipoFormat}</td>
+      <td>${model.fechaRegistroCuota|dateFormat}</td>
+      <td>${model.estatusCuota|cuotaEstatusFormat}</td>
+   </tr>
+   <tr>
+      <td colspan="3">
+         <div class="col-12 mb-2" as-element="input-e" is-read-only.bind='true' prop-name='concepto' model.bind='model' model-error.bind='errors' label='Concepto'>
+         </div>
+      </td>
+   </tr>
+</template>

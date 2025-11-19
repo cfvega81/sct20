@@ -1,0 +1,53 @@
+<template>
+   <ux-dialog>
+      <ux-dialog-header>
+         Agregar PAC
+      </ux-dialog-header>
+      <ux-dialog-body class="pb-2">
+         <form>
+            <div class="form-group row">
+               <div class="col-6 mb-3">
+                  <label class="col-12 col-form-label">Proveedor:</label>
+                  <select class="custom-select" value.bind="info.proveedor">
+                     <option model.bind="null">Seleccione...</option>
+                     <option model.bind="1">Solución factible</option>
+                  </select>
+               </div>
+               <div class="col-6 mb-3">
+                  <label class="col-12 col-form-label">Ambiente:</label>
+                  <select class="custom-select" value.bind="info.ambiente">
+                     <option model.bind="null">Seleccione...</option>
+                     <option model.bind="1">Pruebas</option>
+                     <option model.bind="2">Productivo</option>
+                  </select>
+               </div>
+               <div class="col-6 mb-3">
+                  <div as-element="input-e" label="Usuario" model.bind="info" prop-name="user" errors.bind="errors"
+                     type="email"></div>
+               </div>
+               <div class="col-6 mb-3">
+                  <button class="btn btn-primary" click.delegate="establecerContrasena()">
+                     Establecer contraseña
+                  </button>
+               </div>
+               <div class="col-12 mb-3">
+                  <div as-element="input-e" label="Url timbrado" model.bind="info" errors.bind="errors"
+                     case-insensitive.bind='true' prop-name="url"></div>
+               </div>
+               <div class="col-12 mb-3">
+                  <div as-element="input-e" label="Url utilerias" model.bind="info" errors.bind="errors"
+                     case-insensitive.bind='true' prop-name="urlUtil"></div>
+               </div>
+               <div class="col-12 mb-3">
+                  <div as-element="input-e" label="Url cancelación" model.bind="info" errors.bind="errors"
+                     case-insensitive.bind='true' prop-name="urlCancel"></div>
+               </div>
+            </div>
+         </form>
+      </ux-dialog-body>
+      <ux-dialog-footer>
+         <button class="btn" click.trigger="dc.cancel()">Cerrar</button>
+         <button class="btn btn-primary" disabled.bind="desabilitado" click.trigger="ok()">Agregar PAC</button>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

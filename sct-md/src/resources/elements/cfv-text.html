@@ -1,0 +1,8 @@
+<template>
+    <input type="text"
+        class="form-control form-control-sm ${hasError ? 'is-invalid' : ''} ${!value ? '' : 'not-empty' }"
+        disabled.bind="readOnly" maxlength="${!maxlength ? 9999 : maxlength}" keyup.capture="CaseEvent($event)"
+        style="text-transform: uppercase;" value.bind="value" />
+    <span class="form-label">${label}</span>
+    <div class="invalid-feedback">${errorText}</div>
+</template>

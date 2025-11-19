@@ -1,0 +1,39 @@
+<template>
+   <require from="./generate-steps/audiencia"></require>
+   <require from="./generate-steps/cardinal"></require>
+   <require from="./generate-steps/seleccionar-socio"></require>
+   <require from="./generate-steps/seleccionar-socios"></require>
+   <require from="./generate-steps/seleccionar-permiso"></require>
+   <require from="./generate-steps/dimension-socios"></require>
+   <require from="./generate-steps/datos"></require>
+   <require from="./generate-steps/verificar"></require>
+   <require from="./generate-steps/finalizar"></require>
+
+   <div class="card shadow mb-4">
+      <div class="card-body">
+         <div class="row">
+            <div class="col-1">
+               <button class="btn btn-circle" if.bind="flow.history.length" click.trigger="flow.back()">
+                  <em class="fas fa-arrow-left"></em>
+               </button>
+            </div>
+            <div class="col-10 breadcrumbs-paneler">
+               <div class="col-12 breadcrumbs-panels">
+                  <div class="breadcrumbs-panel first" as-element="audiencia"></div>
+                  <div class="breadcrumbs-panel" as-element="cardinal"></div>
+                  <div class="breadcrumbs-panel" as-element="seleccionar-socio"></div>
+                  <div class="breadcrumbs-panel" as-element="seleccionar-socios"></div>
+                  <div class="breadcrumbs-panel" as-element="seleccionar-permiso"></div>
+                  <div class="breadcrumbs-panel" as-element="dimension-socios"></div>
+                  <div class="breadcrumbs-panel" as-element="datos"></div>
+                  <div class="breadcrumbs-panel" as-element="verificar"></div>
+                  <div class="breadcrumbs-panel" as-element="finalizar"></div>
+               </div>
+            </div>
+            <div class="col-1">
+            </div>
+         </div>
+      </div>
+   </div>
+
+</template>

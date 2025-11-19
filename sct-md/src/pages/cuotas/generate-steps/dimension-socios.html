@@ -1,0 +1,52 @@
+<template>
+    <h1 class="text-center">¿La cuota será al socio o a sus concesiones?</h1>
+    <div class="card card-fit-size">
+        <div class="card-body">
+            <div class="row h-75">
+                <div class="col-6">
+                    <div class="card border-left shadow h-100 py-2 on-over-resalt to-primary"
+                        click.delegate="dimensionAlSocio()">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    </div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                        Al socio</div>
+                                    <p>Se generará una cuota por cada socio que haya sido seleccionado, si el socio
+                                        tiene mas de una concesión este hecho se ignorará.</p>
+                                </div>
+                                <div class="col-auto">
+                                    <em class="fas fa-users fa-6x text-gray-300"></em>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card border-left shadow h-100 py-2 on-over-resalt to-orange"
+                        click.delegate="dimensionALasConcesiones()">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    </div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                        A sus concesiones</div>
+                                    <p>Se generará una cuota por cada concesión que el socio tiene asignada
+                                        independientemente si la usa o no.</p>
+                                </div>
+                                <div class="col-auto">
+                                    <em class="fas fa-id-card fa-6x text-gray-300"></em>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-right">
+
+        </div>
+    </div>
+</template>

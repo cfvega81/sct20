@@ -1,0 +1,82 @@
+<template>
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">
+                <span>${title} ${cliente.razonSocial}</span>
+                <ul class="cfv-btn-gpo">
+                    <li class="warning">
+                        <a click.trigger="editarContrarecibo()" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Editar contrarecibo" if.bind="!showODT" show.bind="selected">
+                            <em class="fas fa-edit"></em>
+                        </a>
+                    </li>
+                    <li class="danger">
+                        <a click.trigger="cancelarContrarecibo()" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Cancelar contrarecibo" if.bind="!showODT" show.bind="selected">
+                            <span class="fa-stack">
+                                <em class="fas fa-route mt-1 fa-stack-1x"></em>
+                                <em class="fas fa-slash mt-1 fa-stack-1x"></em>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="primary">
+                        <a click.trigger="verDetalle()" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Ver detalle" show.bind="selected">
+                            <em class="fas fa-eye"></em>
+                        </a>
+                    </li>
+                    <li class="success">
+                        <a click.trigger="registrarContrarecibo()" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Registrar contrarecibos">
+                            <em class="fas fa-plus"></em>
+                        </a>
+                    </li>
+                </ul>
+            </h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-sm table-hover full-width" id="${tableId}"
+                    style="width: 100%;">
+                    <caption style="display: none;">&nbsp;</caption>
+                    <colgroup>
+                        <col style="width: 12.5%;" />
+                        <col style="width: 12.5%;" />
+                        <col class="col-4" />
+                        <col class="col-1" />
+                        <col class="col-1" />
+                        <col class="col-1" />
+                        <col style="width: 4.17%;" />
+                        <col style="width: 4.17%;" />
+                    </colgroup>
+                    <thead class="thead-dark">
+                        <tr role="row">
+                            <th>Folio</th>
+                            <th>Fecha</th>
+                            <th>Socio</th>
+                            <th>Cantidad</th>
+                            <th>P.U.</th>
+                            <th>Total</th>
+                            <th>Viajes</th>
+                            <th>Estatus</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                    <tfoot>
+                        <tr class="thead-light">
+                            <th scope="col">
+                                <input class="form-control" type="text" placeholder="Buscar por folio" />
+                            </th>
+                            <th scope="col">
+                                <input class="form-control" type="text" placeholder="Buscar por fecha" />
+                            </th>
+                            <th scope="col">
+                                <input class="form-control" type="text" placeholder="Buscar por socio" />
+                            </th>
+                            <th scope="col" colspan="5"></th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+</template>

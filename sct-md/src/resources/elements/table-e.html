@@ -1,0 +1,36 @@
+<template>
+   <div class="cfv-table d-flex flex-column" role="table">
+      <div class="text-white font-weight-bold mr-3" role="header">
+         <div class="d-flex">
+            <div class="bg-dark text-center p-1 ${col.size}" repeat.for="col of options.columns">
+               ${col.header}
+            </div>
+         </div>
+      </div>
+      <div class="overflow-auto" role="body">
+         <div role="row" class="d-flex ${item.selected ? 'selected' : ''}" repeat.for="item of items"
+            click.delegate="select(item)">
+            <div class="${col.size}" title="${item[col.property]}" repeat.for="col of options.columns">
+               <span class="${col.shake ? 'shake' : ''}" if.bind="!col.canEdit && !col.isAction">
+                  ${col.render(item[col.property], col.format, item)}
+               </span>
+               <div if.bind="col.canEdit && !col.isAction" as-element="input-c" label="" model.bind="item" on-value-changed.bind="col.onChange"
+                  prop-name="${col.property}" tabindex.bind="$index"></div>
+               <button if.bind="col.isAction" class="btn btn-sm ${action.class}" title="${action.title}"
+                  repeat.for="action of col.actions" click.delegate="action.execute(item)">
+                  <em class="fas ${action.icon}"></em>
+               </button>
+            </div>
+         </div>
+      </div>
+      <div class="text-white font-weight-bold mt-auto mr-3" role="footer">
+         <div class="d-flex">
+            <div class="bg-dark p-1 ${col.size}" repeat.for="col of options.columns">
+               <span if.bind="col.hasFooter">
+                  ${col.footer.display}
+               </span>
+            </div>
+         </div>
+      </div>
+   </div>
+</template>

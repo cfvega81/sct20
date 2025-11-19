@@ -1,0 +1,30 @@
+<template>
+    <ux-dialog>
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row">
+                <div class="col-12 mb-1">
+                    <h4>Facturas</h4>
+                </div>
+                <div class="col-2 mb-1" repeat.for="factura of facturas">
+                    <comprobante-visor model.bind="factura"></comprobante-visor>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 mb-1">
+                    <h4>Liquidaciones</h4>
+                </div>
+                <div class="col-2 mb-1" repeat.for="liquidacion of liquidaciones">
+                    ${liquidacion.folio}-${liquidacion.serie}
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn" click.trigger="dc.cancel()">${cancelLabel}
+            </button>
+            <button class="btn btn-success" click.trigger="dc.ok()">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

@@ -1,0 +1,17 @@
+<template>
+   <div class="card shadow mb-4">
+      <div class="card-header py-3">
+         <h6 class="m-0 font-weight-bold text-primary">
+            Registrar de concesión
+         </h6>
+      </div>
+      <div class="card-body">
+         <form class="user" novalidate submit.delegate="false">
+            <div class="form-group row">
+               <div class="col-lg-12 col-md-12" as-element="input-e" prop-name="numero" model.bind="info" model-error.bind="errors" label="N° de concesión">
+               </div>
+            </div>
+         </form>
+      </div>
+   </div>
+</template>

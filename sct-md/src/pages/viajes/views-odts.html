@@ -1,0 +1,27 @@
+<template>
+    <div class="row">
+        <div class="col-12 mb-2">
+            ${title} <b>${cliente.razonSocial} (${cliente.rfc})</b>
+        </div>
+        <div class="col-12 mb-3">
+            <ul class="cfv-btn-gpo">
+                <li class="warning">
+                    <a click.trigger="verOdt()" data-bs-toggle="tooltip" data-bs-placement="top" 
+                        title="Ver detalle" show.bind="selected">
+                        <em class="fas fa-eye"></em>
+                    </a>
+                    <a click.trigger="editOdt()" data-bs-toggle="tooltip" data-bs-placement="top"
+                        title="Editar orden de trabajo" show.bind="selected">
+                        <em class="fas fa-edit"></em>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="col-12" id="views-odts-slick-grid-container">
+            <aurelia-slickgrid grid-id="grid-views-odts" column-definitions.bind="columnDefinitions"
+                on-selected-rows-changed.delegate="onSelected($event.detail.eventData, $event.detail.args)"
+                grid-options.bind="gridOptions" dataset.bind="dataset" dataview.bind="dataview">
+            </aurelia-slickgrid>
+        </div>
+    </div>
+</template>

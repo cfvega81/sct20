@@ -1,0 +1,71 @@
+<template>
+   <div class="card shadow mb-4">
+      <div class="card-header py-3">
+         <h6 class="m-0 font-weight-bold text-primary">
+            Listado de cuotas por pagar
+            <ul class="cfv-btn-gpo">
+               <li class="info">
+                  <a route-href="cuotas-generate" data-bs-toggle="tooltip" data-bs-placement="top"
+                     title="Generar cuota">
+                     <em class="fas fa-file-invoice"></em>
+                  </a>
+               </li>
+               <li class="warning ${selected ? '' : 'inactive'}">
+                  <a click.trigger="pagar()" data-bs-toggle="tooltip" data-bs-placement="top" title="Pagar cuotas">
+                     <em class="fas fa-hand-holding-usd fa-flip-vertical"></em>
+                  </a>
+               </li>
+               <li class="success">
+                  <a click.delegate="import()" data-bs-toggle="tooltip" data-bs-placement="top" title="Importar cuotas">
+                     <em class="fas fa-file-import"></em>
+                  </a>
+               </li>
+               <li class="danger ${selected ? '' : 'inactive'}">
+                  <a click.delegate="cancelar()" data-bs-toggle="tooltip" data-bs-placement="top"
+                     title="Cancelar cuotas">
+                     <span class="fa-stack">
+                        <em class="fas fa-file-invoice fa-stack-1x"></em>
+                        <em class="fas fa-slash fa-stack-1x"></em>
+                     </span>
+                  </a>
+               </li>
+               <li>
+
+               </li>
+               <li class="alarm">
+                  <a route-href="cuotas-pagadas" data-bs-toggle="tooltip" data-bs-placement="top"
+                     title="Cuotas pagadas">
+                     <em class="fas fa-file-invoice-dollar"></em>
+                  </a>
+               </li>
+            </ul>
+         </h6>
+      </div>
+      <div class="card-body">
+         <div class="table-responsive">
+            <table class="table table-striped table-hover table-sm table-hover full-width" id="${tableId}"
+               style="width: 100%;">
+               <caption style="display: none;">&nbsp;</caption>
+               <thead class="thead-dark">
+                  <tr role="row">
+                     <th id="razonSocial">Razón social</th>
+                     <th id="rfc">R.F.C.</th>
+                     <th id="noCuotas"># de cuotas</th>
+                     <th id="importe">Total</th>
+                  </tr>
+               </thead>
+               <tbody></tbody>
+               <tfoot>
+                  <tr class="thead-light">
+                     <th scope="col"><input class="form-control" type="text" placeholder="Buscar por razón social" />
+                     </th>
+                     <th scope="col"><input class="form-control" type="text" placeholder="Buscar por r.f.c." /></th>
+                     <th scope="col"></th>
+                     <th scope="col"></th>
+                  </tr>
+               </tfoot>
+            </table>
+         </div>
+      </div>
+   </div>
+</template>

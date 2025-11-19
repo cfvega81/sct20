@@ -1,0 +1,38 @@
+{
+   "compileOnSave": false,
+   "compilerOptions": {
+      "esModuleInterop": true,
+      "module": "esnext",
+      "typeRoots": [ "./node_modules/@types" ],
+      "types": [],
+      "removeComments": true,
+      "skipLibCheck": true,
+      "emitDecoratorMetadata": true,
+      "experimentalDecorators": true,
+      "noImplicitAny": false,
+      "sourceMap": true,
+      "target": "es5",
+      "lib": ["es2015", "dom"],
+      "moduleResolution": "node",
+      "baseUrl": "src",
+      "noImplicitThis": false,
+      "resolveJsonModule": true,
+      "allowJs": true,
+      "allowSyntheticDefaultImports": true,
+      "paths": {
+         "config/*": ["../config/*"],
+         "models/*": ["models/*"],
+         "components/*": ["components/*"],
+         "contracts/*": ["contracts/*"],
+         "helps/*": ["helps/*"],
+         "services/*": ["services/*"],
+         "helpers/*": ["pages/helpers/*"],
+         "search/*": ["pages/search/*"],
+         "data/*": ["data/*"]
+      }
+   },
+   "include": ["src"],
+   "atom": {
+      "rewriteTsconfig": false
+   }
+}

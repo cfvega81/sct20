@@ -1,0 +1,28 @@
+<template>
+   <ux-dialog>
+      <ux-dialog-header> ${title} </ux-dialog-header>
+      <ux-dialog-body>
+         <div
+            class="row"
+            as-element="busqueda-liquidaciones"
+            items.bind="dataset"
+         ></div>
+         <div class="row">
+            <div class="col-12" id="liquidaciones-slick-grid-container">
+               <aurelia-slickgrid
+                  grid-id="grid-liquidaciones"
+                  column-definitions.bind="columnDefinitions"
+                  on-selected-rows-changed.delegate="onSelected($event.detail.eventData, $event.detail.args)"
+                  on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
+                  grid-options.bind="gridOptions"
+                  dataset.bind="dataset"
+               >
+               </aurelia-slickgrid>
+            </div>
+         </div>
+      </ux-dialog-body>
+      <ux-dialog-footer>
+         <button class="btn" click.trigger="dc.cancel()">${cancelLabel}</button>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

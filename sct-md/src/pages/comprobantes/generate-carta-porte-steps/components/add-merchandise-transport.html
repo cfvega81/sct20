@@ -1,0 +1,43 @@
+<template>
+    <ux-dialog class="small">
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row">
+                <div class="col-12 mb-2">
+                    <input type="text"
+                        class="form-control form-control-sm text-right ${errors.cantidad ? 'is-invalid' : ''} ${!vCantidad ? '' : 'not-empty' }"
+                        maxlength="9999" aria-describedby="cantidad" keydown.capture="cantidad.onKeyDown($event) & self"
+                        keypress.capture="cantidad.onKeyPress($event) & self"
+                        keyup.capture="cantidad.onKeyUp($event) & self" value.bind="vCantidad" />
+                    <span class="form-label">Cantidad</span>
+                    <div class="invalid-feedback">${errors.cantidad}</div>
+                </div>
+                <div class="col-12 mb-2">
+                    <label class="form-label">Origen</label>
+                    <select class="form-control form-control-sm ${errors.origen ? 'is-invalid' : ''}"
+                        value.bind="model.origen">
+                        <option model.bind="null">Seleccione un origen...</option>
+                        <option repeat.for="item of origenes" model.bind="item">${item}</option>
+                    </select>
+                    <div class="invalid-feedback">${errors.origen}</div>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Destino</label>
+                    <select class="form-control form-control-sm ${errors.destino ? 'is-invalid' : ''}"
+                        value.bind="model.destino">
+                        <option model.bind="null">Seleccione un destino...</option>
+                        <option repeat.for="item of destinos" model.bind="item">${item}</option>
+                    </select>
+                    <div class="invalid-feedback">${errors.destino}</div>
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn" click.trigger="dc.cancel()">${cancelLabel}
+            </button>
+            <button class="btn btn-success" click.trigger="ok()">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

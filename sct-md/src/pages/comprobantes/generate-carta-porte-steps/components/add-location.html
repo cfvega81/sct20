@@ -1,0 +1,145 @@
+<template>
+   <ux-dialog class="x-large h-50">
+      <ux-dialog-header> ${title} </ux-dialog-header>
+      <ux-dialog-body>
+         <div class="row">
+            <div class="col-2 mb-2">
+               <label class="form-label">Tipo</label>
+               <select
+                  class="form-control form-control-sm ${errors.tipo ? 'is-invalid' : ''}"
+                  value.bind="model.tipo"
+               >
+                  <option model.bind="null">Seleccione un tipo...</option>
+                  <option repeat.for="item of targets" model.bind="item">
+                     ${item}
+                  </option>
+               </select>
+               <div class="invalid-feedback">${errors.tipo}</div>
+            </div>
+            <div class="col-1">
+               <label class="form-label">Código</label>
+               <input
+                  type="numeric"
+                  value.bind="code | currencyFormat:'(0)'"
+                  maxlength="6"
+                  class="form-control form-control-sm ${errors.code ? 'is-invalid' : ''} ${!code ? '' : 'not-empty' } text-right"
+                  keydown.capture="cCode.onKeyDown($event) & self"
+                  keypress.capture="cCode.onKeyPress($event) & self"
+                  keyup.capture="cCode.onKeyUp($event) & self"
+               />
+               <div class="invalid-feedback">${errors.code}</div>
+            </div>
+            <div class="col-3">
+               <label class="form-label">R.F.C. ${model.tipo}</label>
+               <div class="input-group">
+                  <input
+                     type="text"
+                     class="form-control form-control-sm ${errors.rfc ? 'is-invalid' : ''} ${!model.rfc ? '' : 'not-empty' }"
+                     maxlength="9999"
+                     keyup.capture="RfcCaseEvent($event)"
+                     aria-describedby="rfc"
+                     value.bind="model.rfc"
+                  />
+                  <div class="input-group-append">
+                     <button class="btn btn-sm btn-outline-secondary primary" click.delegate="findRfc()">
+                        <em class="fas fa-search"></em>
+                     </button>
+                  </div>
+               </div>
+               <div class="invalid-feedback">${errors.rfc}</div>
+            </div>
+            <div class="col-3">
+               <label class="form-label">Fecha y Hora</label>
+               <input
+                  type="datetime-local"
+                  class="form-control form-control-sm ${errors.fechaHora ? 'is-invalid' : ''} ${!model.fechaHora ? '' : 'not-empty' } text-right"
+                  aria-describedby="fechaHora"
+                  value.bind="model.fechaHora"
+               />
+               <div class="invalid-feedback">${errors.fechaHora}</div>
+            </div>
+            <div class="col-3" if.bind="model.tipo == 'Destino'">
+               <label class="form-label">Distancia</label>
+               <input
+                  type="numeric"
+                  value.bind="distancia | currencyFormat:'(0)'"
+                  maxlength="6"
+                  class="form-control form-control-sm ${errors.distancia ? 'is-invalid' : ''} ${!distancia ? '' : 'not-empty' } text-right"
+                  keydown.capture="cDistancia.onKeyDown($event) & self"
+                  keypress.capture="cDistancia.onKeyPress($event) & self"
+                  keyup.capture="cDistancia.onKeyUp($event) & self"
+               />
+               <div class="invalid-feedback">${errors.distancia}</div>
+            </div>
+            <div class="col-3" if.bind="model.tipo != 'Destino'"></div>
+            <div class="col-2">
+               <input
+                  type="text"
+                  class="form-control form-control-sm ${errors.codigoPostal ? 'is-invalid' : ''} ${!codigoPostal ? '' : 'not-empty' }"
+                  maxlength="9999"
+                  aria-describedby="codigoPostal"
+                  value.bind="codigoPostal & updateTrigger:'blur'"
+               />
+               <span class="form-label">Código Postal</span>
+               <div class="invalid-feedback">${errors.codigoPostal}</div>
+            </div>
+            <div
+               class="col-2 mb-2"
+               as-element="buscar-pais"
+               id="pais"
+               error.bind="errors.pais"
+               version="${model.version}"
+               selected.two-way="pais"
+            ></div>
+            <div
+               class="col-2 mb-2"
+               as-element="buscar-estado"
+               id="estado"
+               error.bind="errors.estado"
+               version="${model.version}"
+               pais.bind="pais.code"
+               selected.two-way="estado"
+            ></div>
+            <div
+               class="col-3 mb-2"
+               as-element="buscar-municipio"
+               id="municipio"
+               error.bind="errors.municipio"
+               version="${model.version}"
+               estado.bind="estado.code"
+               selected.two-way="municipio"
+            ></div>
+            <div
+               class="col-3 mb-2"
+               as-element="buscar-localidad"
+               id="localidad"
+               error.bind="errors.localidad"
+               version="${model.version}"
+               estado.bind="estado.code"
+               disabled.bind="ignorarLocalidad"
+               selected.two-way="localidad"
+            ></div>
+            <div class="col-9 mb-2"></div>
+            <div class="col-3">
+               <div class="custom-control custom-switch mb-2">
+                  <input
+                     type="checkbox"
+                     class="custom-control-input"
+                     id="cs1"
+                     checked.bind="ignorarLocalidad"
+                  />
+                  <label class="custom-control-label" for="cs1"
+                     >Ignorar localidad</label
+                  >
+               </div>
+            </div>
+         </div>
+      </ux-dialog-body>
+      <ux-dialog-footer>
+         <button class="btn" click.trigger="dc.cancel()">${cancelLabel}</button>
+         <button class="btn btn-success" click.trigger="ok()">
+            ${okLabel}
+         </button>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

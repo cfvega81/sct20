@@ -1,0 +1,32 @@
+﻿@section script {
+    @{
+        int ndx = 0;
+    }
+    @if (ViewBag.Sources.Length > 0)
+    {
+        @foreach (var source in ViewBag.Sources)
+        {
+            if (ndx <= 1)
+            {
+                <script defer src="@source?t=@DateTime.Now.Ticks"></script>
+            }
+            else
+            {
+                <script defer src="@source"></script>
+            }
+            ndx++;
+        }
+    }
+    else
+    {
+        <script>
+            const title_not_config = 'No se encontró el archivo de configuración de Scripts.';
+            setTimeout(() => {
+                const body = document.getElementById("page-top");
+                const h1 = document.createElement("h1");
+                h1.innerText = title_not_config;
+                body.appendChild(h1);
+            }, 500);
+        </script>
+    }
+}

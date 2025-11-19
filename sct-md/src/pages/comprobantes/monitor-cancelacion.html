@@ -1,0 +1,77 @@
+<template>
+   <ux-dialog>
+      <ux-dialog-header>
+         Ver monitoreo de cancelaciones del comprobante ${model.folio}
+         <button
+            class="btn btn-circle btn-sm float-right"
+            click.trigger="dc.close(false)"
+         >
+            <em class="fas fa-times"></em>
+         </button>
+      </ux-dialog-header>
+      <ux-dialog-body>
+         <div>
+            <ul class="cfv-btn-gpo">
+               <li class="danger">
+                  <a
+                     click.delegate="cancelar()"
+                     data-bs-toggle="tooltip"
+                     data-bs-placement="top"
+                     title="Reintentar cancelación"
+                  >
+                     <span class="fa-stack">
+                        <em class="fas fa-file-invoice fa-stack-1x"></em>
+                        <em class="fas fa-slash fa-stack-1x"></em>
+                     </span>
+                  </a>
+               </li>
+            </ul>
+         </div>
+         <div class="table-responsive">
+            <table
+               class="table table-striped table-hover table-sm full-width"
+               id="${tableId}"
+               style="width: 100%"
+            >
+               <colgroup>
+                  <col class="col-7" />
+                  <col class="col-2" />
+                  <col class="col-3" />
+               </colgroup>
+               <thead class="thead-dark">
+                  <tr role="row">
+                     <th>Mensaje</th>
+                     <th>Estatus</th>
+                     <th>Fecha</th>
+                  </tr>
+               </thead>
+               <tfoot>
+                  <tr class="thead-light">
+                     <th scope="col">
+                        <input
+                           type="text"
+                           placeholder="Buscar por mensaje"
+                           class="form-control"
+                        />
+                     </th>
+                     <th scope="col">
+                        <input
+                           type="text"
+                           placeholder="Buscar por estatus"
+                           class="form-control"
+                        />
+                     </th>
+                     <th scope="col">
+                        <input
+                           type="text"
+                           placeholder="Buscar por fecha"
+                           class="form-control"
+                        />
+                     </th>
+                  </tr>
+               </tfoot>
+            </table>
+         </div>
+      </ux-dialog-body>
+   </ux-dialog>
+</template>

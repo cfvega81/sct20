@@ -1,0 +1,59 @@
+<template>
+   <div class="card shadow mb-4">
+      <div class="card-header py-3">
+         <h6 class="m-0 font-weight-bold text-primary">
+
+            Listado de facturas canceladas
+            <a class="btn" data-bs-toggle="tooltip" data-placement="right" title="Ver facturas" route-href="facturas">
+               <em class="fas fa-file-invoice"></em>
+            </a>
+
+            <ul class="cfv-btn-gpo">
+               <li class="warning ${selected ? '' : 'inactive'}">
+                  <a click.delegate="ver()" data-bs-toggle="tooltip" data-bs-placement="top" title="Ver factura">
+                     <em class="fas fa-eye"></em>
+                  </a>
+               </li>
+            </ul>
+         </h6>
+      </div>
+      <div class="card-body">
+         <div class="table-responsive">
+            <table class="table table-striped table-hover table-sm table-hover full-width" id="${tableId}"
+               style="width: 100%;">
+               <caption style="display: none;">&nbsp;</caption>
+               <colgroup>
+                  <col class="col-1" />
+                  <col class="col-3 text-nowrap overflow-hidden" />
+                  <col class="col-2" />
+                  <col class="col-3 text-nowrap overflow-hidden" />
+                  <col />
+                  <col class="col-1" />
+                  <col />
+               </colgroup>
+               <thead class="thead-dark">
+                  <tr role="row">
+                     <th id="folio">Folio</th>
+                     <th id="razonsocial">Razón social</th>
+                     <th id="fechageneracion">Fecha</th>
+                     <th id="atencion">Atención a</th>
+                     <th id="telefono">Teléfono</th>
+                     <th id="total">Total ($)</th>
+                     <th></th>
+                  </tr>
+               </thead>
+               <tbody></tbody>
+               <tfoot>
+                  <tr class="thead-light">
+                     <th scope="col"><input class="form-control" type="text" placeholder="Buscar por folio" /></th>
+                     <th scope="col"><input class="form-control" type="text" placeholder="Buscar por razón social" />
+                     </th>
+                     <th scope="col"><input class="form-control" type="text" placeholder="Buscar por fecha" /></th>
+                     <th scope="col"><input class="form-control" type="text" placeholder="Buscar por atención a" /></th>
+                  </tr>
+               </tfoot>
+            </table>
+         </div>
+      </div>
+   </div>
+</template>

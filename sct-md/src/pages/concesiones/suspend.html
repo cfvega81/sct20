@@ -1,0 +1,20 @@
+<template>
+   <ux-dialog>
+      <ux-dialog-header>
+         Suspender Concesión
+      </ux-dialog-header>
+      <ux-dialog-body>
+         <form class="user">
+            <div class="form-group row">
+               <div class="col-lg-12 col-md-12" as-element="input-e" prop-name="numero" model.bind="info" model-error.bind="errors"
+                  label="N° de concesión" is-read-only.bind="true">
+               </div>
+            </div>
+         </form>
+      </ux-dialog-body>
+      <ux-dialog-footer>
+         <button class="btn" click.trigger="dc.cancel()">Cancelar</button>
+         <button class="btn btn-danger" click.trigger="dc.ok()">Suspender concesión</button>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

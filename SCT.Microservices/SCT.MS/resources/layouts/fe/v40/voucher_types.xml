@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_TipoDeComprobante" ver="4.0" table="fe_catalogs" type="cfdi" stype="tic" column="data" start="6" end="11" pre-delete="true">
+        <data name="c_TipoDeComprobante" column="A" property="code" type="string" />
+        <data name="Descripción" column="B" property="name" type="string" />
+        <data name="Valor máximo" column="C" property="maxValue" type="decimal" />
+    </import-fe>
+</imports>

@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_ClaveUnidad" ver="3.3" table="fe_catalogs" type="cfdi" stype="uni" column="data" start="7" end="2424" pre-delete="true">
+        <data name="c_ClaveUnidad" column="A" property="code" type="string" />
+        <data name="Nombre" column="B" property="name" type="string" />
+        <data name="Descripción" column="C" property="description" type="string" />
+        <data name="Símbolo" column="G" property="symbol" type="string" />
+    </import-fe>
+</imports>

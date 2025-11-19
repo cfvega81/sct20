@@ -1,0 +1,75 @@
+#grid-notas-credito-detalle-container {
+   height: calc(100vh - 59ex);
+}
+
+.step-full-body {
+   height: calc(100vh - 34ex);
+}
+
+ux-dialog ux-dialog-body div.shadow {
+   display: flex;
+   flex-direction: row;
+}
+
+ux-dialog ux-dialog-body div.shadow div.follow {
+   display: flex;
+   flex-direction: row;
+   justify-content: flex-end;
+}
+
+ux-dialog ux-dialog-body div.shadow div.sequence {
+   width: 100px;
+}
+
+ux-dialog ux-dialog-body div.shadow div:not([class]) div.breadcrumbs-paneler {
+   width: unset !important;
+   height: 80vh;
+}
+
+ux-dialog
+   ux-dialog-body
+   div.shadow
+   div:not([class])
+   div.breadcrumbs-paneler
+   div.breadcrumbs-panels {
+   height: 78vh;
+}
+
+ux-dialog
+   ux-dialog-body
+   div.shadow
+   div:not([class])
+   div.breadcrumbs-paneler
+   div.breadcrumbs-panels,
+ux-dialog
+   ux-dialog-body
+   div.shadow
+   div:not([class])
+   div.breadcrumbs-paneler
+   div.breadcrumbs-panels
+   div.breadcrumbs-panel {
+   width: calc(100vw - 300px) !important;
+}
+ux-dialog.small ux-dialog-body {
+   height: calc(70%) !important;
+}
+
+ux-dialog.small ux-dialog-footer {
+   margin-top: 0;
+}
+
+/* ux-dialog-footer.with-actions {
+   display: flex;
+   flex-direction: row;
+   justify-content: space-between;
+}
+
+ux-dialog-footer.with-actions div {
+   display: flex;
+   flex-direction: row;
+   gap: 1ex;
+}
+
+
+
+ */

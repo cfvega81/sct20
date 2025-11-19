@@ -1,0 +1,29 @@
+<template>
+   <ux-dialog>
+      <ux-dialog-header>
+         Cancelar pagos de cuotas
+      </ux-dialog-header>
+      <ux-dialog-body class="pb-2">
+         <form class="user">
+            <div class="form-group mb-0">
+               <div class="row mb-3">
+                  <div class="col-8" as-element="input-e" prop-name="razonSocial" model.bind="info" model-error.bind="errors" label="Razón Social" is-read-only.bind="true">
+                  </div>
+                  <div class="col-4" as-element="input-e" prop-name="rfc" model.bind="info" model-error.bind="errors" label="R.F.C." is-read-only.bind="true">
+                  </div>
+               </div>
+               <div class="row container-fluid px-0 mx-0">
+                  <div as-element="table-e" class="col-12 px-0" options.bind="options" items.bind="items">
+                  </div>
+               </div>
+               <div class="row">
+
+               </div>
+            </div>
+         </form>
+      </ux-dialog-body>
+      <ux-dialog-footer>
+         <button class="btn" click.trigger="dc.cancel()">Cerrar</button>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

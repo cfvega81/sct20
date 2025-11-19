@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" ReportInfo.Created="03/14/2025 23:38:34" ReportInfo.Modified="03/16/2025 10:41:27" ReportInfo.CreatorVersion="2022.2.0.0">
+  <ScriptText>using System;
+using System.Globalization;
+using System.Collections;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Windows.Forms;
+using System.Drawing;
+using System.Data;
+using FastReport;
+using FastReport.Data;
+using FastReport.Dialog;
+using FastReport.Barcode;
+using FastReport.Table;
+using FastReport.Utils;
+
+namespace FastReport
+{
+  public class ReportScript
+  {
+    public string ToStringDate(string date) {
+      var esMx = new CultureInfo(&quot;es-mx&quot;);
+      return DateTime.Parse(date).ToString(&quot;dd MMM, yyyy&quot;, esMx);
+    }
+  }
+}
+</ScriptText>
+  <Styles>
+    <Style Name="RowEven" Fill.Color="Gainsboro" Font="Arial, 10pt"/>
+  </Styles>
+  <Dictionary>
+    <PostgresDataConnection Name="SCT20" ConnectionString="rijcmlq8ZkN6qUj4G/zvKvLeJ9DDCEve+wbNcFr3kQyMmDVBHKNF9eijbJteYTRgn7FkkClWq4HDzpjtiH0dw9Do6YA8SfyvpfMRGbuCmzn/rTWjS8=">
+      <TableDataSource Name="Table" Alias="Generales" DataType="System.Int32" Enabled="true" SelectCommand="with gen as (&#13;&#10;	select &#13;&#10;		s.data-&gt;&gt;'razonSocial'::varchar as razon_social&#13;&#10;		, s.data-&gt;&gt;'calle'::varchar as calle&#13;&#10;		, s.data-&gt;&gt;'numeroExterior'::varchar as numero_exterior&#13;&#10;		, s.data-&gt;&gt;'numeroInterior'::varchar as numero_interior&#13;&#10;		, s.data-&gt;&gt;'codigoPostal'::varchar as codigo_postal&#13;&#10;		, s.data-&gt;&gt;'ciudad'::varchar as ciudad&#13;&#10;		, s.data-&gt;&gt;'estado'::varchar as estado&#13;&#10;		, s.data-&gt;&gt;'pais'::varchar as pais&#13;&#10;		, s.data-&gt;&gt;'rfc'::varchar as rfc&#13;&#10;	from &#13;&#10;		settings s&#13;&#10;	where &#13;&#10;		s.name = 'generales'&#13;&#10;) &#13;&#10;select &#13;&#10;	razon_social, &#13;&#10;	calle || ' #' || numero_exterior || case when numero_interior != '' then '-' || numero_interior else '' end || &#13;&#10;	', C.P. ' || codigo_postal || ', ' || ciudad || ', ' || estado || ', ' || pais as direccion,&#13;&#10; 	rfc&#13;&#10;from gen">
+        <Column Name="razon_social" DataType="System.String"/>
+        <Column Name="direccion" DataType="System.String"/>
+        <Column Name="rfc" DataType="System.String"/>
+      </TableDataSource>
+      <TableDataSource Name="Table1" Alias="Ingresos" DataType="System.Int32" Enabled="true" SelectCommand="SET DateStyle = 'SQL, DMY';&#13;&#10;&#13;&#10;select &#13;&#10;	s.razon_social &#13;&#10;	, sum(ld.importe) importe&#13;&#10;from 	&#13;&#10;	liquidaciones l &#13;&#10;	inner join liquidaciones_deducciones ld on l.liquidacion_id = ld.liquidacion_id &#13;&#10;	inner join socios s on l.socio_id = s.socio_id &#13;&#10;	inner join dimension_fecha df on l.fecha_generacion_id = df.dimension_fecha_id &#13;&#10;where &#13;&#10;	l.estatus = 1&#13;&#10;	and ld.descripcion  = 'Cuota por Manejo de Cuenta'&#13;&#10;	and df.fecha between @fi::date and @ff::date&#13;&#10;group by &#13;&#10;	s.razon_social ">
+        <Column Name="razon_social" DataType="System.String"/>
+        <Column Name="importe" DataType="System.Decimal" Format="Currency"/>
+        <CommandParameter Name="fi" DataType="22" Size="10" Expression="[fecIni]" DefaultValue="01-02-2025"/>
+        <CommandParameter Name="ff" DataType="22" Size="10" Expression="[fecFin]" DefaultValue="28-02-2025"/>
+      </TableDataSource>
+      <TableDataSource Name="Table4" Alias="Totales" DataType="System.Int32" Enabled="true" SelectCommand="SET DateStyle = 'SQL, DMY';&#13;&#10;&#13;&#10;select &#13;&#10;	sum(ld.importe) importe&#13;&#10;from 	&#13;&#10;	liquidaciones l &#13;&#10;	inner join liquidaciones_deducciones ld on l.liquidacion_id = ld.liquidacion_id &#13;&#10;	inner join socios s on l.socio_id = s.socio_id &#13;&#10;	inner join dimension_fecha df on l.fecha_generacion_id = df.dimension_fecha_id &#13;&#10;where &#13;&#10;	l.estatus = 1&#13;&#10;	and ld.descripcion  = 'Cuota por Manejo de Cuenta'&#13;&#10;	and df.fecha between @fi::date and @ff::date&#13;&#10;">
+        <Column Name="importe" DataType="System.Decimal" Format="Currency"/>
+        <CommandParameter Name="fi" DataType="22" Size="10" Expression="[fecIni]"/>
+        <CommandParameter Name="ff" DataType="22" Size="10" Expression="[fecFin]"/>
+      </TableDataSource>
+    </PostgresDataConnection>
+    <Parameter Name="fecIni" DataType="System.String" Expression="&quot;01/02/2025&quot;"/>
+    <Parameter Name="fecFin" DataType="System.String" Expression="&quot;28/02/2025&quot;"/>
+  </Dictionary>
+  <ReportPage Name="Page1" PaperWidth="215.9" PaperHeight="279.4" RawPaperSize="1" FirstPageSource="261" OtherPagesSource="261" LastPageSource="261" Watermark.Font="Arial, 60pt">
+    <ReportTitleBand Name="ReportTitle1" Width="740.5" Height="170.1" CanGrow="true">
+      <TextObject Name="Text1" Width="737.1" Height="18.9" CanGrow="true" Text="[Generales.razon_social]" HorzAlign="Center" Font="Arial, 10pt, style=Bold"/>
+      <TextObject Name="Text2" Top="18.9" Width="737.1" Height="18.9" CanShrink="true" Text="[Generales.direccion]" HorzAlign="Center" Font="Arial, 8pt"/>
+      <TextObject Name="Text3" Top="37.8" Width="737.1" Height="18.9" Text="R.F.C. [Generales.rfc]" HorzAlign="Center" Font="Arial, 8pt"/>
+      <TextObject Name="Text4" Top="66.15" Width="737.1" Height="18.9" CanGrow="true" Text="Reporte de Ingreso por Manejo de Cuenta" HorzAlign="Center" Font="Arial, 14pt, style=Bold"/>
+      <TextObject Name="Text5" Left="37.8" Top="94.5" Width="66.15" Height="18.9" Text="Periodo:" Font="Arial, 9pt, style=Bold"/>
+      <TextObject Name="Text6" Left="103.95" Top="94.5" Width="604.8" Height="18.9" Text="[ToStringDate([fecIni])] al [ToStringDate([fecFin])]" Font="Arial, 10pt, style=Bold, Italic"/>
+      <TextObject Name="Text8" Left="491.4" Top="132.3" Width="113.4" Height="18.9" Text="[Totales.importe]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" Font="Arial, 11pt, style=Bold"/>
+      <TextObject Name="Text7" Left="302.4" Top="132.3" Width="189" Height="18.9" CanGrow="true" Text="Total Ingresado:" HorzAlign="Right" Font="Arial, 11pt, style=Bold"/>
+      <TextObject Name="Text9" Left="302.4" Top="151.2" Width="302.4" Height="18.9" CanGrow="true" CanBreak="false" Text="     " HorzAlign="Right" Font="Arial, 11pt, style=Bold"/>
+    </ReportTitleBand>
+    <PageHeaderBand Name="PageHeader1" Top="172.77" Width="740.5" Height="18.9">
+      <TableObject Name="Table3" Left="122.85" Width="481.93" Height="18.9">
+        <TableColumn Name="Column3" Width="359.12"/>
+        <TableColumn Name="Column4" Width="122.81"/>
+        <TableRow Name="Row3">
+          <TableCell Name="Cell5" Border.Lines="Top, Bottom" Fill.Color="0, 89, 132" Text="Socio" HorzAlign="Center" Font="Arial, 10pt, style=Bold" TextFill.Color="White"/>
+          <TableCell Name="Cell6" Border.Lines="Top, Bottom" Fill.Color="0, 89, 132" Text="Importe" HorzAlign="Center" Font="Arial, 10pt, style=Bold" TextFill.Color="White"/>
+        </TableRow>
+      </TableObject>
+    </PageHeaderBand>
+    <DataBand Name="Data1" Top="194.33" Width="740.5" Height="18.9" DataSource="Table1">
+      <TableObject Name="Table2" Left="122.85" Width="481.36" Height="18.9" EvenStyle="RowEven">
+        <TableColumn Name="Column1" Width="357.77"/>
+        <TableColumn Name="Column2" Width="123.59"/>
+        <TableRow Name="Row1">
+          <TableCell Name="Cell1" Text="[Ingresos.razon_social]" Font="Arial, 10pt"/>
+          <TableCell Name="Cell2" Text="[Ingresos.importe]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" Font="Arial, 10pt"/>
+        </TableRow>
+      </TableObject>
+    </DataBand>
+    <PageFooterBand Name="PageFooter1" Top="215.9" Width="740.5" Height="28.35">
+      <LineObject Name="Line1" Left="122.85" Width="481.95" Border.Width="2" Diagonal="true"/>
+      <TextObject Name="Text10" Left="576.45" Top="9.45" Width="160.65" Height="18.9" Fill.Color="White" Text="Página [Page#] de [TotalPages#]" HorzAlign="Right" Font="Arial, 10pt"/>
+    </PageFooterBand>
+  </ReportPage>
+</Report>

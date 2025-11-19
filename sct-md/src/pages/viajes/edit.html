@@ -1,0 +1,82 @@
+<template>
+    <ux-dialog>
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row">
+                <div class="col-12 mb-2">
+                    <label class="form-label">Camion</label>
+                </div>
+                <div class="col-4 mb-2">
+                    <select class="form-control form-control-sm ${errors.camion ? 'is-invalid' : ''}"
+                        value.bind="camion">
+                        <option model.bind="null">Seleccione un camion...</option>
+                        <option repeat.for="item of trucks" model.bind="item">${item.numero} - ${item.placas}</option>
+                    </select>
+                    <div class="invalid-feedback">${errors.camion}</div>
+                </div>
+                <div class="col-8 mb-2">
+                    <input type="text"
+                        class="form-control form-control-sm ${errors.referencia ? 'is-invalid' : ''} ${!modelo.referencia ? '' : 'not-empty' }"
+                        maxlength="9999" value.bind="modelo.referencia | upperCase" />
+                    <span class="form-label">Referencia</span>
+                    <div class="invalid-feedback">${errors.referencia}</div>
+                </div>
+                <div class="col-12 mb-2">
+                    <input type="text" list="desc-data" autocomplete="off"
+                        class="form-control form-control-sm ${errors.descripcion ? 'is-invalid' : ''} ${!modelo.descripcion ? '' : 'not-empty' }"
+                        maxlength="9999" value.bind="modelo.descripcion | upperCase" />
+                    <span class="form-label">Descripción</span>
+                    <div class="invalid-feedback">${errors.descripcion}</div>
+                    <datalist id="desc-data">
+                        <option repeat.for="desc of descriptions">${desc}</option>
+                    </datalist>
+                </div>
+                <div class="col-4">
+                    <input type="numeric" maxlength="18"
+                        value.bind="modelo.saldo.cantidad | currencyFormat:'(0,0.000000)'"
+                        class="form-control form-control-sm ${errors.cantidad ? 'is-invalid' : ''} ${!modelo.saldo.cantidad ? '' : 'not-empty' } text-right"
+                        keydown.capture="cantidad.onKeyDown($event) & self"
+                        keypress.capture="cantidad.onKeyPress($event) & self"
+                        keyup.capture="cantidad.onKeyUp($event) & self" />
+                    <span class="form-label">Cantidad</span>
+                    <div class="invalid-feedback">${errors.cantidad}</div>
+                </div>
+                <div class="col-4">
+                    <input type="numeric" maxlength="18"
+                        value.bind="modelo.saldo.precioUnidad | currencyFormat:'(0,0.00)'"
+                        class="form-control form-control-sm not-empty text-right" readonly="readonly" />
+                    <span class="form-label">Precio x Unidad</span>
+                </div>
+                <div class="col-4 mb-2">
+                    <input type="numeric" maxlength="18" value.bind="modelo.saldo.subTotal | currencyFormat:'(0,0.00)'"
+                        class="form-control form-control-sm not-empty text-right" readonly="readonly" />
+                    <span class="form-label">Sub-Total</span>
+                </div>
+                <div class="offset-8 col-4 mb-2">
+                    <input type="numeric" maxlength="18"
+                        value.bind="modelo.saldo.impuestosTrasladados | currencyFormat:'(0,0.00)'"
+                        class="form-control form-control-sm not-empty text-right" readonly="readonly" />
+                    <span class="form-label">Impuestos Trasladados</span>
+                </div>
+                <div class="offset-8 col-4 mb-2">
+                    <input type="numeric" maxlength="18"
+                        value.bind="modelo.saldo.impuestosRetenidos | currencyFormat:'(0,0.00)'"
+                        class="form-control form-control-sm not-empty text-right" readonly="readonly" />
+                    <span class="form-label">Impuestos Retenidos</span>
+                </div>
+                <div class="offset-8 col-4 mb-2">
+                    <input type="numeric" maxlength="18" value.bind="modelo.saldo.total | currencyFormat:'(0,0.00)'"
+                        class="form-control form-control-sm not-empty text-right" readonly="readonly" />
+                    <span class="form-label">Total</span>
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn" click.trigger="dc.cancel()">${cancelLabel}
+            </button>
+            <button class="btn btn-success" disabled.bind="!canEdit" click.trigger="ok()">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

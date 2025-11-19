@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_Impuesto" ver="3.3" table="fe_catalogs" type="cfdi" stype="imp" column="data" start="6" end="8" pre-delete="true">
+        <data name="c_Impuesto" column="A" property="code" type="string" />
+        <data name="Descripción" column="B" property="name" type="string" />
+        <data name="Retención" column="C" property="retention" type="string" />
+        <data name="Traslado" column="D" property="translate" type="string" />
+    </import-fe>
+</imports>

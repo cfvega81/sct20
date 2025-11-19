@@ -1,0 +1,10 @@
+<template>
+    <a click.delegate="open()">
+        <template if.bind="!showReference">
+            ${model.folio}-${model.serie}
+        </template>
+        <template if.bind="showReference">
+            ${model.detalle.referencia}
+        </template>
+    </a>
+</template>

@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_Pais" ver="3.3" table="fe_catalogs" type="cfdi" stype="pai" column="data" start="6" end="255" pre-delete="true">
+        <data name="c_Pais" column="A" property="code" type="string" />
+        <data name="Descripción" column="B" property="name" type="string" />
+        <data name="Formato de código postal" column="C" property="postalCode" type="string" />
+        <data name="Formato de Registro de Identidad Tributaria" column="D" property="identity" type="string" />
+    </import-fe>
+</imports>

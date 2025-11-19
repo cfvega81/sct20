@@ -1,0 +1,34 @@
+<template class="input-group has-validation">
+   <input
+      type="text"
+      class="form-control form-control-sm ${error ? 'is-invalid' : ''}"
+      disabled="disabled"
+      value.bind="value"
+      title="${selected.code || selected.id} - ${value}"
+      placeholder.bind="placeholder"
+      aria-label.bind="ariaLabel"
+      aria-describedby.bind="id"
+   />
+   <div class="input-group-append" style="height: calc(1.5em + 0.5rem + 2px)">
+      <button
+         class="btn btn-sm btn-outline-secondary btn-danger text-white"
+         type="button"
+         click.delegate="limpiar()"
+         disabled.bind="disabled"
+         title="Limpiar seleccion..."
+      >
+         <em class="fas fa-backspace"></em>
+      </button>
+      <button
+         class="btn btn-sm btn-outline-secondary btn-primary text-white"
+         type="button"
+         id.bind="id"
+         disabled.bind="disabled"
+         click.delegate="buscar()"
+         title="Buscar..."
+      >
+         <em class="fas fa-search"></em>
+      </button>
+   </div>
+   <div if.bind="error" class="invalid-feedback">${error}</div>
+</template>

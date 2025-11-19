@@ -1,0 +1,30 @@
+<template>
+    <require from="pages/layout/awesome-list.html"></require>
+    <div class="row">
+        <div class="col-xl-6 col-md-6 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        Usuarios
+                    </h6>
+                </div>
+                <div class="card-body" as-element="awesome-list" items.bind="employees" prop-text="fullname"
+                    prop-selected="selected" on-selected.bind="onSelect">
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-6 col-md-6 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        Permisos del usuario
+                    </h6>
+                </div>
+                <div class="card-body" as-element="awesome-list" items.bind="permissions" prop-text="description"
+                    prop-selected="selected">
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

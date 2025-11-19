@@ -1,0 +1,7 @@
+<template bindable="selected, items, titleSelect, selectMessage">
+    <label if.bind="titleSelect" for="">${titleSelect}</label>
+    <select class="form-control custom-select custom-select-sm" value.two-way="selected">
+        <option value="">${selectMessage || 'Seleccione...'}</option>
+        <option repeat.for="item of items" value.bind="item">${item}</option>
+    </select>
+</template>

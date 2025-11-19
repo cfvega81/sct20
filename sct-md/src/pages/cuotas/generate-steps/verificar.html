@@ -1,0 +1,48 @@
+<template>
+    <require from="pages/layout/awesome-list.html"></require>
+    <h1 class="text-center">¿Son correctos los datos?</h1>
+    <div class="card card-fit-size">
+        <div class="card-body">
+            <div class="row full">
+                <div class="col-6">
+                    <div class="row">
+                    </div>
+                    <div class="row" if.bind="model.audiencia == 1">
+                        <p>
+                            <span if.bind="model.cardinalidad == 1">Se realizará la generación de la cuota
+                                dirigida <b>al socio</b> especificado al lado</span>
+                            <span if.bind="model.cardinalidad == 2 && model.seleccion == 1">Se realizará la
+                                generación de las cuotas dirigidas a <b>los socios</b> especificados al
+                                lado</span>
+                            <span if.bind="model.cardinalidad == 2 && model.seleccion == 2">Se realizará la
+                                generación de las cuotas dirigidas a <b>todos socios</b> </span>
+                            <span if.bind="model.dimension == 2">y sus concesiones</span>.
+                        </p>
+                    </div>
+                    <div class="row" if.bind="model.audiencia == 2">
+                        <span>Se realizará la generación de la cuota dirigida a <b>la concesión</b>
+                            especificada la lado.</span>
+                    </div>
+                    <div class="row">
+                        <p>
+                            <span>La cuota <b>${model.tipo == 1 ? 'ordinaria' : 'extraordinaria'}</b> <span
+                                    if.bind="model.periodo == 1">se aplicará el <b>${textoFechaInicial}</b>
+                                </span><span if.bind="model.periodo == 2">de aplicación mensual, se iniciará
+                                    el <b>${textoFechaInicial}</b> y terminará el <b>${textoFechaFinal}</b>
+                                </span><span>bajo el concepto <b>"${model.concepto}"</b> y por el importe de
+                                    <b>${model.importe | currencyFormat }</b>.</span>
+                            </span>
+                        </p>
+                    </div>
+                </div>
+                <div class="col-6 card-body" as-element="awesome-list" items.bind="model.items">
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-right">
+            <button class="btn btn-circle btn-success" click.delegate="next()">
+                <em class="fas fa-arrow-right"></em>
+            </button>
+        </div>
+    </div>
+</template>

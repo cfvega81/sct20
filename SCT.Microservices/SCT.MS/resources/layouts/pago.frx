@@ -1,0 +1,529 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" ReportInfo.Created="05/12/2022 00:28:45" ReportInfo.Modified="08/09/2023 19:53:33" ReportInfo.CreatorVersion="2022.2.0.0" PrintSettings.PrintOnSheetWidth="216" PrintSettings.PrintOnSheetHeight="279">
+  <ScriptText>using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Text.RegularExpressions;
+using System.Windows.Forms;
+using System.Drawing;
+using System.Data;
+using FastReport;
+using FastReport.Data;
+using FastReport.Dialog;
+using FastReport.Barcode;
+using FastReport.Table;
+using FastReport.Utils;
+
+namespace FastReport
+{
+  public class ReportScript
+  {
+    private string[] UNIDADES = new string[10] { &quot;&quot;, &quot;un &quot;, &quot;dos &quot;, &quot;tres &quot;, &quot;cuatro &quot;, &quot;cinco &quot;, &quot;seis &quot;, &quot;siete &quot;, &quot;ocho &quot;, &quot;nueve &quot; };
+
+    private string[] DECENAS = new string[18]
+      {
+      &quot;diez &quot;, &quot;once &quot;, &quot;doce &quot;, &quot;trece &quot;, &quot;catorce &quot;, &quot;quince &quot;, &quot;dieciseis &quot;, &quot;diecisiete &quot;, &quot;dieciocho &quot;, &quot;diecinueve&quot;,
+      &quot;veinte &quot;, &quot;treinta &quot;, &quot;cuarenta &quot;, &quot;cincuenta &quot;, &quot;sesenta &quot;, &quot;setenta &quot;, &quot;ochenta &quot;, &quot;noventa &quot;
+      };
+
+    private string[] CENTENAS = new string[10] { &quot;&quot;, &quot;ciento &quot;, &quot;doscientos &quot;, &quot;trecientos &quot;, &quot;cuatrocientos &quot;, &quot;quinientos &quot;, &quot;seiscientos &quot;, &quot;setecientos &quot;, &quot;ochocientos &quot;, &quot;novecientos &quot; };
+
+    private Regex r;
+
+    public string Convertir(decimal valor, bool mayusculas, string moneda)
+    {
+      string numero = Math.Round(valor, 2).ToString();
+      string literal = &quot;&quot;;
+      numero = numero.Replace(&quot;.&quot;, &quot;,&quot;);
+      if (numero.IndexOf(&quot;,&quot;) == -1)
+      {
+        numero += &quot;,00&quot;;
+      }
+      r = new Regex(&quot;\\d{1,9},\\d{1,2}&quot;);
+      MatchCollection mc = r.Matches(numero);
+      if (mc.Count &gt; 0)
+      {
+        string[] Num = numero.Split(',');
+        string MN = &quot; M.N.&quot;;
+        if (moneda != &quot;PESOS&quot;)
+        {
+          MN = &quot;&quot;;
+        }
+        string parte_decimal = moneda + &quot; &quot; + Num[1] + &quot;/100&quot; + MN;
+        literal = ((int.Parse(Num[0]) == 0) ? &quot;cero &quot; : ((int.Parse(Num[0]) &gt; 999999) ? getMillones(Num[0]) : ((int.Parse(Num[0]) &gt; 999) ? getMiles(Num[0]) : ((int.Parse(Num[0]) &gt; 99) ? getCentenas(Num[0]) : ((int.Parse(Num[0]) &lt;= 9) ? getUnidades(Num[0]) : getDecenas(Num[0]))))));
+        if (mayusculas)
+        {
+          return (literal + parte_decimal).ToUpper();
+        }
+        return literal + parte_decimal;
+      }
+      return literal = null;
+    }
+
+    private string getUnidades(string numero)
+    {
+      string num = numero.Substring(numero.Length - 1);
+      return UNIDADES[int.Parse(num)];
+    }
+
+    private string getDecenas(string num)
+    {
+      int i = int.Parse(num);
+      if (i &lt; 10)
+      {
+        return getUnidades(num);
+      }
+      if (i &gt; 19)
+      {
+        string u = getUnidades(num);
+        if (u.Equals(&quot;&quot;))
+        {
+          return DECENAS[int.Parse(num.Substring(0, 1)) + 8];
+        }
+        return DECENAS[int.Parse(num.Substring(0, 1)) + 8] + &quot;y &quot; + u;
+      }
+      return DECENAS[i - 10];
+    }
+
+    private string getCentenas(string num)
+    {
+      if (int.Parse(num) &gt; 99)
+      {
+        if (int.Parse(num) == 100)
+        {
+          return &quot; cien &quot;;
+        }
+        return CENTENAS[int.Parse(num.Substring(0, 1))] + getDecenas(num.Substring(1));
+      }
+      return getDecenas(int.Parse(num).ToString() ?? &quot;&quot;);
+    }
+
+    private string getMiles(string numero)
+    {
+      string c = numero.Substring(numero.Length - 3);
+      string i = numero.Substring(0, numero.Length - 3);
+      string j = &quot;&quot;;
+      if (int.Parse(i) &gt; 0)
+      {
+        j = getCentenas(i);
+        return j + &quot;mil &quot; + getCentenas(c);
+      }
+      return getCentenas(c) ?? &quot;&quot;;
+    }
+
+    private string getMillones(string numero)
+    {
+      string miles = numero.Substring(numero.Length - 6);
+      string millon = numero.Substring(0, numero.Length - 6);
+      string i = &quot;&quot;;
+      i = ((millon.Length &lt;= 1) ? (getUnidades(millon) + &quot;millon &quot;) : (getCentenas(millon) + &quot;millones &quot;));
+      return i + getMiles(miles);
+    }
+  }
+}</ScriptText>
+  <Styles>
+    <Style Name="bgAzulLigero" Border.Lines="All" Border.Color="227, 242, 253" Fill.Color="227, 242, 253" Font="Arial, 10pt" ApplyTextFill="false" ApplyFont="false"/>
+    <Style Name="bgAzulPesado" Border.Lines="All" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" TextFill.Color="White" Font="Arial Narrow, 10pt, style=Bold"/>
+    <Style Name="fgTituloBlanco" TextFill.Color="White" Font="Verdana, 10pt, style=Bold" ApplyBorder="false" ApplyFill="false"/>
+    <Style Name="fgTitulo" Font="Verdana, 10pt, style=Bold" ApplyBorder="false" ApplyFill="false"/>
+    <Style Name="fgLabel" TextFill.Color="1, 87, 155" Font="Arial Narrow, 10pt, style=Bold" ApplyBorder="false" ApplyFill="false"/>
+    <Style Name="fgText" Font="Arial Narrow, 10pt"/>
+    <Style Name="bdAzulPesado" Border.Lines="All" Border.Color="1, 87, 155" Font="Arial Narrow, 10pt"/>
+  </Styles>
+  <Dictionary>
+    <PostgresDataConnection Name="Data" ConnectionString="rijcmlq8ZkN6qUj4G/zvKvLeJ9DDB6WCp22J48oQEWWvz8/J/Mc6Qb78xcW7wI/hlbeLs1dTGRqYFek7m0N9BN0CAnzZoQnyrt37aSjr8cWnLlk0mw=">
+      <TableDataSource Name="Table" Alias="Comprobantes" DataType="System.Int32" Enabled="true" SelectCommand="select&#13;&#10;	*&#13;&#10;from&#13;&#10;	fn_reporte_comprobante(@uuid) fn&#13;&#10;">
+        <Column Name="uuid" DataType="System.Guid"/>
+        <Column Name="folio" DataType="System.String"/>
+        <Column Name="serie" DataType="System.String"/>
+        <Column Name="forma_pago" DataType="System.String"/>
+        <Column Name="metodo_pago" DataType="System.String"/>
+        <Column Name="sub_total" DataType="System.Decimal"/>
+        <Column Name="descuento" DataType="System.Decimal"/>
+        <Column Name="impuestos_trasladados" DataType="System.Decimal"/>
+        <Column Name="impuestos_retenidos" DataType="System.Decimal"/>
+        <Column Name="total" DataType="System.Decimal"/>
+        <Column Name="version" DataType="System.String"/>
+        <Column Name="version_tfd" DataType="System.String"/>
+        <Column Name="fecha_timbrado" DataType="System.DateTime"/>
+        <Column Name="qr_code" DataType="System.Byte[]" BindableControl="Picture"/>
+        <Column Name="tipo_comprobante" DataType="System.String"/>
+        <Column Name="moneda" DataType="System.String"/>
+        <Column Name="tipo_cambio" DataType="System.String"/>
+        <Column Name="lugar_expedicion" DataType="System.String"/>
+        <Column Name="emisor_razon_social" DataType="System.String"/>
+        <Column Name="emisor_regimen_fiscal" DataType="System.String"/>
+        <Column Name="emisor_rfc" DataType="System.String"/>
+        <Column Name="receptor_razon_social" DataType="System.String"/>
+        <Column Name="receptor_uso_cfdi" DataType="System.String"/>
+        <Column Name="receptor_rfc" DataType="System.String"/>
+        <Column Name="certificado" DataType="System.String"/>
+        <Column Name="certificado_sat" DataType="System.String"/>
+        <Column Name="sello" DataType="System.String"/>
+        <Column Name="sello_sat" DataType="System.String"/>
+        <Column Name="cadena_original" DataType="System.String"/>
+        <Column Name="condiciones_de_pago" DataType="System.String"/>
+        <Column Name="notas" DataType="System.String"/>
+        <CommandParameter Name="uuid" DataType="22" Size="36" Expression="[uuid]" DefaultValue="&quot;00000000-0000-0000-0000-000000000000&quot;"/>
+      </TableDataSource>
+      <TableDataSource Name="Table1" Alias="Conceptos" DataType="System.Int32" Enabled="true" SelectCommand="select&#13;&#10;	*&#13;&#10;from&#13;&#10;	fn_reporte_comprobante_conceptos(@uuid)">
+        <Column Name="uuid" DataType="System.Guid"/>
+        <Column Name="unidad" DataType="System.String"/>
+        <Column Name="clave_unidad" DataType="System.String"/>
+        <Column Name="clave_prod_serv" DataType="System.String"/>
+        <Column Name="cantidad" DataType="System.Decimal"/>
+        <Column Name="descripcion" DataType="System.String"/>
+        <Column Name="importe" DataType="System.Decimal"/>
+        <Column Name="valor_unitario" DataType="System.Decimal"/>
+        <Column Name="clave_impuesto_traslado" DataType="System.String"/>
+        <Column Name="porcentaje_traslado" DataType="System.Decimal"/>
+        <Column Name="impuesto_trasladado" DataType="System.Decimal"/>
+        <Column Name="clave_impuesto_retencion" DataType="System.String"/>
+        <Column Name="porcentaje_retencion" DataType="System.Decimal"/>
+        <Column Name="impuesto_retenido" DataType="System.Decimal"/>
+        <Column Name="total" DataType="System.Decimal" PropName="Column" Calculated="true" Expression="([Conceptos.cantidad]*[Conceptos.valor_unitario])+(([Conceptos.cantidad]*[Conceptos.valor_unitario])*[Conceptos.porcentaje_traslado])-(([Conceptos.cantidad]*[Conceptos.valor_unitario])*[Conceptos.porcentaje_retencion])"/>
+        <CommandParameter Name="uuid" DataType="22" Size="36" Expression="[uuid]" DefaultValue="&quot;00000000-0000-0000-0000-000000000000&quot;"/>
+      </TableDataSource>
+      <TableDataSource Name="Table4" Alias="Pagos" DataType="System.Int32" Enabled="true" SelectCommand="select * from fn_complemento_pago_v33(@uuid)&#13;&#10;">
+        <Column Name="uuid" DataType="System.Guid"/>
+        <Column Name="folio" DataType="System.String"/>
+        <Column Name="serie" DataType="System.String"/>
+        <Column Name="fecha_pago" DataType="System.String"/>
+        <Column Name="forma_pago_p" DataType="System.String"/>
+        <Column Name="moneda_p" DataType="System.String"/>
+        <Column Name="referencia" DataType="System.String"/>
+        <Column Name="documento" DataType="System.String"/>
+        <Column Name="folio_documento" DataType="System.String"/>
+        <Column Name="serie_documento" DataType="System.String"/>
+        <Column Name="moneda_dr" DataType="System.String"/>
+        <Column Name="metodo_pago_dr" DataType="System.String"/>
+        <Column Name="num_parcialidad" DataType="System.String"/>
+        <Column Name="saldo_anterior" DataType="System.Decimal"/>
+        <Column Name="importe_pagado" DataType="System.Decimal"/>
+        <Column Name="saldo_insoluto" DataType="System.Decimal"/>
+        <CommandParameter Name="uuid" DataType="22" Expression="[uuid]"/>
+      </TableDataSource>
+      <TableDataSource Name="Table5" Alias="Pagos40" DataType="System.Int32" Enabled="true" SelectCommand="select * from fn_complemento_pago_v40(@uuid)&#13;&#10;">
+        <Column Name="uuid" DataType="System.Guid"/>
+        <Column Name="folio" DataType="System.String"/>
+        <Column Name="serie" DataType="System.String"/>
+        <Column Name="fecha_pago" DataType="System.String"/>
+        <Column Name="forma_pago_p" DataType="System.String"/>
+        <Column Name="moneda_p" DataType="System.String"/>
+        <Column Name="referencia" DataType="System.String"/>
+        <Column Name="documento" DataType="System.String"/>
+        <Column Name="folio_documento" DataType="System.String"/>
+        <Column Name="serie_documento" DataType="System.String"/>
+        <Column Name="moneda_dr" DataType="System.String"/>
+        <Column Name="metodo_pago_dr" DataType="System.String"/>
+        <Column Name="num_parcialidad" DataType="System.String"/>
+        <Column Name="saldo_anterior" DataType="System.Decimal"/>
+        <Column Name="importe_pagado" DataType="System.Decimal"/>
+        <Column Name="saldo_insoluto" DataType="System.Decimal"/>
+        <CommandParameter Name="uuid" DataType="22" Expression="[uuid]"/>
+      </TableDataSource>
+      <TableDataSource Name="Table7" Alias="Pagos40Totales" DataType="System.Int32" Enabled="true" SelectCommand="select&#13;&#10;	uuid&#13;&#10;	, unnest(xpath('/cfdi:Comprobante/cfdi:Complemento/pago20:Pagos/pago20:Totales/@TotalTrasladosBaseIVA16', cfdi, ns4))::varchar::numeric(18,2) importe&#13;&#10;	, unnest(xpath('/cfdi:Comprobante/cfdi:Complemento/pago20:Pagos/pago20:Totales/@TotalTrasladosImpuestoIVA16', cfdi, ns4))::varchar::numeric(18,2) traslados&#13;&#10;	, unnest(xpath('/cfdi:Comprobante/cfdi:Complemento/pago20:Pagos/pago20:Totales/@TotalRetencionesIVA', cfdi, ns4))::varchar::numeric(18,2) retenciones&#13;&#10;	, unnest(xpath('/cfdi:Comprobante/cfdi:Complemento/pago20:Pagos/pago20:Totales/@MontoTotalPagos', cfdi, ns4))::varchar::numeric(18,2) total&#13;&#10;from&#13;&#10;	fn_comprobantes_xml_v40(@uuid) &#13;&#10;limit &#13;&#10;	1&#13;&#10;;&#13;&#10;">
+        <Column Name="uuid" DataType="System.Guid"/>
+        <Column Name="importe" DataType="System.Decimal"/>
+        <Column Name="traslados" DataType="System.Decimal"/>
+        <Column Name="retenciones" DataType="System.Decimal"/>
+        <Column Name="total" DataType="System.Decimal"/>
+        <CommandParameter Name="uuid" DataType="22" Expression="[uuid]"/>
+      </TableDataSource>
+    </PostgresDataConnection>
+    <Relation Name="Table10_Table12" ParentDataSource="null" ChildDataSource="null" ParentColumns="bienes_transp" ChildColumns="bienes_transp" Enabled="true"/>
+    <Relation Name="Table_Table8" ParentDataSource="Table" ChildDataSource="null" ParentColumns="uuid" ChildColumns="uuid" Enabled="true"/>
+    <Parameter Name="uuid" DataType="System.String" Expression="&quot;5b480bd7-7cec-4685-a034-c211da78159e&quot;"/>
+    <Total Name="subtotal" Expression="[Conceptos.importe]" Evaluator="Data2"/>
+    <Total Name="imptras" Expression="[Conceptos.impuesto_trasladado]" Evaluator="Data2"/>
+    <Total Name="impret" Expression="[Conceptos.impuesto_retenido]" Evaluator="Data2"/>
+    <Total Name="Total" Expression="[Conceptos.total]" Evaluator="Data2"/>
+  </Dictionary>
+  <ReportPage Name="cfdi" PaperWidth="216" PaperHeight="279" Watermark.Font="Arial, 60pt">
+    <ReportTitleBand Name="ReportTitle1" Width="740.88">
+      <TextObject Name="Text54" Left="-9450" Top="-9450" Width="737.1" Height="18.9" Text="Lista de coordinados que tuvieron participación en este comprobante" HorzAlign="Center" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text55" Left="-9450" Top="-9450" Width="737.1" Height="18.9" Text="Lista de coordinados que tuvieron participación en este comprobante" HorzAlign="Center" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text56" Left="-9450" Top="-9450" Width="737.1" Height="18.9" Text="Lista de coordinados que tuvieron participación en este comprobante" HorzAlign="Center" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text57" Left="-9450" Top="-9450" Width="737.1" Height="18.9" Text="Lista de coordinados que tuvieron participación en este comprobante" HorzAlign="Center" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text58" Left="-9450" Top="-9450" Width="737.1" Height="18.9" Text="Lista de coordinados que tuvieron participación en este comprobante" HorzAlign="Center" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text59" Left="-9450" Top="-9450" Width="737.1" Height="18.9" Text="Lista de coordinados que tuvieron participación en este comprobante" HorzAlign="Center" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+    </ReportTitleBand>
+    <PageHeaderBand Name="PageHeader1" Top="4" Width="740.88" Height="255.15">
+      <PictureObject Name="picQrCode" Left="22.68" Top="35.91" Width="119.78" Height="118.75" DataColumn="Comprobantes.qr_code"/>
+      <ShapeObject Name="shCFDI" Width="190.89" Height="37.8" Border.Color="227, 242, 253" Fill.Color="227, 242, 253" Style="bgAzulLigero" Shape="RoundRectangle"/>
+      <TextObject Name="txtCfdi" Width="190.89" Height="37.8" Text="RECIBO DE PAGO [Comprobantes.version]" HorzAlign="Center" VertAlign="Center" Font="Verdana, 10pt, style=Bold" Style="fgTitulo"/>
+      <ShapeObject Name="shRazSoc" Left="192.78" Width="544.32" Height="37.8" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Style="bgAzulPesado" Shape="RoundRectangle"/>
+      <TextObject Name="txtRazSoc" Left="196.56" Width="540.54" Height="37.8" Text="[Comprobantes.emisor_razon_social]" HorzAlign="Center" VertAlign="Center" Font="Verdana, 10pt, style=Bold" TextFill.Color="White" Style="fgTituloBlanco"/>
+      <ShapeObject Name="shEmisor" Top="37.8" Width="18.9" Height="122.85" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Style="bgAzulPesado" Shape="RoundRectangle"/>
+      <TextObject Name="txtEmisor" Top="37.8" Width="18.9" Height="113.4" Text="EMISOR" HorzAlign="Center" VertAlign="Center" Angle="270" Font="Verdana, 10pt, style=Bold" TextFill.Color="White" Style="fgTituloBlanco"/>
+      <TextObject Name="Text1" Left="151.2" Top="37.8" Width="122.85" Height="18.9" Text="RFC:" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text2" Left="151.2" Top="56.7" Width="122.85" Height="18.9" Text="REGIMEN FISCAL:" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text3" Left="151.2" Top="75.6" Width="122.85" Height="18.9" Text="FORMA DE PAGO:" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text4" Left="151.2" Top="94.5" Width="122.85" Height="18.9" Text="METODO DE PAGO:" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text5" Left="151.2" Top="113.4" Width="122.85" Height="18.9" Text="EXPEDIDO EN:" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text6" Left="434.7" Top="37.8" Width="160.65" Height="18.9" Text="TIPO DE COMPROBANTE:" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text7" Left="434.7" Top="56.7" Width="160.65" Height="18.9" Text="FOLIO / SERIE:" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text8" Left="434.7" Top="75.6" Width="160.65" Height="18.9" Text="MONEDA:" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text9" Left="434.7" Top="94.5" Width="160.65" Height="18.9" Text="TIPO DE CAMBIO:" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text10" Left="434.7" Top="113.4" Width="160.65" Height="18.9" Text="EXPEDIDO EL:" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text11" Left="434.7" Top="132.3" Width="160.65" Height="18.9" Text="CERTIFICADO:" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text12" Left="595.35" Top="37.8" Width="141.75" Height="18.9" Text="[Comprobantes.tipo_comprobante]" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text13" Left="595.35" Top="56.7" Width="141.75" Height="18.9" Text="[Comprobantes.folio] - [Comprobantes.serie]" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text14" Left="595.35" Top="75.6" Width="141.75" Height="18.9" Text="[Comprobantes.moneda]" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text15" Left="595.35" Top="94.5" Width="141.75" Height="18.9" Text="[Comprobantes.tipo_cambio]" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text16" Left="595.35" Top="113.4" Width="141.75" Height="18.9" Text="[Comprobantes.fecha_timbrado]" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text17" Left="595.35" Top="132.3" Width="141.75" Height="18.9" Text="[Comprobantes.certificado]" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text18" Left="274.05" Top="37.8" Width="160.65" Height="18.9" Text="[Comprobantes.emisor_rfc]" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text19" Left="274.05" Top="56.7" Width="217.35" Height="18.9" Text="[Comprobantes.emisor_regimen_fiscal]" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text20" Left="274.05" Top="75.6" Width="217.35" Height="18.9" Text="[Comprobantes.forma_pago]" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text21" Left="274.05" Top="94.5" Width="217.35" Height="18.9" Text="[Comprobantes.metodo_pago]" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text22" Left="274.05" Top="113.4" Width="160.65" Height="18.9" Text="[Comprobantes.lugar_expedicion]" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <ShapeObject Name="Shape1" Left="9.45" Top="151.2" Width="718.2" Height="9.45" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Style="bgAzulPesado" Shape="RoundRectangle"/>
+      <ShapeObject Name="Shape2" Left="718.2" Top="151.2" Width="18.9" Height="103.95" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Style="bgAzulPesado" Shape="RoundRectangle"/>
+      <TextObject Name="Text23" Left="718.2" Top="160.65" Width="18.9" Height="94.5" Text="RECEPTOR" HorzAlign="Center" VertAlign="Center" Angle="270" Font="Verdana, 10pt, style=Bold" TextFill.Color="White" Style="fgTituloBlanco"/>
+      <TextObject Name="Text24" Top="160.65" Width="94.5" Height="18.9" Text="CLIENTE:" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text25" Left="94.5" Top="160.65" Width="623.7" Height="18.9" Text="[Comprobantes.receptor_razon_social]" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text26" Top="179.55" Width="94.5" Height="18.9" Text="RFC:" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text27" Left="245.7" Top="179.55" Width="94.5" Height="18.9" Text="USO DE CFDI:" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text28" Left="94.5" Top="179.55" Width="151.2" Height="18.9" Text="[Comprobantes.receptor_rfc]" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text29" Left="340.2" Top="179.55" Width="378" Height="18.9" Text="[Comprobantes.receptor_uso_cfdi]" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text30" Top="198.45" Width="151.2" Height="18.9" Text="CONDICIONES DE PAGO:" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text31" Top="217.35" Width="718.2" Height="37.8" Text="[Comprobantes.condiciones_de_pago]" Font="Arial Narrow, 10pt" Style="fgText"/>
+    </PageHeaderBand>
+    <DataBand Name="Data1" Top="263.15" Width="740.88" Height="18.9" Guides="0">
+      <SubreportObject Name="detVenta" Width="737.1" Height="18.9" ReportPage="pagDV"/>
+    </DataBand>
+    <DataBand Name="Data6" Top="286.05" Width="740.88" Height="18.9">
+      <SubreportObject Name="detPagos" Width="737.1" Height="18.9" ReportPage="pagPays"/>
+    </DataBand>
+    <DataBand Name="Data7" Top="308.95" Width="740.88" Height="17.01">
+      <SubreportObject Name="detPagos40Totales" Width="737.1" Height="17.01" ReportPage="pagPagos40Totales"/>
+    </DataBand>
+    <DataBand Name="Data4" Top="329.96" Width="740.88" Height="17.01">
+      <SubreportObject Name="detPagos40" Width="737.1" Height="17.01" ReportPage="pagPays40"/>
+    </DataBand>
+    <ReportSummaryBand Name="ReportSummary1" Top="350.97" Width="740.88" Height="202.23">
+      <TextObject Name="Text60" Width="737.1" Height="18.9" Text="Notas" HorzAlign="Center" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text61" Top="18.9" Width="737.1" Height="18.9" CanGrow="true" Text="[Comprobantes.notas]" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <ShapeObject Name="Shape4" Left="-5.67" Top="39.69" Width="18.9" Height="162.54" Anchor="Top, Bottom, Left" GroupIndex="1" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Style="bgAzulPesado" Shape="RoundRectangle"/>
+      <ShapeObject Name="Shape5" Left="9.45" Top="39.69" Width="727.65" Height="9.45" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Style="bgAzulPesado" Shape="RoundRectangle"/>
+      <TextObject Name="Text35" Left="18.9" Top="49.14" Width="236.25" Height="18.9" Text="UUID:" HorzAlign="Center" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text37" Left="302.4" Top="49.14" Width="170.1" Height="18.9" Text="NO CERTIFICADO:" HorzAlign="Center" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text39" Left="585.9" Top="49.14" Width="151.2" Height="18.9" Text="CERTIFICADO EL:" HorzAlign="Center" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text36" Left="18.9" Top="68.04" Width="236.25" Height="18.9" Text="[Comprobantes.uuid]" HorzAlign="Center" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text38" Left="302.4" Top="68.04" Width="170.1" Height="18.9" Text="[Comprobantes.certificado_sat]" HorzAlign="Center" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text40" Left="585.9" Top="68.04" Width="151.2" Height="18.9" Text="[Comprobantes.fecha_timbrado]" HorzAlign="Center" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text41" Left="18.9" Top="86.94" Width="236.25" Height="18.9" Text="SELLO CFD:" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text42" Left="18.9" Top="105.84" Width="718.2" Height="18.9" CanGrow="true" Text="[Comprobantes.sello]" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text43" Left="18.9" Top="124.74" Width="236.25" Height="18.9" Text="SELLO SAT:" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text44" Left="18.9" Top="143.64" Width="718.2" Height="18.9" CanGrow="true" Text="[Comprobantes.sello_sat]" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text45" Left="18.9" Top="162.54" Width="236.25" Height="18.9" Text="CADENA ORIGINAL:" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+      <TextObject Name="Text46" Left="18.9" Top="181.44" Width="718.2" Height="18.9" CanGrow="true" Text="[Comprobantes.cadena_original]" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+      <TextObject Name="Text34" Left="-5.67" Top="39.69" Width="18.9" Height="162.54" Anchor="Top, Bottom, Left" GroupIndex="1" Text="COMPROBANTE" HorzAlign="Center" VertAlign="Center" Angle="270" Font="Verdana, 10pt, style=Bold" TextFill.Color="White" Style="fgTituloBlanco"/>
+      <TextObject Name="Text73" Left="453.6" Top="164.43" Width="283.5" Height="17.01" Text="Documento impreso el: [Date]" HorzAlign="Right" Font="Arial Narrow, 8pt"/>
+    </ReportSummaryBand>
+  </ReportPage>
+  <ReportPage Name="pagDV" PaperWidth="216" PaperHeight="279" Watermark.Font="Arial, 60pt">
+    <DataBand Name="Data2" Top="21.57" Width="740.88" Height="37.8" CanGrow="true" DataSource="Table1">
+      <TableObject Name="Table2" Width="736.88" Height="37.8">
+        <TableColumn Name="Column1" Width="92.11"/>
+        <TableColumn Name="Column2" Width="92.11"/>
+        <TableColumn Name="Column3" Width="92.11"/>
+        <TableColumn Name="Column4" Width="92.11"/>
+        <TableColumn Name="Column5" Width="92.11"/>
+        <TableColumn Name="Column6" Width="92.11"/>
+        <TableColumn Name="Column7" Width="92.11"/>
+        <TableColumn Name="Column8" Width="92.11"/>
+        <TableRow Name="Row2" AutoSize="true">
+          <TableCell Name="Cell6" Border.Lines="All" Border.Color="1, 87, 155" Text="[Conceptos.descripcion]" Font="Arial Narrow, 10pt" Style="fgText" ColSpan="5"/>
+          <TableCell Name="Cell7" Border.Lines="All" Border.Color="1, 87, 155" Font="Arial Narrow, 10pt" Style="fgText"/>
+          <TableCell Name="Cell8" Border.Lines="All" Border.Color="1, 87, 155" Font="Arial Narrow, 10pt" Style="fgText"/>
+          <TableCell Name="Cell9" Border.Lines="All" Border.Color="1, 87, 155" Font="Arial Narrow, 10pt" Style="fgText"/>
+          <TableCell Name="Cell10" Border.Lines="All" Border.Color="1, 87, 155" Font="Arial Narrow, 10pt" Style="fgText"/>
+          <TableCell Name="Cell29" Border.Lines="All" Border.Color="1, 87, 155" Text="[Conceptos.porcentaje_traslado]" Format="Percent" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+          <TableCell Name="Cell30" Border.Lines="All" Border.Color="1, 87, 155" Text="[Conceptos.porcentaje_retencion]" Format="Percent" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+          <TableCell Name="Cell31" Border.Lines="All" Border.Color="1, 87, 155" Font="Arial Narrow, 10pt" Style="fgText"/>
+        </TableRow>
+        <TableRow Name="Row3">
+          <TableCell Name="Cell11" Border.Lines="All" Border.LeftLine.Color="1, 87, 155" Border.TopLine.Color="1, 87, 155" Border.RightLine.Color="1, 87, 155" Border.BottomLine.Color="1, 87, 155" Border.BottomLine.Width="2" Text="[Conceptos.clave_prod_serv]" HorzAlign="Center" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+          <TableCell Name="Cell12" Border.Lines="All" Border.LeftLine.Color="1, 87, 155" Border.TopLine.Color="1, 87, 155" Border.RightLine.Color="1, 87, 155" Border.BottomLine.Color="1, 87, 155" Border.BottomLine.Width="2" Text="[Conceptos.clave_unidad]" HorzAlign="Center" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+          <TableCell Name="Cell13" Border.Lines="All" Border.LeftLine.Color="1, 87, 155" Border.TopLine.Color="1, 87, 155" Border.RightLine.Color="1, 87, 155" Border.BottomLine.Color="1, 87, 155" Border.BottomLine.Width="2" Text="[Conceptos.cantidad]" Format="Number" Format.UseLocale="true" Format.DecimalDigits="6" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+          <TableCell Name="Cell14" Border.Lines="All" Border.LeftLine.Color="1, 87, 155" Border.TopLine.Color="1, 87, 155" Border.RightLine.Color="1, 87, 155" Border.BottomLine.Color="1, 87, 155" Border.BottomLine.Width="2" Text="[Conceptos.valor_unitario]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+          <TableCell Name="Cell15" Border.Lines="All" Border.LeftLine.Color="1, 87, 155" Border.TopLine.Color="1, 87, 155" Border.RightLine.Color="1, 87, 155" Border.BottomLine.Color="1, 87, 155" Border.BottomLine.Width="2" Text="[Conceptos.importe]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+          <TableCell Name="Cell32" Border.Lines="All" Border.LeftLine.Color="1, 87, 155" Border.TopLine.Color="1, 87, 155" Border.RightLine.Color="1, 87, 155" Border.BottomLine.Color="1, 87, 155" Border.BottomLine.Width="2" Text="[Conceptos.impuesto_trasladado]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+          <TableCell Name="Cell33" Border.Lines="All" Border.LeftLine.Color="1, 87, 155" Border.TopLine.Color="1, 87, 155" Border.RightLine.Color="1, 87, 155" Border.BottomLine.Color="1, 87, 155" Border.BottomLine.Width="2" Text="[Conceptos.impuesto_retenido]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+          <TableCell Name="Cell34" Border.Lines="All" Border.LeftLine.Color="1, 87, 155" Border.TopLine.Color="1, 87, 155" Border.RightLine.Color="1, 87, 155" Border.BottomLine.Color="1, 87, 155" Border.BottomLine.Width="2" Text="[Conceptos.total]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" VertAlign="Center" Font="Arial Narrow, 10pt" Style="fgText"/>
+        </TableRow>
+      </TableObject>
+      <DataHeaderBand Name="DataHeader2" Width="740.88" Height="18.9">
+        <TableObject Name="Table6" Width="736.88" Height="18.9">
+          <TableColumn Name="Column17" Width="92.11"/>
+          <TableColumn Name="Column18" Width="92.11"/>
+          <TableColumn Name="Column19" Width="92.11"/>
+          <TableColumn Name="Column20" Width="92.11"/>
+          <TableColumn Name="Column21" Width="92.11"/>
+          <TableColumn Name="Column22" Width="92.11"/>
+          <TableColumn Name="Column23" Width="92.11"/>
+          <TableColumn Name="Column24" Width="92.11"/>
+          <TableRow Name="Row11">
+            <TableCell Name="Cell80" Border.Lines="All" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Text="Cve Prod/Serv" HorzAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+            <TableCell Name="Cell81" Border.Lines="All" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Text="Cve Unidad" HorzAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+            <TableCell Name="Cell82" Border.Lines="All" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Text="Cantidad" HorzAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+            <TableCell Name="Cell83" Border.Lines="All" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Text="Precio Unidad" HorzAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+            <TableCell Name="Cell84" Border.Lines="All" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Text="Sub Total" HorzAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+            <TableCell Name="Cell85" Border.Lines="All" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Text="IVA" HorzAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+            <TableCell Name="Cell86" Border.Lines="All" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Text="Retención" HorzAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+            <TableCell Name="Cell87" Border.Lines="All" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Text="Total" HorzAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          </TableRow>
+        </TableObject>
+      </DataHeaderBand>
+      <DataFooterBand Name="DataFooter1" Top="62.03" Width="740.88" Height="75.6">
+        <TableObject Name="Table3" Left="491.4" Width="245.48" Height="75.6" Border.Lines="All" Border.Color="1, 87, 155">
+          <TableColumn Name="Column9" Width="153.37"/>
+          <TableColumn Name="Column10" Width="92.11"/>
+          <TableRow Name="Row4">
+            <TableCell Name="Cell35" Border.Lines="All" Border.LeftLine.Color="1, 87, 155" Border.TopLine.Color="1, 87, 155" Border.RightLine.Color="1, 87, 155" Border.BottomLine.Color="White" Border.BottomLine.Width="2" Fill.Color="1, 87, 155" Text="Sub Total" HorzAlign="Right" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+            <TableCell Name="Cell36" Border.Lines="All" Border.Color="1, 87, 155" Text="[subtotal]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" Font="Arial Narrow, 10pt" Style="fgText"/>
+          </TableRow>
+          <TableRow Name="Row5">
+            <TableCell Name="Cell40" Border.Lines="All" Border.LeftLine.Color="1, 87, 155" Border.TopLine.Color="1, 87, 155" Border.RightLine.Color="1, 87, 155" Border.BottomLine.Color="White" Border.BottomLine.Width="2" Fill.Color="1, 87, 155" Text="Impuestos Trasladados" HorzAlign="Right" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+            <TableCell Name="Cell41" Border.Lines="All" Border.Color="1, 87, 155" Text="[imptras]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" Font="Arial Narrow, 10pt" Style="fgText"/>
+          </TableRow>
+          <TableRow Name="Row6">
+            <TableCell Name="Cell45" Border.Lines="All" Border.LeftLine.Color="1, 87, 155" Border.TopLine.Color="1, 87, 155" Border.RightLine.Color="1, 87, 155" Border.BottomLine.Color="White" Border.BottomLine.Width="2" Fill.Color="1, 87, 155" Text="Impuestos Retenidos" HorzAlign="Right" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+            <TableCell Name="Cell46" Border.Lines="All" Border.Color="1, 87, 155" Text="[impret]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" Font="Arial Narrow, 10pt" Style="fgText"/>
+          </TableRow>
+          <TableRow Name="Row7">
+            <TableCell Name="Cell50" Border.Lines="All" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Text="Total" HorzAlign="Right" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+            <TableCell Name="Cell51" Border.Lines="All" Border.Color="1, 87, 155" Text="[Total]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" Font="Arial Narrow, 10pt" Style="fgText"/>
+          </TableRow>
+        </TableObject>
+        <ShapeObject Name="Shape3" Width="491.4" Height="75.6" Anchor="Top, Bottom, Left, Right" Border.Color="1, 87, 155" Shape="RoundRectangle" Curve="1"/>
+        <TextObject Name="Text32" Width="132.3" Height="18.9" Text="CANTIDAD EN LETRA:" VertAlign="Center" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="1, 87, 155" Style="fgLabel"/>
+        <TextObject Name="Text33" Top="18.9" Width="491.4" Height="56.7" Anchor="Top, Bottom, Left, Right" Text="[Convertir([Total], true, &quot;PESOS&quot;)]" Font="Arial Narrow, 10pt" Style="fgText"/>
+      </DataFooterBand>
+    </DataBand>
+  </ReportPage>
+  <ReportPage Name="pagPays" PaperWidth="216" PaperHeight="279" Watermark.Font="Arial, 60pt">
+    <DataBand Name="Data3" Top="19.68" Width="740.88" Height="113.4" CanGrow="true" DataSource="Table4">
+      <TableObject Name="Table13" Width="736.4" Height="113.4">
+        <TableColumn Name="Column25" Width="122.88"/>
+        <TableColumn Name="Column26" Width="355.32"/>
+        <TableColumn Name="Column27" Width="117.21"/>
+        <TableColumn Name="Column28" Width="140.99"/>
+        <TableRow Name="Row12">
+          <TableCell Name="Cell88" Border.Lines="Top, Bottom" Border.Color="White" Fill.Color="1, 87, 155" Text="MONEDA" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell89" Text="[Pagos.moneda_dr]" Font="Arial Narrow, 10pt"/>
+          <TableCell Name="Cell90" Border.Lines="Top, Bottom" Border.Color="White" Fill.Color="1, 87, 155" Text="# PARCIALIDAD" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell91" Text="[Pagos.num_parcialidad]" HorzAlign="Right" Font="Arial Narrow, 10pt"/>
+        </TableRow>
+        <TableRow Name="Row13">
+          <TableCell Name="Cell93" Border.Lines="Top, Bottom" Border.Color="White" Fill.Color="1, 87, 155" Text="FORMA DE PAGO" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell94" Text="[Pagos.forma_pago_p]" Font="Arial Narrow, 10pt"/>
+          <TableCell Name="Cell95" Border.Lines="Top, Bottom" Border.Color="White" Fill.Color="1, 87, 155" Text="SALDO ANTERIOR" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell96" Text="[Pagos.saldo_anterior]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" Font="Arial Narrow, 10pt"/>
+        </TableRow>
+        <TableRow Name="Row14">
+          <TableCell Name="Cell98" Border.Lines="Top, Bottom" Border.Color="White" Fill.Color="1, 87, 155" Text="MÉTODO DE PAGO" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell99" Text="[Pagos.metodo_pago_dr]" Font="Arial Narrow, 10pt"/>
+          <TableCell Name="Cell100" Border.Lines="Top, Bottom" Border.Color="White" Fill.Color="1, 87, 155" Text="IMPORTE PAGADO" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell101" Text="[Pagos.importe_pagado]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" Font="Arial Narrow, 10pt"/>
+        </TableRow>
+        <TableRow Name="Row15">
+          <TableCell Name="Cell103" Border.Lines="Top, Bottom" Border.Color="White" Fill.Color="1, 87, 155" Text="FECHA DE PAGO" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell104" Text="[Pagos.fecha_pago]" Font="Arial Narrow, 10pt"/>
+          <TableCell Name="Cell105" Border.Lines="Top, Bottom" Border.Color="White" Fill.Color="1, 87, 155" Text="SALDO INSOLUTO" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell106" Text="[Pagos.saldo_insoluto]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" Font="Arial Narrow, 10pt"/>
+        </TableRow>
+        <TableRow Name="Row16">
+          <TableCell Name="Cell108" Border.Lines="Top, Bottom" Border.Color="White" Fill.Color="1, 87, 155" Text="FACTURA" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell109" Text="[Pagos.folio_documento]-[Pagos.serie_documento]" Font="Arial Narrow, 10pt" ColSpan="3"/>
+          <TableCell Name="Cell110" Font="Arial, 10pt"/>
+          <TableCell Name="Cell111" Font="Arial, 10pt"/>
+        </TableRow>
+        <TableRow Name="Row17">
+          <TableCell Name="Cell112" Border.Lines="Top, Bottom" Border.Color="White" Fill.Color="1, 87, 155" Text="DOCUMENTO" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell113" Text="[Pagos.documento]" Font="Arial Narrow, 10pt" ColSpan="3"/>
+          <TableCell Name="Cell114" Font="Arial, 10pt"/>
+          <TableCell Name="Cell115" Font="Arial, 10pt"/>
+        </TableRow>
+      </TableObject>
+      <DataHeaderBand Name="DataHeader1" Width="740.88" Height="17.01">
+        <TextObject Name="Text74" Width="737.1" Height="17.01" Border.Lines="All" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Text="COMPLEMENTO DE RECEPCION DE PAGOS" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+      </DataHeaderBand>
+    </DataBand>
+  </ReportPage>
+  <ReportPage Name="pagPays40" PaperWidth="216" PaperHeight="279" Watermark.Font="Arial, 60pt">
+    <DataBand Name="Data5" Width="740.88" Height="75.6" DataSource="Table5">
+      <TableObject Name="Table14" Width="738.19" Height="75.6">
+        <TableColumn Name="Column29" Width="129.48"/>
+        <TableColumn Name="Column30" Width="89.74"/>
+        <TableColumn Name="Column31" Width="106.81"/>
+        <TableColumn Name="Column32" Width="147.57"/>
+        <TableColumn Name="Column33" Width="118.12"/>
+        <TableColumn Name="Column34" Width="146.47"/>
+        <TableRow Name="Row18">
+          <TableCell Name="Cell116" Border.Lines="Top, Bottom" Border.Color="White" Fill.Color="1, 87, 155" Text="MONEDA" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell117" Text="[Pagos40.moneda_dr]" Font="Arial Narrow, 10pt"/>
+          <TableCell Name="Cell118" Border.Lines="Top, Bottom" Border.Color="White" Fill.Color="1, 87, 155" Text="FECHA DE PAGO" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell119" Text="[Pagos40.fecha_pago]" HorzAlign="Right" Font="Arial Narrow, 10pt"/>
+          <TableCell Name="Cell140" Border.Lines="All" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Text="SALDO ANTERIOR" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell141" Text="[Pagos40.saldo_anterior]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" Font="Arial Narrow, 10pt" Style="fgText"/>
+        </TableRow>
+        <TableRow Name="Row19">
+          <TableCell Name="Cell120" Border.Lines="Top, Bottom" Border.Color="White" Fill.Color="1, 87, 155" Text="FORMA DE PAGO" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell121" Text="[Pagos40.forma_pago_p]" Font="Arial Narrow, 10pt"/>
+          <TableCell Name="Cell122" Border.Lines="Top, Bottom" Border.Color="White" Fill.Color="1, 87, 155" Text="# PARCIALIDAD" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell123" Text="[Pagos40.num_parcialidad]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" Font="Arial Narrow, 10pt"/>
+          <TableCell Name="Cell142" Border.Lines="All" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Text="IMPORTE PAGADO" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell143" Text="[Pagos40.importe_pagado]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" Font="Arial Narrow, 10pt" Style="fgText"/>
+        </TableRow>
+        <TableRow Name="Row20">
+          <TableCell Name="Cell124" Border.Lines="Top, Bottom" Border.Color="White" Fill.Color="1, 87, 155" Text="MÉTODO DE PAGO" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell125" Text="[Pagos40.metodo_pago_dr]" Font="Arial Narrow, 10pt"/>
+          <TableCell Name="Cell126" Border.Lines="Top, Bottom" Border.Color="White" Fill.Color="1, 87, 155" Text="FACTURA" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell127" Text="[Pagos40.folio_documento]-[Pagos40.serie_documento]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" Font="Arial Narrow, 10pt"/>
+          <TableCell Name="Cell144" Border.Lines="All" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Text="SALDO INSOLUTO" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell145" Text="[Pagos40.saldo_insoluto]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" Font="Arial Narrow, 10pt" Style="fgText"/>
+        </TableRow>
+        <TableRow Name="Row23">
+          <TableCell Name="Cell136" Border.Lines="Bottom" Border.LeftLine.Color="White" Border.TopLine.Color="White" Border.RightLine.Color="White" Border.BottomLine.Color="1, 87, 155" Border.BottomLine.Width="2" Fill.Color="1, 87, 155" Text="DOCUMENTO" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell137" Border.Lines="Bottom" Border.BottomLine.Color="1, 87, 155" Border.BottomLine.Width="2" Text="[Pagos40.documento]" Font="Arial Narrow, 10pt" ColSpan="3"/>
+          <TableCell Name="Cell138" Border.Lines="Bottom" Border.BottomLine.Color="1, 87, 155" Border.BottomLine.Width="2" Font="Arial, 10pt"/>
+          <TableCell Name="Cell139" Border.Lines="Bottom" Border.BottomLine.Color="1, 87, 155" Border.BottomLine.Width="2" Font="Arial, 10pt"/>
+          <TableCell Name="Cell150" Border.Lines="Bottom" Border.BottomLine.Color="1, 87, 155" Border.BottomLine.Width="2" Font="Arial, 10pt"/>
+          <TableCell Name="Cell151" Border.Lines="Bottom" Border.BottomLine.Color="1, 87, 155" Border.BottomLine.Width="2" Font="Arial, 10pt"/>
+        </TableRow>
+      </TableObject>
+    </DataBand>
+  </ReportPage>
+  <ReportPage Name="pagPagos40Totales" PaperWidth="216" PaperHeight="279" Watermark.Font="Arial, 60pt">
+    <DataBand Name="Data8" Top="19.68" Width="740.88" Height="41.58" DataSource="Table7">
+      <TableObject Name="Table15" Width="736.03" Height="37.8">
+        <TableColumn Name="Column35" Width="122.85"/>
+        <TableColumn Name="Column36" Width="128.52"/>
+        <TableColumn Name="Column37" Width="224.91"/>
+        <TableColumn Name="Column38" Width="128.52"/>
+        <TableColumn Name="Column39" Width="131.23"/>
+        <TableRow Name="Row24">
+          <TableCell Name="Cell152" Border.Lines="All" Border.LeftLine.Color="1, 87, 155" Border.TopLine.Color="1, 87, 155" Border.RightLine.Color="1, 87, 155" Border.BottomLine.Color="White" Fill.Color="1, 87, 155" Text="Importe" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell153" Text="[Pagos40Totales.importe]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" Font="Arial, 10pt"/>
+          <TableCell Name="Cell154" Border.Lines="All" Border.Color="White" Fill.Color="White" Text="Importe" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White"/>
+          <TableCell Name="Cell155" Border.Lines="All" Border.LeftLine.Color="1, 87, 155" Border.TopLine.Color="1, 87, 155" Border.RightLine.Color="1, 87, 155" Border.BottomLine.Color="White" Fill.Color="1, 87, 155" Text="Traslados" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell171" Text="[Pagos40Totales.traslados]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" Font="Arial, 10pt"/>
+        </TableRow>
+        <TableRow Name="Row25">
+          <TableCell Name="Cell157" Border.Lines="All" Border.LeftLine.Color="1, 87, 155" Border.TopLine.Color="White" Border.RightLine.Color="1, 87, 155" Border.BottomLine.Color="1, 87, 155" Fill.Color="1, 87, 155" Text="Monto del pago" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell158" Text="[Pagos40Totales.total]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" Font="Arial, 10pt, style=Bold"/>
+          <TableCell Name="Cell159" Border.Lines="All" Border.Color="White" Fill.Color="White" Text="Traslados" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White"/>
+          <TableCell Name="Cell160" Border.Lines="All" Border.LeftLine.Color="1, 87, 155" Border.TopLine.Color="White" Border.RightLine.Color="1, 87, 155" Border.BottomLine.Color="1, 87, 155" Fill.Color="1, 87, 155" Text="Retenciones" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+          <TableCell Name="Cell172" Text="[Pagos40Totales.retenciones]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" Font="Arial, 10pt"/>
+        </TableRow>
+      </TableObject>
+      <DataHeaderBand Name="DataHeader4" Width="740.88" Height="17.01">
+        <TextObject Name="Text75" Width="737.1" Height="17.01" Border.Lines="All" Border.Color="1, 87, 155" Fill.Color="1, 87, 155" Text="COMPLEMENTO DE RECEPCION DE PAGOS 4.0" Font="Arial Narrow, 10pt, style=Bold" TextFill.Color="White" Style="bgAzulPesado"/>
+      </DataHeaderBand>
+    </DataBand>
+  </ReportPage>
+</Report>

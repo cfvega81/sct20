@@ -1,0 +1,164 @@
+@use "sass:list";
+@import 'variables';
+
+/*!
+ * 
+ * Key-frames.scss
+ *
+ */
+
+$keyframe-name: changeColor;
+$keyframe-name-text: changeColortext;
+
+@keyframes #{$keyframe-name} {
+   @for $i from 1 through $l-colors {
+      #{($p-colors * $i)} {
+         border-bottom: 0.50rem solid #{list.nth($k-colors,$i)};
+      }
+   }
+}
+
+@for $clr from 1 through length($v-colors) {
+   .to-#{list.nth($colors,$clr)}:hover {
+      border-left: 0.25rem solid #{list.nth($v-colors,$clr)} !important;
+
+      em.fas,
+      em.fab {
+         color: #{list.nth($v-colors,$clr)} !important;
+         transition: all 250ms;
+      }
+   }
+}
+
+@keyframes #{$keyframe-name-text} {
+   @for $i from 1 through $l-colors {
+      #{($p-colors * $i)} {
+         color: #{list.nth($k-colors, $i)};
+      }
+   }
+}
+
+@for $i from 1 through 9 {
+   .h-#{($i * 10)} {
+      height: #{($i * 10%)} !important;
+   }
+}
+
+@keyframes cfv-bc-from-right {
+   from {
+      transform: translateX(100%)
+   }
+
+   to {
+      transform: translateX(0)
+   }
+}
+
+@keyframes cfv-bc-to-right {
+   from {
+      transform: translateX(0)
+   }
+
+   to {
+      transform: translateX(100%)
+   }
+}
+
+@keyframes cfv-bc-from-left {
+   from {
+      transform: translateX(-100%)
+   }
+
+   to {
+      transform: translateX(0)
+   }
+}
+
+@keyframes cfv-bc-to-left {
+   from {
+      transform: translateX(0)
+   }
+
+   to {
+      transform: translateX(-100%)
+   }
+}
+
+@keyframes cfv-bc-in {
+   0% {
+      opacity: 0;
+   }
+
+   10% {
+      opacity: 1;
+   }
+
+   100% {
+      opacity: 1;
+   }
+}
+
+@keyframes cfv-bc-out {
+   to {
+      opacity: 0;
+      height: 0;
+      margin-top: 0;
+      margin-bottom: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      display: none;
+   }
+}
+
+@keyframes shake {
+   50% {
+      margin-left: 0;
+   }
+
+   100% {
+      margin-left: -350px;
+   }
+
+   50% {
+      margin-left: 0;
+   }
+}
+
+@keyframes dissappear {
+   from {
+      opacity: 1;
+   }
+
+   50% {
+      opacity: 0.5;
+   }
+
+   to {
+      opacity: 0;
+   }
+}
+
+@keyframes appear {
+   from {
+      opacity: 0;
+   }
+
+   50% {
+      opacity: 0.5;
+   }
+
+   to {
+      opacity: 1;
+   }
+}
+
+@keyframes shake-v2 {
+   from {
+      margin-left: 0;
+   }
+
+
+   to {
+      margin-left: -15%;
+   }
+}

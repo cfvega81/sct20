@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_TipoEmbalaje" table="fe_catalogs" ver="2.0" type="port" stype="emba" column="data" start="6" end="64" pre-delete="true">
+        <data name="Clave de designación " column="A" property="code" type="string" />
+        <data name="Descripción" column="B" property="name" type="string" />
+    </import-fe>
+</imports>

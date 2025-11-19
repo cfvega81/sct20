@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_Municipio" table="fe_catalogs" ver="3.0" type="port" stype="ciud" column="data" start="6" end="2468" pre-delete="true">
+        <data name="c_Municipio" column="A" property="code" type="string" />
+        <data name="c_Estado" column="B" property="state" type="string" />
+        <data name="Descripción" column="C" property="name" type="string" />
+    </import-fe>
+</imports>

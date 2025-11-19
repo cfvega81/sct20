@@ -1,0 +1,47 @@
+<template>
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">
+                Registro de actividades
+            </h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-sm table-hover full-width" id="${tableId}" style="width: 100%;">
+                    <caption style="display: none;">&nbsp;</caption>
+                    <colgroup>
+                        <col with="10%" />
+                        <col with="10%" />
+                        <col with="10%" />
+                        <col with="20%" />
+                        <col with="20%" />
+                        <col with="30%" />
+                    </colgroup>
+                    <thead class="thead-dark">
+                        <tr>
+                            <th scope="col" id="token">Token</th>
+                            <th scope="col" id="user">Usuario</th>
+                            <th scope="col" id="date">Fecha</th>
+                            <th scope="col" id="category">Categoría</th>
+                            <th scope="col" id="action">Acción</th>
+                            <th scope="col" id="description">Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                    <tfoot>
+                        <tr class="thead-light">
+                            <th scope="col"><input class="form-control" type="text" placeholder="Buscar Token" /></th>
+                            <th scope="col"><input class="form-control" type="text" placeholder="Buscar Usuario" /></th>
+                            <th scope="col"><input class="form-control" type="text" placeholder="Buscar Fecha" /></th>
+                            <th scope="col"><input class="form-control" type="text" placeholder="Buscar Categoría" />
+                            </th>
+                            <th scope="col"><input class="form-control" type="text" placeholder="Buscar Acción" /></th>
+                            <th scope="col"><input class="form-control" type="text" placeholder="Buscar Descripción" />
+                            </th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</template>

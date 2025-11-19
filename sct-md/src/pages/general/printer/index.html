@@ -1,0 +1,28 @@
+<template>
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">
+                Impresión
+            </h6>
+        </div>
+        <div class="card-body">
+            <form class="user">
+                <div class="form-group row">
+                  <!-- <div class="col-lg-6 col-md-6 mb-3" as-element="input-e" prop-name="hostname" model.bind="info"
+                  model-error.bind="errors" label="Host Name">
+                  </div> -->
+                  <div class="col-lg-6 col-md-6 mb-3">
+                     <label for="exampleFormControlInput1" class="form-label">Nombre del equipo</label>
+                     <input type="text" class="form-control" id="exampleFormControlInput1" value.bind="info.hostname" disabled>
+                  </div>
+                  <div class="col-lg-6 col-md-6 mb-3">
+                     <label for="">Nombre de Impresora</label>
+                     <select class="form-control custom-select custom-select-sm" value.bind="info.PrinterName">
+                        <option value="">Seleccione...</option>
+                        <option repeat.for="item of installedPrinters" value.bind="item">${item}</option>
+                     </select>
+                  </div>
+            </form>
+        </div>
+    </div>
+</template>

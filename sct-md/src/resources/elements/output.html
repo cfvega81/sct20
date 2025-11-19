@@ -1,0 +1,5 @@
+<template bindable="type, value, label">
+    <input type="${type || 'text'}" class="form-control form-control-sm ${(value || '') == '' ? '' : 'not-empty'}"
+        disabled="disabled" value="${value}" />
+    <span class="form-label">${label}</span>
+</template>

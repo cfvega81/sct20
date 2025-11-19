@@ -1,0 +1,133 @@
+<template>
+    <ux-dialog id="contrarecibos-viaje-detalle-page-container">
+        <ux-dialog-header>
+            Detalle de contrarecibo de viaje ${selected.folio}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row">
+                <div class="col-2">
+                    <input type="text"
+                        class="form-control form-control-sm ${errors.folio ? 'is-invalid' : ''} ${!selected.folio ? '' : 'not-empty' }"
+                        maxlength="9999" keyup.capture="CaseEvent($event)" aria-describedby="folio" readonly
+                        value.bind="selected.folio" />
+                    <span class="form-label">Folio</span>
+                    <div class="invalid-feedback">${errors.folio}</div>
+                </div>
+                <div class="col-8">
+                    <input type="text"
+                        class="form-control form-control-sm ${errors.socio ? 'is-invalid' : ''} ${!selected.socio ? '' : 'not-empty' }"
+                        maxlength="9999" keyup.capture="CaseEvent($event)" aria-describedby="socio" readonly
+                        value.bind="selected.socio" />
+                    <span class="form-label">Socio</span>
+                    <div class="invalid-feedback">${errors.socio}</div>
+                </div>
+                <div class="col-2 mb-2">
+                    <input type="date"
+                        class="form-control form-control-sm ${errors.fecha ? 'is-invalid' : ''} ${!selected.fecha ? '' : 'not-empty' } text-right"
+                        keyup.capture="CaseEvent($event)" aria-describedby="fecha" readonly
+                        value.bind="selected.fecha | dateFormat:format & updateTrigger:'blur'" />
+                    <span class="form-label">Fecha de Registro</span>
+                    <div class="invalid-feedback">${errors.fecha}</div>
+                </div>
+                <div class="col-4">
+                    <input type="text"
+                        class="form-control form-control-sm ${errors.cantidad ? 'is-invalid' : ''} ${!selected.cantidad ? '' : 'not-empty' }"
+                        maxlength="9999" keyup.capture="CaseEvent($event)" aria-describedby="cantidad" readonly
+                        value.bind="selected.cantidad" />
+                    <span class="form-label">Cantidad</span>
+                    <div class="invalid-feedback">${errors.cantidad}</div>
+                </div>
+                <div class="col-4">
+                    <input type="text"
+                        class="form-control form-control-sm ${errors.precioUnidad ? 'is-invalid' : ''} ${!selected.precioUnidad ? '' : 'not-empty' }"
+                        maxlength="9999" keyup.capture="CaseEvent($event)" aria-describedby="precioUnidad" readonly
+                        value.bind="selected.precioUnidad" />
+                    <span class="form-label">Precio x Unidad</span>
+                    <div class="invalid-feedback">${errors.precioUnidad}</div>
+                </div>
+                <div class="col-4 mb-2">
+                    <input type="text"
+                        class="form-control form-control-sm ${errors.viajes ? 'is-invalid' : ''} ${!selected.viajes ? '' : 'not-empty' }"
+                        maxlength="9999" keyup.capture="CaseEvent($event)" aria-describedby="viajes" readonly
+                        value.bind="selected.viajes" />
+                    <span class="form-label">N° Viajes</span>
+                    <div class="invalid-feedback">${errors.viajes}</div>
+                </div>
+                <div class="col-2">
+                    <input type="text"
+                        class="form-control form-control-sm text-right ${errors.subTotal ? 'is-invalid' : ''} ${!selected.subTotal ? '' : 'not-empty' }"
+                        maxlength="9999" keyup.capture="CaseEvent($event)" aria-describedby="subTotal" readonly
+                        value.bind="selected.subTotal | currencyFormat" />
+                    <span class="form-label">Sub-Total</span>
+                    <div class="invalid-feedback">${errors.subTotal}</div>
+                </div>
+                <div class="col-1 text-center">
+                    <em class="fas fa-plus"></em>
+                </div>
+                <div class="col-2">
+                    <input type="text"
+                        class="form-control form-control-sm text-right ${errors.impuestosTrasladados ? 'is-invalid' : ''} ${!selected.impuestosTrasladados ? '' : 'not-empty' }"
+                        maxlength="9999" keyup.capture="CaseEvent($event)" aria-describedby="impuestosTrasladados"
+                        readonly value.bind="selected.impuestosTrasladados | currencyFormat" />
+                    <span class="form-label">Imp. Trasladados</span>
+                    <div class="invalid-feedback">${errors.impuestosTrasladados}</div>
+                </div>
+                <div class="col-1 text-center">
+                    <em class="fas fa-minus"></em>
+                </div>
+                <div class="col-2">
+                    <input type="text"
+                        class="form-control form-control-sm text-right ${errors.impuestosRetenidos ? 'is-invalid' : ''} ${!selected.impuestosRetenidos ? '' : 'not-empty' }"
+                        maxlength="9999" keyup.capture="CaseEvent($event)" aria-describedby="impuestosRetenidos"
+                        readonly value.bind="selected.impuestosRetenidos | currencyFormat" />
+                    <span class="form-label">Imp. Retenidos</span>
+                    <div class="invalid-feedback">${errors.impuestosRetenidos}</div>
+                </div>
+                <div class="col-1 text-center">
+                    <em class="fas fa-equals"></em>
+                </div>
+                <div class="col-3 mb-3">
+                    <input type="text"
+                        class="form-control form-control-sm text-right ${errors.total ? 'is-invalid' : ''} ${!selected.total ? '' : 'not-empty' }"
+                        maxlength="9999" keyup.capture="CaseEvent($event)" aria-describedby="total" readonly
+                        value.bind="selected.total | currencyFormat" />
+                    <span class="form-label">Total</span>
+                    <div class="invalid-feedback">${errors.total}</div>
+                </div>
+                <div class="col-12" id="contrarecibos-viaje-detalle-container">
+                    <aurelia-slickgrid grid-id="contrarecibos-viaje-detalle"
+                        column-definitions.bind="grid.columnDefinitions" grid-options.bind="grid.options"
+                        dataset.bind="detalle"
+                        on-selected-rows-changed.delegate="onSelected($event.detail.eventData, $event.detail.args)"
+                        on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+                    </aurelia-slickgrid>
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <div class="form-group float-left">
+                <ul class="cfv-btn-gpo">
+                    <li class="info">
+                        <a click.delegate="imprimir()" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Imprimir">
+                            <em class="fas fa-print"></em>
+                        </a>
+                    </li>
+                    <li class="primary">
+                        <a click.delegate="descargar()" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Descargar">
+                            <em class="fas fa-download"></em>
+                        </a>
+                    </li>
+                    <li class="success">
+                        <a click.delegate="analizar()" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Analizar">
+                            <em class="fas fa-stethoscope"></em>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <button class="btn btn-success" click.trigger="dc.ok()">Cerrar</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

@@ -1,0 +1,163 @@
+<template>
+   <ux-dialog class="large">
+      <ux-dialog-header> ${title} </ux-dialog-header>
+      <ux-dialog-body>
+         <div class="row">
+            <div class="col-6 mb-2">
+               <input
+                  type="text"
+                  class="form-control form-control-sm text-right ${errors.cantidad ? 'is-invalid' : ''} not-empty"
+                  maxlength="9999"
+                  autocomplete="off"
+                  aria-describedby="cantidad"
+                  keydown.capture="cantidad.onKeyDown($event) & self"
+                  keypress.capture="cantidad.onKeyPress($event) & self"
+                  keyup.capture="cantidad.onKeyUp($event) & self"
+                  value.bind="vCantidad"
+               />
+               <span class="form-label">Cantidad</span>
+               <div class="invalid-feedback">${errors.cantidad}</div>
+            </div>
+            <div class="col-6">
+               <input
+                  type="text"
+                  class="form-control form-control-sm text-right ${errors.pesoKG ? 'is-invalid' : ''} not-empty"
+                  maxlength="9999"
+                  autocomplete="off"
+                  aria-describedby="pesoKG"
+                  keydown.capture="pesoKG.onKeyDown($event) & self"
+                  keypress.capture="pesoKG.onKeyPress($event) & self"
+                  keyup.capture="pesoKG.onKeyUp($event) & self"
+                  value.bind="vPesoKG"
+               />
+               <span class="form-label">Peso en KG</span>
+               <div class="invalid-feedback">${errors.pesoKG}</div>
+            </div>
+         </div>
+         <div class="row">
+            <div class="col-12 mb-2">
+               <input
+                  type="text"
+                  class="form-control form-control-sm ${errors.referencia ? 'is-invalid' : ''} ${!modelo.referencia ? '' : 'not-empty' }"
+                  maxlength="9999"
+                  disabled.bind="model.tipoGeneracion == 1"
+                  value.bind="model.referencia | upperCase"
+               />
+               <span class="form-label">Referencia</span>
+               <div class="invalid-feedback">${errors.referencia}</div>
+            </div>
+         </div>
+         <div class="row">
+            <div
+               class="col-6 mb-2"
+               as-element="buscar-carta-porte-tipo-permiso"
+               id="tipo-permiso"
+               error.bind="errors.tipoPermiso"
+               version="3.1"
+               selected.two-way="tipoPermiso"
+            ></div>
+            <div class="col-6">
+               <input
+                  type="text"
+                  class="form-control form-control-sm ${errors.numeroPermiso ? 'is-invalid' : ''} ${!model.autotransporte.numeroPermiso ? '' : 'not-empty' }"
+                  maxlength="9999"
+                  aria-describedby="numeroPermiso"
+                  value.bind="model.autotransporte.numeroPermiso | upperCase"
+               />
+               <span class="form-label">N° Permiso</span>
+               <div class="invalid-feedback">${errors.numeroPermiso}</div>
+            </div>
+            <div
+               class="col-4 mb-2"
+               as-element="buscar-carta-porte-configuracion-autotransporte"
+               id="config-vehicular"
+               error.bind="errors.configuracionVehicular"
+               version="3.1"
+               selected.two-way="configuracionVehicular"
+            ></div>
+            <div class="col-4">
+               <input
+                  type="text"
+                  class="form-control form-control-sm ${errors.placas ? 'is-invalid' : ''} ${!model.autotransporte.placas ? '' : 'not-empty' }"
+                  maxlength="9999"
+                  aria-describedby="placas"
+                  disabled
+                  value.bind="model.autotransporte.placas"
+               />
+               <span class="form-label">Placas vehicular</span>
+               <div class="invalid-feedback">${errors.placas}</div>
+            </div>
+            <div class="col-2">
+               <input
+                  type="text"
+                  class="form-control form-control-sm ${errors.modelo ? 'is-invalid' : ''} ${!model.autotransporte.modelo ? '' : 'not-empty' }"
+                  maxlength="9999"
+                  aria-describedby="modelo"
+                  value.bind="model.autotransporte.modelo"
+               />
+               <span class="form-label">Modelo</span>
+               <div class="invalid-feedback">${errors.modelo}</div>
+            </div>
+            <div class="col-2">
+               <input
+                  type="text"
+                  class="form-control form-control-sm ${errors.pesoBruto ? 'is-invalid' : ''} ${!model.autotransporte.pesoBruto ? '' : 'not-empty' }"
+                  maxlength="9999"
+                  aria-describedby="pesoBruto"
+                  keydown.capture="pesoBruto.onKeyDown($event) & self"
+                  keypress.capture="pesoBruto.onKeyPress($event) & self"
+                  keyup.capture="pesoBruto.onKeyUp($event) & self"
+                  value.bind="vPesoBruto"
+               />
+               <span class="form-label">Peso Bruto</span>
+               <div class="invalid-feedback">${errors.pesoBruto}</div>
+            </div>
+            <div class="col-6">
+               <input
+                  type="text"
+                  class="form-control form-control-sm ${errors.aseguradora ? 'is-invalid' : ''} ${!model.autotransporte.aseguradora ? '' : 'not-empty' }"
+                  maxlength="9999"
+                  aria-describedby="aseguradora"
+                  value.bind="model.autotransporte.aseguradora | upperCase"
+               />
+               <span class="form-label">Aseguradora</span>
+               <div class="invalid-feedback">${errors.aseguradora}</div>
+            </div>
+            <div class="col-6 mb-2">
+               <input
+                  type="text"
+                  class="form-control form-control-sm ${errors.numeroPoliza ? 'is-invalid' : ''} ${!model.autotransporte.numeroPoliza ? '' : 'not-empty' }"
+                  maxlength="9999"
+                  aria-describedby="numeroPoliza"
+                  value.bind="model.autotransporte.numeroPoliza | upperCase"
+               />
+               <span class="form-label">N° Póliza</span>
+               <div class="invalid-feedback">${errors.numeroPoliza}</div>
+            </div>
+         </div>
+         <div class="row">
+            <div
+               as-element="table-e"
+               class="col-12"
+               options.bind="options"
+               items.bind="items"
+            ></div>
+         </div>
+      </ux-dialog-body>
+      <ux-dialog-footer>
+         <div style="float: left">
+            <button
+               class="btn btn-circle btn-primary"
+               click.trigger="add()"
+               title="Agregar figura de transporte"
+            >
+               <em class="fas fa-plus"></em>
+            </button>
+         </div>
+         <button class="btn" click.trigger="dc.cancel()">${cancelLabel}</button>
+         <button class="btn btn-success" click.trigger="ok()">
+            ${okLabel}
+         </button>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

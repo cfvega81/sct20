@@ -1,0 +1,91 @@
+<template>
+   <header>
+      <h3>${title}</h3>
+   </header>
+   <content>
+      <div class="row">
+         <div class="col-8 input-group mb-2">
+            <input
+               type="text"
+               disabled="disabled"
+               aria-describedby="button-addon1"
+               class="form-control form-control-sm ${errors.socio ? 'is-invalid' : ''} ${!viaje.socio ? '' : 'not-empty' }"
+               maxlength="9999"
+               value.bind="viaje.socio | upperCase"
+               placeholder="Buscar socios"
+            />
+            <div class="input-group-append">
+               <button
+                  class="btn btn-outline-secondary btn-sm"
+                  click.delegate="buscarSocio()"
+                  type="button"
+                  id="button-addon1"
+               >
+                  Buscar
+               </button>
+            </div>
+         </div>
+
+         <div class="col-4">
+            <select
+               class="form-control form-control-sm ${errors.camion ? 'is-invalid' : ''}"
+               value.bind="camion"
+            >
+               <option model.bind="null">Seleccione un camion...</option>
+               <option repeat.for="item of camiones" model.bind="item">
+                  ${item.numero} - ${item.placas}
+               </option>
+            </select>
+         </div>
+      </div>
+      <div class="row">
+         <div class="col-8"><div class="invalid-feedback">${errors.socio}</div></div>
+         <div class="col-4"><div class="invalid-feedback">${errors.camion}</div></div>
+      </div>
+      <div class="row mb-2">
+         <div class="col-8">
+            <input
+               type="text"
+               class="form-control form-control-sm ${errors.referencia ? 'is-invalid' : ''} ${!viaje.referencia ? '' : 'not-empty' }"
+               maxlength="9999"
+               value.bind="viaje.referencia | upperCase"
+            />
+            <span class="form-label">Referencia</span>
+            <div class="invalid-feedback">${errors.referencia}</div>
+         </div>
+         <div class="col-2">
+            <input
+               type="numeric"
+               autocomplete="off"
+               value.bind="model.precioPorUnidad | currencyFormat:'($0,0.00)'"
+               class="form-control form-control-sm ${errors.precioPorUnidad ? 'is-invalid' : ''} ${!model.precioPorUnidad ? '' : 'not-empty' } text-right"
+               keydown.capture="precioPorUnidad.onKeyDown($event) & self"
+               keypress.capture="precioPorUnidad.onKeyPress($event) & self"
+               keyup.capture="precioPorUnidad.onKeyUp($event) & self"
+            />
+            <span class="form-label">Precio por unidad</span>
+            <div class="invalid-feedback">${errors.precioPorUnidad}</div>
+         </div>
+
+         <div class="custom-control custom-switch col-2">
+            <input
+               type="checkbox"
+               class="custom-control-input"
+               id="cs1"
+               checked.bind="calcularRetencion"
+            />
+            <label class="custom-control-label" for="cs1"
+               >Calcular retención</label
+            >
+         </div>
+      </div>
+   </content>
+   <footer>
+      <div></div>
+      <action>
+         <button class="btn btn-circle btn-success" click.trigger="next()">
+            <em class="fas fa-arrow-right"></em>
+         </button>
+      </action>
+   </footer>
+</template>

@@ -1,0 +1,51 @@
+<template>
+   <require from="./../crear-nota-credito.css"></require>
+   <ux-dialog class="small">
+      <ux-dialog-header>
+         Agregar detalle para nota de credito
+      </ux-dialog-header>
+      <ux-dialog-body>
+         <div class="row">
+            <div class="col-12 mb-2">
+               <input
+                  type="text"
+                  autocomplete="off"
+                  class="form-control form-control-sm ${errors.descripcion ? 'is-invalid' : ''} ${!info.descripcion ? '' : 'not-empty' }"
+                  maxlength="9999"
+                  value.bind="info.descripcion | upperCase"
+               />
+               <span class="form-label">Descripción</span>
+               <div class="invalid-feedback">${errors.descripcion}</div>
+            </div>
+
+            <div class="col-12 col-lg-6 col-xl-6 mb-2"></div>
+            <div class="col-12 col-lg-6 col-xl-6 mb-2">
+               <input
+                  type="numeric"
+                  maxlength="18"
+                  value.bind="info.importe | currencyFormat:'(0,0.0000)'"
+                  class="form-control form-control-sm ${errors.importe ? 'is-invalid' : ''} ${!info.importe ? '' : 'not-empty' } text-right"
+                  keydown.capture="importe.onKeyDown($event) & self"
+                  keypress.capture="importe.onKeyPress($event) & self"
+                  keyup.capture="importe.onKeyUp($event) & self"
+               />
+               <span class="form-label">Importe</span>
+               <div class="invalid-feedback">${errors.importe}</div>
+            </div>
+         </div>
+      </ux-dialog-body>
+      <ux-dialog-footer class="with-actions">
+         <div class="actions"></div>
+         <div>
+            <button class="btn" click.trigger="dc.cancel()">Cancelar</button>
+            <button
+               class="btn btn-success"
+               disabled.bind="!canAdd"
+               click.trigger="ok()"
+            >
+               Agregar
+            </button>
+         </div>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

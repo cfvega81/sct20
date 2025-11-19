@@ -1,0 +1,20 @@
+{
+   "dev": {
+      "protocol": "https",
+      "base": "/api/v1",
+      "server": "sct20.alianza.net",
+      "port": 84
+   },
+   "stage": {
+      "base": "/api/v1"
+   },
+   "prod": {
+      "base": "/api/v1"
+   },
+   "local": {
+      "protocol": "https",
+      "base": "/api/v1",
+      "server": "localhost",
+      "port": 7000
+   }
+}

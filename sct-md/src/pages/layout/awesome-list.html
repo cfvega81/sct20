@@ -1,0 +1,16 @@
+<template bindable="propSelected,propText,items,onSelected,moveElement, ctx">
+   <ul class="awesome-list" if.bind="ctx">
+      <li repeat.for="item of items" class="${item[propSelected] ? 'selected' : ''} ${$odd ? 'odd' : 'even'}" 
+         click.delegate="onSelected.call(ctx, item)">
+         <span if.bind="propText">${item[propText]}</span>
+         <span if.bind="!propText">${items[$index]}</span>
+      </li>
+   </ul>
+   <ul class="awesome-list" if.bind="!ctx">
+      <li repeat.for="item of items" class="${item[propSelected] ? 'selected' : ''} ${$odd ? 'odd' : 'even'}" 
+         click.delegate="onSelected(item)">
+         <span if.bind="propText">${item[propText]}</span>
+         <span if.bind="!propText">${items[$index]}</span>
+      </li>
+   </ul>
+</template>

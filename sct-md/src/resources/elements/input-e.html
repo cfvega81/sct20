@@ -1,0 +1,44 @@
+<template>
+   <input
+      if.bind="type == 'date'"
+      type="date"
+      class="form-control form-control-sm ${modelError[propName] ? 'is-invalid' : ''} ${!model[propName] ? '' : 'not-empty' } text-right"
+      disabled.bind="isReadOnly"
+      id="${id}"
+      keyup.capture="CaseEvent($event)"
+      aria-describedby="${propName}"
+      value.bind="model[propName] | dateFormat:format & updateTrigger:'blur'"
+   />
+   <input
+      if.bind="!(type == 'radio' || type == 'date')"
+      type="${!type ? 'text' : type}"
+      class="form-control form-control-sm ${modelError[propName] ? 'is-invalid' : ''} ${!model[propName] ? '' : 'not-empty' }"
+      disabled.bind="isReadOnly"
+      id="${id}"
+      maxlength="${!maxlength ? 9999 : maxlength}"
+      keyup.capture="CaseEvent($event)"
+      aria-describedby="${propName}"
+      value.bind="model[propName]"
+   />
+   <span if.bind="type != 'radio'" class="form-label">${label}</span>
+
+   <input
+      if.bind="type == 'radio'"
+      type="radio"
+      class="custom-control-input ${modelError[propName] ? 'is-invalid' : ''}"
+      disabled.bind="isReadOnly"
+      aria-describedby="${propName}"
+      id="${id}_${valueGroup}"
+      name="${group}"
+      model.bind="valueGroup"
+      checked.bind="model[propName]"
+   />
+   <label
+      if.bind="type == 'radio'"
+      class="custom-control-label"
+      for="${propName}_${valueGroup}"
+      >${label}</label
+   >
+
+   <div class="invalid-feedback">${modelError[propName]}</div>
+</template>

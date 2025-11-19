@@ -1,0 +1,73 @@
+<template>
+    <h1 class="text-center">¿Cuales son los datos de la cuota?</h1>
+    <div class="card card-fit-size">
+        <div class="card-body">
+            <div class="row mb-2">
+                <div class="col-4">
+                    <label>Tipo de cuota:</label>
+                </div>
+                <div class="col-4 text-center">
+                    <div class="custom-control custom-radio" as-element="input-e" prop-name="tipo" model.bind="model"
+                        model-errors.bind="errors" group="tipoCuota" value-group.bind="5" type="radio"
+                        label="Extraordinaria"></div>
+                </div>
+                <div class="col-4 text-center">
+                    <div class="custom-control custom-radio" as-element="input-e" prop-name="tipo" model.bind="model"
+                        model-errors.bind="errors" group="tipoCuota" value-group.bind="1" type="radio"
+                        label="Ordinaria">
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-2">
+                <div class="col-2">
+                    <label>Tipo fecha:</label>
+                </div>
+                <div class="col-2 text-center">
+                    <div class="custom-control custom-radio" as-element="input-e" prop-name="periodo" model.bind="model"
+                        model-errors.bind="errors" group="tipoFecha" value-group.bind="1" type="radio" label="Única">
+                    </div>
+                </div>
+                <div class="col-2 text-center">
+                    <div class="custom-control custom-radio" as-element="input-e" prop-name="periodo" model.bind="model"
+                        model-errors.bind="errors" group="tipoFecha" value-group.bind="2" type="radio" label="Rango">
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div as-element="input-e" model.bind="model" model-errors.bind="errors"
+                        is-read-only.bind="!model.periodo" prop-name="fechaInicial" type="date" label="Desde"></div>
+                </div>
+                <div class="col-3">
+                    <div as-element="input-e" model.bind="model" model-errors.bind="errors"
+                        is-read-only.bind="!model.periodo || (model.periodo != 2)" prop-name="fechaFinal" type="date"
+                        label="Hasta"></div>
+                </div>
+
+            </div>
+            <div class="row mb-2">
+                <div class="col-12">
+                    <div as-element="input-e" model.bind="model" model-errors.bind="errors"
+                        is-read-only.bind="!model.tipo" prop-name="concepto" label="Concepto">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-4"></div>
+                <div class="col-4"></div>
+                <div class="col-4 offset-8">
+                    <input type="numeric" value.bind="model.importe | currencyFormat:'($0,0.00)'"
+                        class="form-control form-control-sm ${errors.importe ? 'is-invalid' : ''} ${!model.importe ? '' : 'not-empty' } text-right"
+                        readonly.bind="!model.tipo" keydown.capture="importe.onKeyDown($event) & self"
+                        keypress.capture="importe.onKeyPress($event) & self"
+                        keyup.capture="importe.onKeyUp($event) & self" />
+                    <span class="form-label">Importe</span>
+                    <div class="invalid-feedback">${errors.importe}</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-right">
+            <button class="btn btn-circle btn-success" click.delegate="next()">
+                <em class="fas fa-arrow-right"></em>
+            </button>
+        </div>
+    </div>
+</template>

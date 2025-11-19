@@ -1,0 +1,83 @@
+<template>
+    <ul class="navbar-nav sidebar sidebar-dark accordion toggled thin" id="accordionSidebar">
+
+        <!-- Sidebar - Brand -->
+        <a class="sidebar-brand d-flex align-items-center justify-content-center" route-href="dashboard">
+            <div class="sidebar-brand-icon rotate-n-15">
+                <em class="fas fa-truck-moving"></em>
+            </div>
+            <div class="sidebar-brand-text mx-3">${title}</div>
+        </a>
+
+        <!-- Divider -->
+        <hr class="sidebar-divider my-0" />
+
+        <!-- Nav Item - Pages Collapse Menu -->
+        <li class="nav-item">
+            <a class="nav-link" href="#/settings/e-facturacion">
+                <em class="fas fa-fw fa-reply"></em>
+                <span>Atras</span>
+            </a>
+        </li>
+
+
+        <hr class="sidebar-divider my-0" />
+
+        <!-- Heading -->
+        <div class="sidebar-heading">
+            Opciones
+        </div>
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapse1" title="Configuración" aria-expanded="true"
+                aria-controls="collapsePages">
+                <em class="fas fa-fw fa-wrench"></em>
+                <span>Configuración</span>
+            </a>
+            <div id="collapse1" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item" route-href="settings-pac">PAC</a>
+                    <a class="collapse-item" route-href="settings-certificados">Certificados</a>
+                    <a class="collapse-item" route-href="settings-carga">Cargar Catalogos</a>
+                </div>
+            </div>
+        </li>
+
+        <!-- Nav Item - Pages Collapse Menu -->
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapse2" title="CFDI" aria-expanded="true"
+                aria-controls="collapsePages">
+                <em class="fas fa-fw fa-file-invoice-dollar"></em>
+                <span>CFDI</span>
+            </a>
+            <div id="collapse2" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item" route-href="settings-cfdi-generales">Generales</a>
+                    <a class="collapse-item" route-href="settings-cfdi-productos">Productos o Servicios</a>
+                </div>
+            </div>
+        </li>
+
+        <!-- Nav Item - Pages Collapse Menu -->
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapse3" title="Carta porte" aria-expanded="true"
+                aria-controls="collapsePages">
+                <em class="fas fa-fw fa-truck"></em>
+                <span>Carta porte</span>
+            </a>
+            <div id="collapse3" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item" route-href="settings-porte-generales">Generales</a>
+                    <a class="collapse-item" route-href="settings-porte-productos">Productos o Servicios</a>
+                </div>
+            </div>
+        </li>
+
+        <!-- Divider -->
+        <hr class="sidebar-divider d-none d-md-block">
+
+        <div class="text-center d-none d-md-inline">
+            <button class="rounded-circle border-0" id="sidebarToggle"></button>
+        </div>
+
+    </ul>
+</template>

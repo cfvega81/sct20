@@ -1,0 +1,22 @@
+<template>
+    <header class="text-center">
+        <h3>${title}</h3>
+    </header>
+    <content>
+        <div class="row">
+            <div as-element="table-e" class="col-12" options.bind="options" items.bind="items"></div>
+        </div>
+    </content>
+    <footer>
+        <div>
+            <button class="btn btn-circle btn-primary" click.trigger="add()" title="Agregar figura de transporte">
+                <em class="fas fa-plus"></em>
+            </button>
+        </div>
+        <action>
+            <button class="btn btn-circle btn-success" click.trigger="next()">
+                <em class="fas fa-arrow-right"></em>
+            </button>
+        </action>
+    </footer>
+</template>

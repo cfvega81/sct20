@@ -1,0 +1,23 @@
+﻿{
+    "$schema": "http://json.schemastore.org/launchsettings.json",
+    "profiles": {
+        "IIS Express": {
+            "commandName": "IISExpress",
+            "environmentVariables": {
+                "Alianza.Password": "Sctp4$$w0rd",
+                "Secret": "c151d607f10f4741a7998a75591d4522",
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            },
+            "use64Bit": true,
+            "applicationUrl": "http://localhost:9001"
+        }
+    },
+    "iisSettings": {
+        "windowsAuthentication": false,
+        "anonymousAuthentication": true,
+        "iisExpress": {
+            "applicationUrl": "http://localhost:85",
+            "sslPort": 0
+        }
+    }
+}

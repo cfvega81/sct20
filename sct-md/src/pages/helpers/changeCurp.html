@@ -1,0 +1,54 @@
+<template>
+   <ux-dialog class="small">
+      <ux-dialog-header> Cambiar CURP </ux-dialog-header>
+      <ux-dialog-body>
+         <form class="user">
+            <div class="row mb-2">
+               <div
+                  class="col-12"
+                  as-element="input-e"
+                  id="viejoCurp"
+                  prop-name="Curp"
+                  model.bind="info"
+                  model-error.bind="errors"
+                  is-read-only.bind="true"
+                  label="Actual CURP"
+                  maxlength="13"
+               ></div>
+            </div>
+            <div class="row mb-2">
+               <div
+                  class="col-12"
+                  as-element="input-e"
+                  prop-name="nuevoCurp"
+                  model.bind="info"
+                  model-error.bind="errors"
+                  label="Nuevo CURP"
+                  maxlength="13"
+               ></div>
+            </div>
+            <div class="row">
+               <div
+                  class="col-12"
+                  as-element="input-e"
+                  prop-name="confirmarCurp"
+                  model.bind="info"
+                  model-error.bind="errors"
+                  label="Confirmar CURP"
+                  maxlength="13"
+               ></div>
+            </div>
+         </form>
+      </ux-dialog-body>
+      <ux-dialog-footer>
+         <button class="btn" click.trigger="dc.cancel()">Cerrar</button>
+         <button
+            class="btn btn-success"
+            click.trigger="ok()"
+            disabled.bind="!canOk"
+         >
+            Aceptar
+         </button>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

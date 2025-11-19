@@ -1,0 +1,55 @@
+<template class="row">
+   <h3>Administración de PAC's</h3>
+   <form class="row">
+      <div class="col-6 mb-3">
+         <label class="col-12 col-form-label">Proveedor:</label>
+         <select class="custom-select" value.bind="modelo.proveedor">
+            <option model.bind="null">Seleccione...</option>
+            <option model.bind="1">Solución factible</option>
+         </select>
+      </div>
+      <div class="col-6 mb-3">
+         <label class="col-12 col-form-label">Ambiente:</label>
+         <select class="custom-select" value.bind="modelo.ambiente">
+            <option model.bind="null">Seleccione...</option>
+            <option model.bind="1">Pruebas</option>
+            <option model.bind="2">Productivo</option>
+         </select>
+      </div>
+      <div class="col-12 mt-2 mb-2">
+         <button class="btn btn-primary float-right" title='Agregar PAC' data-bs-toggle='tooltip' data-placement='right' click.delegate="addPac()">
+            <em class="fas fa-plus"></em>
+         </button>
+      </div>
+      <div class="col-12">
+         <h5>PAC's registrados</h5>
+         <table class="table table-condensed table-sm table-striped table-hover col-12">
+            <colgroup>
+               <col class="col-5" />
+               <col class="col-3" />
+               <col class="col-3" />
+               <col class="col-1" />
+            </colgroup>
+            <thead>
+               <tr>
+                  <th>Proveedor</th>
+                  <th>Ambiente</th>
+                  <th>Usuario</th>
+                  <th></th>
+               </tr>
+            </thead>
+            <tbody>
+               <tr repeat.for="item of modelo.pacs">
+                  <th>${proveedores[item.proveedor]}</th>
+                  <th>${ambientes[item.ambiente]}</th>
+                  <th>${item.user}</th>
+                  <th>
+                     <button class="btn" click.delegate="edit(item, modelo.pacs, $index)"><em class="fas fa-edit"></em></button>
+                     <button class="btn" click.delegate="remove(modelo.pacs, $index)"><em class="fas fa-trash"></em></button>
+                  </th>
+               </tr>
+            </tbody>
+         </table>
+      </div>
+   </form>
+</template>

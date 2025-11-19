@@ -1,0 +1,106 @@
+<template>
+   <header class="text-center">
+      <h3>${title}</h3>
+   </header>
+   <content>
+      <div class="row">
+         <div
+            class="col-6 mb-2"
+            as-element="buscar-carta-porte-tipo-permiso"
+            id="tipo-permiso"
+            error.bind="errors.tipoPermiso"
+            version="${model.versionCartaPorte}"
+            selected.two-way="tipoPermiso"
+         ></div>
+         <div class="col-6">
+            <input
+               type="text"
+               class="form-control form-control-sm ${errors.numeroPermiso ? 'is-invalid' : ''} ${!selected.autotransporte.numeroPermiso ? '' : 'not-empty' }"
+               maxlength="9999"
+               aria-describedby="numeroPermiso"
+               value.bind="selected.autotransporte.numeroPermiso | upperCase"
+            />
+            <span class="form-label">N° Permiso</span>
+            <div class="invalid-feedback">${errors.numeroPermiso}</div>
+         </div>
+         <div
+            class="col-4 mb-2"
+            as-element="buscar-carta-porte-configuracion-autotransporte"
+            id="config-vehicular"
+            error.bind="errors.configuracionVehicular"
+            version="${model.versionCartaPorte}"
+            selected.two-way="configuracionVehicular"
+         ></div>
+         <div class="col-4">
+            <input
+               type="text"
+               class="form-control form-control-sm ${errors.placas ? 'is-invalid' : ''} ${!selected.autotransporte.placas ? '' : 'not-empty' }"
+               maxlength="9999"
+               aria-describedby="placas"
+               disabled
+               value.bind="selected.autotransporte.placas"
+            />
+            <span class="form-label">Placas vehicular</span>
+            <div class="invalid-feedback">${errors.placas}</div>
+         </div>
+         <div class="col-2">
+            <input
+               type="text"
+               class="form-control form-control-sm ${errors.modelo ? 'is-invalid' : ''} ${!selected.autotransporte.modelo ? '' : 'not-empty' }"
+               maxlength="9999"
+               aria-describedby="modelo"
+               value.bind="selected.autotransporte.modelo"
+            />
+            <span class="form-label">Modelo</span>
+            <div class="invalid-feedback">${errors.modelo}</div>
+         </div>
+         <div class="col-2">
+            <input
+               type="text"
+               class="form-control form-control-sm ${errors.pesoBruto ? 'is-invalid' : ''} ${!selected.autotransporte.pesoBruto ? '' : 'not-empty' }"
+               maxlength="9999"
+               aria-describedby="pesoBruto"
+               keydown.capture="pesoBruto.onKeyDown($event) & self"
+               keypress.capture="pesoBruto.onKeyPress($event) & self"
+               keyup.capture="pesoBruto.onKeyUp($event) & self"
+               value.bind="vPesoBruto"
+            />
+            <span class="form-label">Peso Bruto</span>
+            <div class="invalid-feedback">${errors.pesoBruto}</div>
+         </div>
+         <div class="col-6">
+            <input
+               type="text"
+               class="form-control form-control-sm ${errors.aseguradora ? 'is-invalid' : ''} ${!selected.autotransporte.aseguradora ? '' : 'not-empty' }"
+               maxlength="9999"
+               aria-describedby="aseguradora"
+               value.bind="selected.autotransporte.aseguradora | upperCase"
+            />
+            <span class="form-label">Aseguradora</span>
+            <div class="invalid-feedback">${errors.aseguradora}</div>
+         </div>
+         <div class="col-6">
+            <input
+               type="text"
+               class="form-control form-control-sm ${errors.numeroPoliza ? 'is-invalid' : ''} ${!selected.autotransporte.numeroPoliza ? '' : 'not-empty' }"
+               maxlength="9999"
+               aria-describedby="numeroPoliza"
+               value.bind="selected.autotransporte.numeroPoliza | upperCase"
+            />
+            <span class="form-label">N° Póliza</span>
+            <div class="invalid-feedback">${errors.numeroPoliza}</div>
+         </div>
+      </div>
+      <div class="row">
+         <div class="col-12"></div>
+      </div>
+   </content>
+   <footer>
+      <div></div>
+      <action>
+         <button class="btn btn-circle btn-success" click.trigger="next()">
+            <em class="fas fa-arrow-right"></em>
+         </button>
+      </action>
+   </footer>
+</template>

@@ -1,0 +1,41 @@
+<template>
+    <require from="./validar.scss"></require>
+    <h1 class="text-center">${title}</h1>
+    <div class="card card-fit-size">
+        <div class="card-body wrapper overflow-auto" id="validar">
+            <div class="box-1 text-justify">
+                Se pagaran los siguientes comprobantes: <br>
+                <ul>
+                    <li repeat.for="folio of folios">
+                        <b>${folio}</b>
+                    </li>
+                </ul>
+                <br>
+                Los comprobantes seran pagados con los siguientes pagos: <br>
+                <ul>
+                    <li repeat.for="pago of model.pagos">
+                        <b>${pago.formaDePago.name} </b> por <b>${pago.cantidad | currencyFormat}</b> <span
+                            if.bind="pago.formaDePago.code !== '01'">
+                            con referencia <b>${pago.referencia}</b>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            <div class="box-2 text-justify">
+                La distribución de los pagos es la siguiente: <br>
+                <ul>
+                    <li repeat.for="dist of model.distribuciones">
+                        Comprobante con folio <b>${dist.folio}</b> sera pagado con referencia <b>${dist.referencia}</b>
+                        por la cantidad de <b>${dist.cantidad | currencyFormat}</b> (<b>${dist.porcentaje |
+                            percentageFormat}</b>)
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="card-footer text-right">
+            <button class="btn btn-circle btn-success" click.delegate="next()">
+                <em class="fas fa-arrow-right"></em>
+            </button>
+        </div>
+    </div>
+</template>

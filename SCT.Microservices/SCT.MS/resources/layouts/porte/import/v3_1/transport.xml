@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_CveTransporte" table="fe_catalogs" ver="3.1" type="port" stype="tran" column="data" start="6" end="9" pre-delete="true">
+        <data name="Clave transporte" column="A" property="code" type="string" />
+        <data name="Descripción del tipo de transporte" column="B" property="name" type="string" />
+    </import-fe>
+</imports>

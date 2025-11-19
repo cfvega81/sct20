@@ -1,0 +1,32 @@
+<template>
+   <div class="row">
+      <div class="col-12 mb-2">
+         ${title} <b>${cliente.razonSocial}</b>
+      </div>
+      <div class="offset-11 col-1 mb-3">
+         <button class="btn btn-primary float-right" click.delegate="buscarContrarecibos()">
+            <em class="fas fa-plus"></em>
+         </button>
+      </div>
+      <div class="col-12" id="odt-contrarecibos-slick-grid-container">
+         <aurelia-slickgrid grid-id="grid-odt-contrarecibos" column-definitions.bind="columnDefinitions"
+            on-selected-rows-changed.delegate="onSelected($event.detail.eventData, $event.detail.args)"
+            grid-options.bind="gridOptions" dataset.bind="dataset" dataview.bind="dataview">
+         </aurelia-slickgrid>
+      </div>
+   </div>
+   <footer style="position: absolute; bottom: 80px; right: 25px; font-weight: bold;">
+      <div class="row">
+         <div class="cfv2-float top-left offset-7 col-3" style="text-align: left;">Sub-Total:</div>
+         <div class="cfv2-float top-right col-2" style="text-align: right;">${saldo.subTotal | currencyFormat:'($0,0.00)'}</div>
+         <div class="cfv2-float offset-7 col-3" style="text-align: left;">Impuestos trasladados:</div>
+         <div class="cfv2-float col-2" style="text-align: right;">${saldo.impTra | currencyFormat:'($0,0.00)'}</div>
+         <div class="cfv2-float offset-7 col-3" style="text-align: left;">Impuestos retenidos:</div>
+         <div class="cfv2-float col-2" style="text-align: right;">${saldo.impRet | currencyFormat:'($0,0.00)'}</div>
+         <div class="cfv2-float bottom-left offset-7 col-3" style="text-align: left;">Total: </div>
+         <div class="cfv2-float bottom-right col-2" style="text-align: right;">${saldo.total |
+            currencyFormat:'($0,0.00)'}
+         </div>
+      </div>
+   </footer>
+</template>

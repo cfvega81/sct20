@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_CodigoPostal_Parte_1" ver="3.3" table="fe_catalogs" type="cfdi" stype="cop" column="data" start="8" end="60107" pre-delete="true">
+        <data name="c_CodigoPostal" column="A" property="code" type="string" />
+        <data name="c_Estado" column="B" property="state" type="string" />
+        <data name="c_Municipio" column="C" property="city" type="string" />
+        <data name="c_Localidad" column="D" property="location" type="string" />
+    </import-fe>
+    <import-fe tab="c_CodigoPostal_Parte_2" ver="3.3" table="fe_catalogs" type="cfdi" stype="cop" column="data" start="8" end="35684" pre-delete="false">
+        <data name="c_CodigoPostal" column="A" property="code" type="string" />
+        <data name="c_Estado" column="B" property="state" type="string" />
+        <data name="c_Municipio" column="C" property="city" type="string" />
+        <data name="c_Localidad" column="D" property="location" type="string" />
+    </import-fe>
+</imports>

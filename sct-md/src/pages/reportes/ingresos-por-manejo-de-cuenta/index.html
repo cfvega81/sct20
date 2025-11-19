@@ -1,0 +1,40 @@
+<template>
+   <container-card>
+      <h1 slot="card-header">${title}</h1>
+      <div slot="card-body">
+         <div class="row mb-2">
+            <div class="col-5">
+               <div
+                  class="col-12"
+                  as-element="input-e"
+                  prop-name="fecha_inicial"
+                  model.bind="model"
+                  model-error.bind="errors"
+                  label="Desde"
+                  type="date"
+               ></div>
+            </div>
+            <div class="col-5">
+               <div
+                  class="col-12"
+                  as-element="input-e"
+                  prop-name="fecha_final"
+                  model.bind="model"
+                  model-error.bind="errors"
+                  label="Hasta"
+                  type="date"
+               ></div>
+            </div>
+            <div class="col-2">
+               <button
+                  class="col-12 btn btn-success"
+                  disabled.bind="dataset.length == 0"
+                  click.trigger="generar()"
+               >
+                  <em class="fas fa-print"></em>
+               </button>
+            </div>            
+         </div>
+      </div>      
+   </container-card>
+</template>

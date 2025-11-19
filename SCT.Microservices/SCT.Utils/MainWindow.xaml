@@ -1,0 +1,29 @@
+﻿<Window x:Class="SCT.Utils.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SCT.Utils"
+        mc:Ignorable="d"
+        Title="SCT Utilidades" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <ToolBarTray Grid.ColumnSpan="99">
+            <ToolBar>
+                <Button Command="{Binding ChangeFontSize}" CommandParameter="{Binding FontSizeSmall}">Letra pequeña</Button>
+                <Button Command="{Binding ChangeFontSize}" CommandParameter="{Binding FontSizeNormal}">Letra normal</Button>
+                <Button Command="{Binding ChangeFontSize}" CommandParameter="{Binding FontSizeBig}">Letra grande</Button>
+                <Button Command="{Binding ChangeFontSize}" CommandParameter="{Binding FontSizeExtraBig}">Letra extra grande</Button>
+            </ToolBar>
+        </ToolBarTray>
+        <local:Menu Grid.Row="1" AccionesClicked="Menu_AccionesClicked" RutasClicked="Menu_RutasClicked" RutasRolClicked="Menu_RutasRolClicked" AccesosRolClicked="Menu_AccesosRolClicked" UsuariosRolClicked="Menu_UsuariosRolClicked"></local:Menu>
+        <Frame x:Name="myFrame" Grid.Row="1" Grid.Column="1"></Frame>
+    </Grid>
+</Window>

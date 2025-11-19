@@ -1,0 +1,94 @@
+<template>
+   <container-card>
+      <h1 slot="card-header">${title}</h1>
+      <div slot="card-body">
+         <div class="row mb-2">
+            <div class="col-4">
+               <div class="custom-control custom-switch col-12">
+                  <input
+                     change.delegate="change($event)"
+                     type="checkbox"
+                     class="custom-control-input"
+                     id="cs1"
+                     checked.bind="buscarPorSocio"
+                  />
+                  <label class="custom-control-label" for="cs1"
+                     >Buscar cuotas pendientes por socio</label
+                  >
+               </div>
+            </div>
+            <div class="col-8">
+               <buscar-socio
+                  disabled.bind="!buscarPorSocio"
+                  id="buscar-socio-relacion-cuotas"
+                  selected.two-way="socio"
+               ></buscar-socio>
+            </div>
+         </div>
+         <div class="row mb-2">
+            <div class="col-4">
+               <div
+                  class="col-12"
+                  as-element="input-e"
+                  prop-name="desde"
+                  model.bind="model"
+                  model-error.bind="errors"
+                  label="Desde"
+                  type="date"
+               ></div>
+            </div>
+            <div class="col-4">
+               <div
+                  class="col-12"
+                  as-element="input-e"
+                  prop-name="hasta"
+                  model.bind="model"
+                  model-error.bind="errors"
+                  label="Hasta"
+                  type="date"
+               ></div>
+               <date-input></date-input>
+            </div>
+            <div class="col-1"></div>
+            <div class="col-1">
+               <button
+                  class="col-12 btn btn-primary"
+                  click.trigger="buscar()"
+                  title="Obtener información"
+               >
+                  <em class="fas fa-search"></em>
+               </button>
+            </div>
+            <div class="col-1">
+               <button
+                  class="col-12 btn btn-warning"
+                  click.trigger="descargar()"
+                  disabled.bind="dataset.length == 0"
+               >
+                  <em class="fas fa-download"></em>
+               </button>
+            </div>
+            <div class="col-1">
+               <button
+                  class="col-12 btn btn-success"
+                  disabled.bind="dataset.length == 0"
+                  click.trigger="generar()"
+               >
+                  <em class="fas fa-print"></em>
+               </button>
+            </div>
+         </div>
+         <div class="row" id="relacion-slick-grid-container">
+            <aurelia-slickgrid
+               grid-id="grid-relacion"
+               column-definitions.bind="columnDefinitions"
+               on-selected-rows-changed.delegate="onSelected($event.detail.eventData, $event.detail.args)"
+               on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
+               grid-options.bind="gridOptions"
+               dataset.bind="dataset"
+            >
+            </aurelia-slickgrid>
+         </div>
+      </div>
+   </container-card>
+</template>

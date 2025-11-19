@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <Platforms>AnyCPU;x86;ARM64;x64</Platforms>
+  </PropertyGroup>
+    <PropertyGroup>
+        <LangVersion>Preview</LangVersion>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="5.0.10" />
+    </ItemGroup>
+    <ItemGroup>
+      <ProjectReference Include="..\SCT.Common\SCT.Common.csproj" />
+      <ProjectReference Include="..\SolucionFactible\SolucionFactible.csproj" />
+    </ItemGroup>
+    <ItemGroup>
+      <Folder Include="Models\Complementos\v3.0\" />
+    </ItemGroup>
+</Project>

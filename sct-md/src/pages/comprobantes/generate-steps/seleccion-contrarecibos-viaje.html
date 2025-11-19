@@ -1,0 +1,50 @@
+<template>
+    <h1 class="text-center">Seleccione contrarecibos de viaje</h1>
+    <div class="card card-fit-size">
+        <div class="card-body">
+            <div class="row custom-slickgrid-container full" id="grid-contrarecibo-viaje-slickgrid-container">
+                <aurelia-slickgrid grid-id="grid-contrarecibo-viaje"
+                    on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
+                    column-definitions.bind="grid.columnDefinitions" grid-options.bind="grid.options"
+                    dataset.bind="items">
+                </aurelia-slickgrid>
+            </div>
+        </div>
+        <div class="card-footer text-right" style="height: 50px;">
+            <footer style="position: relative; bottom: 29px; width: 80%; font-weight: bold;">
+                <div class="row">
+                    <div class="cfv2-float top-left col-4" style="text-align: left;">Sub-Total:</div>
+                    <div class="cfv2-float top-right col-2" style="text-align: right;">${saldo.subTotal |
+                        currencyFormat:'($0,0.00)'}</div>
+                    <div class="cfv2-float top-left col-4" style="text-align: left;">(Sel) Sub-Total:</div>
+                    <div class="cfv2-float top-right col-2" style="text-align: right;">${saldoSel.subTotal |
+                        currencyFormat:'($0,0.00)'}</div>
+                    <div class="cfv2-float col-4" style="text-align: left;">Impuestos trasladados:</div>
+                    <div class="cfv2-float col-2" style="text-align: right;">${saldo.impuestosTrasladados |
+                        currencyFormat:'($0,0.00)'}</div>
+                    <div class="cfv2-float col-4" style="text-align: left;">(Sel) Impuestos trasladados:</div>
+                    <div class="cfv2-float col-2" style="text-align: right;">${saldoSel.impuestosTrasladados |
+                        currencyFormat:'($0,0.00)'}</div>
+                    <div class="cfv2-float col-4" style="text-align: left;">Impuestos retenidos:</div>
+                    <div class="cfv2-float col-2" style="text-align: right;">${saldo.impuestosRetenidos |
+                        currencyFormat:'($0,0.00)'}</div>
+                    <div class="cfv2-float col-4" style="text-align: left;">(Sel) Impuestos retenidos:</div>
+                    <div class="cfv2-float col-2" style="text-align: right;">${saldoSel.impuestosRetenidos |
+                        currencyFormat:'($0,0.00)'}</div>
+                    <div class="cfv2-float bottom-left col-4" style="text-align: left;">Total: </div>
+                    <div class="cfv2-float bottom-right col-2" style="text-align: right;">${saldo.total |
+                        currencyFormat:'($0,0.00)'}
+                    </div>
+                    <div class="cfv2-float bottom-left col-4" style="text-align: left;">(Sel) Total: </div>
+                    <div class="cfv2-float bottom-right col-2" style="text-align: right;">${saldoSel.total |
+                        currencyFormat:'($0,0.00)'}
+                    </div>
+                </div>
+            </footer>
+            <button class="btn btn-circle btn-success" style="position: relative; bottom: 93px; right: -14px;"
+                click.trigger="avanzar()">
+                <em class="fas fa-arrow-right"></em>
+            </button>
+        </div>
+    </div>
+</template>

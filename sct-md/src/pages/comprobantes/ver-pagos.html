@@ -1,0 +1,48 @@
+<template>
+    <ux-dialog>
+        <ux-dialog-header>
+            ${title} ${comprobante.folio} del cliente ${comprobante.cliente}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row">
+                <div as-element="table-e" class="col-12 px-0" options.bind="options" items.bind="items"></div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <div class="form-group float-left">
+                <ul class="cfv-btn-gpo">
+                    <li class="info">
+                        <a click.delegate="imprimir()" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Imprimir">
+                            <em class="fas fa-print"></em>
+                        </a>
+                    </li>
+                    <li class="primary">
+                        <a click.delegate="descargar()" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Descargar">
+                            <em class="fas fa-download"></em>
+                        </a>
+                    </li>
+                    <li class="">
+                        <a click.delegate="enviar()" data-bs-toggle="tooltip" data-bs-placement="top" title="Enviar">
+                            <em class="fas fa-paper-plane"></em>
+                        </a>
+                    </li>
+                    <li class="danger">
+                        <a click.delegate="cancelar()" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Cancelar pagos">
+                            <span class="fa-stack">
+                                <em class="fas fa-file-invoice fa-stack-1x"></em>
+                                <em class="fas fa-slash fa-stack-1x"></em>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <button class="btn" click.trigger="dc.cancel()">${cancelLabel}
+            </button>
+            <button class="btn btn-success" click.trigger="dc.ok()">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

@@ -1,0 +1,60 @@
+{
+   "debug": true,
+   "testing": true,
+   "environment": "dev",
+   "enableLocalStorage": true,
+   "appTitle": "Alianza 2.0",
+   "version": "2.0.26.05",
+   "apis": {
+      "auth": "dev",
+      "dash": "dev",
+      "employee": "dev",
+      "settings": "dev",
+      "logger": "dev",
+      "fe": "dev",
+      "comprobantes": "dev",
+      "cliente": "dev",
+      "socio": "dev",
+      "camion": "dev",
+      "banco": "dev",
+      "permiso": "dev",
+      "viajes": "dev",
+      "cuota": "dev",
+      "printer": "dev",
+      "caja": "dev",
+      "liquidaciones": "dev",
+      "importador": "dev",
+      "reportes": "dev"
+   },
+   "paths": {
+      "img": "img",
+      "base": "/",
+      "port": 83
+   },
+   "lang": {
+      "dataTable": {
+         "decimal": ".",
+         "emptyTable": "No hay datos para mostrar",
+         "info": "Mostrando _START_ - _END_ / _TOTAL_",
+         "infoEmpty": "Mostrando 0 - 0 / 0",
+         "infoFiltered": "(filtrados de _MAX_)",
+         "infoPostFix": "",
+         "thousands": ",",
+         "lengthMenu": "Mostrar _MENU_ registros",
+         "loadingRecords": "Cargando...",
+         "processing": "Procesando...",
+         "search": "Buscar:",
+         "zeroRecords": "Sin coincidencias",
+         "paginate": {
+            "first": "Primera",
+            "last": "Ultima",
+            "next": "Siguiente",
+            "previous": "Anterior"
+         },
+         "aria": {
+            "sortAscending": ": ordenamiento ascendente",
+            "sortDescending": ": ordenamiento descendiente"
+         }
+      }
+   }
+}

@@ -1,0 +1,53 @@
+<template>
+   <require from="pages/layout/awesome-list.html"></require>
+   <ux-dialog>
+      <ux-dialog-header>
+         Asignar camiones para ${info.socio.razonSocial} (N° concesiones: ${info.socio.numPermisos})
+      </ux-dialog-header>
+      <ux-dialog-body>
+         <form class="user">
+            <div class="row">
+               <div class="col-xl-6 col-md-6 mb-6">
+                  <div class="card shadow mb-6">
+                     <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                           Camiones del socio (puede asignar: ${info.socio.numPermisos - info.misCamiones.length})
+                        </h6>
+                     </div>
+                     <div class="card-body" as-element="awesome-list" items.bind="info.misCamiones" prop-text="display"
+                        prop-selected="selected" on-selected.bind="onSelectAssigned">
+                     </div>
+                  </div>
+               </div>
+
+               <div class="cfv-float-center col-xl-1 col-md-1 d-flex">
+                  <button class="btn btn-success btn-circle mb-5 p-3 shadow" show.bind="toAssign" click.delegate="add()"
+                     data-bs-toggle="tooltip" data-bs-placement="top" title="Asignar camión">
+                     <em class="fas fa-chevron-left"></em>
+                  </button>
+                  <button class="btn btn-danger btn-circle mb-5 p-3 shadow" show.bind="toUnassign"
+                     click.delegate="remove()" data-bs-toggle="tooltip" data-bs-placement="top" title="Liberar camión">
+                     <em class="fas fa-chevron-right"></em>
+                  </button>
+               </div>
+
+               <div class="col-xl-6 col-md-6 mb-6">
+                  <div class="card shadow limit-height-60 mb-6">
+                     <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                           Camiones sin asignar
+                        </h6>
+                     </div>
+                     <div class="card-body" as-element="awesome-list" items.bind="info.camiones" prop-text="numero"
+                        prop-selected="selected" on-selected.bind="onSelectUnassigned">
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </form>
+      </ux-dialog-body>
+      <ux-dialog-footer>
+         <button class="btn" click.trigger="dc.ok()">Cerrar</button>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

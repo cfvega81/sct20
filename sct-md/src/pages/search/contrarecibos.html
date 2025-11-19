@@ -1,0 +1,77 @@
+<template>
+    <ux-dialog class="x-large">
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row">
+                <div class="col-8 input-group mb-2">
+                    <input type="text" disabled="disabled" aria-describedby="button-addon1"
+                        class="form-control form-control-sm ${errors.socio ? 'is-invalid' : ''} ${!socio ? '' : 'not-empty' }"
+                        maxlength="9999" value.bind="socio.razonSocial | upperCase" placeholder="Buscar socio" />
+                    <div class="invalid-feedback">${errors.socio}</div>
+                    <div class="input-group-append">
+                        <button class="btn btn-outline-secondary btn-sm" click.delegate="buscarSocio()" type="button"
+                            id="button-addon1">Buscar</button>
+                    </div>
+                </div>
+                <div class="col-2">
+                    <input type="text" list="desc-data" autocomplete="off"
+                        class="form-control form-control-sm ${errors.folio ? 'is-invalid' : ''} ${!request.folio ? '' : 'not-empty' }"
+                        maxlength="9999" value.bind="request.folio | upperCase" />
+                    <span class="form-label">Folio</span>
+                    <div class="invalid-feedback">${errors.folio}</div>
+                </div>
+                <div class="col-2">
+                    <input type="text" list="desc-data" autocomplete="off"
+                        class="form-control form-control-sm ${errors.camion ? 'is-invalid' : ''} ${!request.camion ? '' : 'not-empty' }"
+                        maxlength="9999" value.bind="request.camion | upperCase" />
+                    <span class="form-label">Camion</span>
+                    <div class="invalid-feedback">${request.camion}</div>
+                </div>
+                <div class="col-3 mb-2">
+                    <input type="text" list="desc-data" autocomplete="off"
+                        class="form-control form-control-sm ${errors.boleta ? 'is-invalid' : ''} ${!request.boleta ? '' : 'not-empty' }"
+                        maxlength="9999" value.bind="request.boleta | stringToNumber" only-number />
+                    <span class="form-label">Boleta</span>
+                    <div class="invalid-feedback">${errors.boleta}</div>
+                </div>
+                <div class="col-3">
+                    <input type="text" list="desc-data" autocomplete="off"
+                        class="form-control form-control-sm ${errors.pedido ? 'is-invalid' : ''} ${!request.pedido ? '' : 'not-empty' }"
+                        maxlength="9999" value.bind="request.pedido | upperCase" />
+                    <span class="form-label">Pedido</span>
+                    <div class="invalid-feedback">${errors.pedido}</div>
+                </div>
+                <div class="col-3">
+                    <input type="date" list="desc-data" autocomplete="off"
+                        class="form-control form-control-sm ${errors.fechaDesde ? 'is-invalid' : ''} ${!request.fechaDesde ? '' : 'not-empty' }"
+                        maxlength="9999" style="text-align: right;" value.bind="request.fechaDesde | upperCase" />
+                    <span class="form-label">Fecha desde</span>
+                    <div class="invalid-feedback">${errors.fechaDesde}</div>
+                </div>
+                <div class="col-3">
+                    <input type="date" list="desc-data" autocomplete="off"
+                        class="form-control form-control-sm ${errors.fechaHasta ? 'is-invalid' : ''} ${!request.fechaHasta ? '' : 'not-empty' }"
+                        maxlength="9999" style="text-align: right;" value.bind="request.fechaHasta | upperCase" />
+                    <span class="form-label">Fecha hasta</span>
+                    <div class="invalid-feedback">${errors.fechaHasta}</div>
+                </div>
+                <div class="col-12">
+                    <button class="btn btn-primary float-right" click.delegate="buscar()">
+                        <em class="fas fa-search"></em>
+                    </button>
+                </div>
+                <div class="col-12" id="contrarecibo-slick-grid-container">
+                    <aurelia-slickgrid grid-id="grid-contrarecibos" column-definitions.bind="columnDefinitions" 
+                        on-selected-rows-changed.delegate="onSelected($event.detail.eventData, $event.detail.args)"
+                        grid-options.bind="gridOptions" dataset.bind="dataset">
+                    </aurelia-slickgrid>
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn btn-success" disabled.bind="!selecteds.length" click.trigger="ok()">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

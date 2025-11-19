@@ -1,0 +1,51 @@
+{
+    "profiles": {
+        "IIS Express": {
+            "commandName": "IISExpress",
+            "launchBrowser": true,
+            "environmentVariables": {
+                "SCTContext.Password": "Sctp4$$w0rd",
+                "Secret": "c151d607f10f4741a7998a75591d4522",
+                "Key": "672f8d7c5abc83c9c2601a7a4cd621a3",
+                "ASPNETCORE_ENVIRONMENT": "Development",
+                "SCT_VERSION": "2.0.26.05",
+                "ASPNETCORE_HTTPS_PORT": "84",
+                "SAVE_CFDI_XML": "y",
+                "FINGERPRINT": "YTAgPSAyMDUwOyBhMSA9IDM7IGEyID0gMjA7IGFhID0gJ2JvZHknOyBhMyA9ICdhdXJlbGlhLWFwcCc7IGE0ID0gJ0FuIGluY29tcGF0aWJpbGl0eSBlcnJvciB3aXRoIHRoZSBicm93c2VyIGhhcyBiZWVuIGRldGVjdGVkLiBQbGVhc2UgdXBkYXRlIHRoZSBicm93c2VyIGFuZCB0cnkgYWdhaW4uJzs="
+            },
+            "applicationUrl": "https://sct20.alianza.net:84",
+            "use64Bit": true,
+            "useSSL": true,
+            "sslPort": 84,
+            "authenticationMode": "None"
+        },
+        "IIS": {
+            "commandName": "IIS",
+            "workingDirectory": "C:\\git\\SCT20\\SCT.Microservices\\SCT.MS",
+            "launchBrowser": true,
+            "environmentVariables": {
+                "SCTContext.Password": "Sctp4$$w0rd",
+                "Secret": "c151d607f10f4741a7998a75591d4522",
+                "Key": "672f8d7c5abc83c9c2601a7a4cd621a3",
+                "ASPNETCORE_ENVIRONMENT": "Development",
+                "SCT_VERSION": "2.0.26.05",
+                "ASPNETCORE_HTTPS_PORT": "84",
+                "SAVE_CFDI_XML": "y",
+                "FINGERPRINT": "YTAgPSAyMDUwOyBhMSA9IDM7IGEyID0gMjA7IGFhID0gJ2JvZHknOyBhMyA9ICdhdXJlbGlhLWFwcCc7IGE0ID0gJ0FuIGluY29tcGF0aWJpbGl0eSBlcnJvciB3aXRoIHRoZSBicm93c2VyIGhhcyBiZWVuIGRldGVjdGVkLiBQbGVhc2UgdXBkYXRlIHRoZSBicm93c2VyIGFuZCB0cnkgYWdhaW4uJzs="
+            }
+        }
+    },
+    "$schema": "https://json.schemastore.org/launchsettings.json",
+    "iisSettings": {
+        "windowsAuthentication": false,
+        "anonymousAuthentication": true,
+        "iis": {
+            "applicationUrl": "https://sct20.alianza.net:84",
+            "sslPort": 0
+        },
+        "iisExpress": {
+            "applicationUrl": "http://sct20.alianza.net:83",
+            "sslPort": 84
+        }
+    }
+}

@@ -1,0 +1,21 @@
+<template>
+   <div class="input-group">
+      <input
+         type="text"
+         class="form-control"
+         placeholder="Buscar nota de crédito"
+         value.bind="folioNC"
+         disabled
+         keypress.delegate="search($event)"
+      />
+      <span class="input-group-append">
+         <button
+            class="btn btn-outline-secondary"
+            type="button"
+            click.delegate="openSearch()"
+         >
+            <em class="fas fa-search"></em>
+         </button>
+      </span>
+   </div>
+</template>

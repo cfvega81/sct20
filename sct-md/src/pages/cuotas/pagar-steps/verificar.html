@@ -1,0 +1,62 @@
+<template>
+    <require from="pages/layout/awesome-list.html"></require>
+    <h1 class="text-center">¿Son correctos los datos?</h1>
+    <div class="card card-fit-size">
+        <div class="card-body">
+            <div class="row full">
+                <div class="col-6 mb-1">
+                    <div class="row">
+                        <div class="col-12 mb-1">
+                            <span>Se generará el comprobante con la siguiente información:</span>
+                        </div>
+                        <div class="col-4">
+                            <b>Moneda:</b>
+                        </div>
+                        <div class="col-8 mb-1">
+                            ${model.moneda}
+                        </div>
+                        <div class="col-4">
+                            <b>Forma de pago:</b>
+                        </div>
+                        <div class="col-8 mb-1">
+                            ${model.formaPago}
+                        </div>
+                        <div class="col-4">
+                            <b>Metodo de pago:</b>
+                        </div>
+                        <div class="col-8 mb-1">
+                            ${model.metodoPago}
+                        </div>
+                        <div class="col-4">
+                            <b>Uso de cfdi:</b>
+                        </div>
+                        <div class="col-8 mb-1">
+                            ${model.usoCFDI}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 mb-1">
+                    <div class="row">
+                        <div class="col-12 mb-1">
+                            <b>Condiciones de pago:</b>
+                        </div>
+                        <div class="col-12 mb-2">
+                            ${model.datosComprobante.condicionesDePago}
+                        </div>
+                        <div class="col-12 mb-1">
+                            <b>Notas:</b>
+                        </div>
+                        <div class="col-12 mb-1">
+                            ${model.datosComprobante.notas}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-right">
+            <button class="btn btn-circle btn-success" click.delegate="next()">
+                <em class="fas fa-arrow-right"></em>
+            </button>
+        </div>
+    </div>
+</template>

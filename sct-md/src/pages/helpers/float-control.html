@@ -1,0 +1,11 @@
+<template>
+    <div if.bind="isActive">
+        <button class="btn btn-light" if.bind="showCancel" click.trigger="cancel()">
+            ${textCancel}
+        </button>
+        <span>&nbsp;</span>
+        <button class="btn ${style}" disabled.bind="!canExecute" click.trigger="ok()">
+            ${textOk}
+        </button>
+    </div>
+</template>

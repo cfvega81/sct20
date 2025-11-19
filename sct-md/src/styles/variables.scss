@@ -1,0 +1,35 @@
+@use "sass:math";
+@import 'colors';
+
+/*!
+ * 
+ * Variable.scss
+ *
+ */
+
+$c-alarm: $c-orange-600;
+$c-success: $c-green-600;
+$c-warning: $c-yellow-600;
+$c-primary: var(--primary);
+
+$colors: 'orange',
+    'navy',
+    'red',
+    'green',
+    'gray',
+    'wine',
+    'primary',
+    'yellow',
+    'black',
+    'light-green';
+$v-colors: $c-alarm $c-indigo-900 $c-red-700 $c-success $c-gray-500 $c-pink-900 $c-primary $c-warning #000000 $c-light-green-700;
+
+$k-colors: $c-light-blue-400 $c-indigo-900 $c-light-blue-A400 $c-indigo-900;
+$l-colors: length($k-colors);
+$p-colors: math.div(100, $l-colors) * 1%;
+
+$r-border: 7.5px;
+
+$t-elapse: 1s;
+
+//$v-res: (sm 576px) (md 768px) (lg 992px) (xl 1200px) (xxl 9999px);

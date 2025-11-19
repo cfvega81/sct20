@@ -1,0 +1,22 @@
+<template>
+    <h1 class="text-center">¿Que comprobantes se van a pagar?</h1>
+    <div class="card card-fit-size">
+        <div class="card-body">
+            <div class="row" as-element="busqueda-comprobantes" show-cliente.bind="false" show-socio.bind="false"
+                por-pagar.bind="true" tipo-comprobante.two-way="1" estatus.two-way="1" cliente.bind="model.cliente"
+                data.two-way="items"></div>
+            <div class="row custom-slickgrid-container" id="grid-comprobantes-slickgrid-container">
+                <aurelia-slickgrid grid-id="grid-comprobantes-viaje"
+                    on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
+                    column-definitions.bind="grid.columnDefinitions" grid-options.bind="grid.options"
+                    dataset.bind="items">
+                </aurelia-slickgrid>
+            </div>
+        </div>
+        <div class="card-footer text-right">
+            <button class="btn btn-circle btn-success" click.delegate="next()">
+                <em class="fas fa-arrow-right"></em>
+            </button>
+        </div>
+    </div>
+</template>

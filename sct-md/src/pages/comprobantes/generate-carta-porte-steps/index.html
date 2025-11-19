@@ -1,0 +1,42 @@
+<template>
+    <require from="./index.scss"></require>
+    <require from="./s00-start"></require>
+    <require from="./s01-selection-customer"></require>
+    <require from="./s01-selection-d-cardinality"></require>
+    <require from="./s01-selection-type"></require>
+    <require from="./s02-selection-travel"></require>
+    <require from="./s02-selection-travels"></require>
+    <require from="./s02-data-travel"></require>
+    <require from="./s02-data-travels"></require>
+    <require from="./s03-cfdi-data"></require>
+    <require from="./s04-letter-locations"></require>
+    <require from="./s05-letter-merchandise"></require>
+    <require from="./s06-letter-transport"></require>
+    <require from="./s07-letter-figures"></require>
+    <require from="./s99-end"></require>
+    <div class="rounded grid-steps vh-75">
+        <div class="grid-column-action">
+            <div>
+                <button class="btn btn-circle" if.bind="flow.history.length" click.trigger="flow.back('2')">
+                    <em class="fas fa-arrow-left"></em>
+                </button>
+            </div>
+        </div>
+        <div class="rounded grid-column-content">
+            <div class="grid-content-panel breadcrumbs-panel footer first" as-element="s00-start"></div>
+            <div class="grid-content-panel breadcrumbs-panel footer" as-element="s01-selection-customer"></div>
+            <div class="grid-content-panel breadcrumbs-panel footer" as-element="s01-selection-d-cardinality"></div>
+            <div class="grid-content-panel breadcrumbs-panel footer" as-element="s01-selection-type"></div>
+            <div class="grid-content-panel breadcrumbs-panel footer" as-element="s02-selection-travel"></div>
+            <div class="grid-content-panel breadcrumbs-panel footer" as-element="s02-selection-travels"></div>
+            <div class="grid-content-panel breadcrumbs-panel footer" as-element="s02-data-travel"></div>
+            <div class="grid-content-panel breadcrumbs-panel footer" as-element="s02-data-travels"></div>
+            <div class="grid-content-panel breadcrumbs-panel footer" as-element="s03-cfdi-data"></div>
+            <div class="grid-content-panel breadcrumbs-panel footer" as-element="s04-letter-locations"></div>
+            <div class="grid-content-panel breadcrumbs-panel footer" as-element="s05-letter-merchandise"></div>
+            <div class="grid-content-panel breadcrumbs-panel footer" as-element="s06-letter-transport"></div>
+            <div class="grid-content-panel breadcrumbs-panel footer" as-element="s07-letter-figures"></div>
+            <div class="grid-content-panel breadcrumbs-panel footer" as-element="s99-end"></div>
+        </div>
+    </div>
+</template>

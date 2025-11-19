@@ -1,0 +1,123 @@
+<template>
+   <ux-dialog class="x-large">
+      <ux-dialog-header>
+         <button
+            class="btn btn-circle"
+            disabled.bind="!canBack"
+            click.delegate="back()"
+         >
+            <em class="fas fa-chevron-left"></em>
+         </button>
+         Relacionar Viajes a Carta Porte
+         <button
+            class="btn btn-circle btn-sm float-right"
+            click.trigger="dc.close(false)"
+         >
+            <em class="fas fa-times"></em>
+         </button>
+      </ux-dialog-header>
+      <ux-dialog-body>
+         <div class="card-deck">
+            <div class="card border-dark ${index === 0 ? 'active' : ''}">
+               <div class="card-header">
+                  <h5 class="card-title">Seleccione Carta Porte</h5>
+               </div>
+               <div class="card-body">
+                  <div
+                     class="row"
+                     as-element="busqueda-comprobantes"
+                     show-cliente.bind="true"
+                     show-socio.bind="false"
+                     por-pagar.bind="false"
+                     comprobantes-sin-viaje.bind="true"
+                     tipo-comprobante.two-way="1"
+                     estatus.two-way="1"
+                     cliente.bind="cliente"
+                     data.two-way="comprobantes"
+                  ></div>
+                  <div
+                     class="row custom-slickgrid-container"
+                     id="grid-relacion-viaje-cp-slickgrid-container"
+                  >
+                     <aurelia-slickgrid
+                        grid-id="grid-relacion-viaje-cp-viaje"
+                        on-aurelia-grid-created.delegate="aureliaCompGridReady($event.detail)"
+                        column-definitions.bind="compGrid.columnDefinitions"
+                        grid-options.bind="compGrid.options"
+                        dataset.bind="comprobantes"
+                     >
+                     </aurelia-slickgrid>
+                  </div>
+               </div>
+            </div>
+            <div class="card card-2 border-dark ${index === 1 ? 'active' : ''}">
+               <div class="card-header">
+                  <h5 class="card-title">Seleccione Viaje...</h5>                  
+               </div>
+               <div class="card-body">
+                  <div
+                     class="row"
+                     as-element="busqueda-viajes"
+                     show-socio.bind="true"
+                     tipo-viaje.two-way="1"
+                     estatus.two-way="1"
+                     data.two-way="viajes"
+                  ></div>
+                  <div
+                     class="row custom-slickgrid-container"
+                     id="grid-relacion-viaje-cp-viajes-slickgrid-container"
+                  >
+                     <aurelia-slickgrid
+                        grid-id="grid-relacion-viaje-cp-viajes-viaje"
+                        on-aurelia-grid-created.delegate="aureliaViajGridReady($event.detail)"
+                        column-definitions.bind="viajGrid.columnDefinitions"
+                        grid-options.bind="viajGrid.options"
+                        dataset.bind="viajes"
+                     >
+                     </aurelia-slickgrid>
+                  </div>                  
+               </div>
+            </div>
+            <div class="card card-3 border-dark ${index === 2 ? 'active' : ''}">
+               <div class="card-header">
+                  <h5 class="card-title">Confirmar los datos</h5>
+               </div>
+               <div class="card-body card-deck">
+                  <div class="card-item">
+                     <div class="row row-form">
+                        <div class="col-12"><b></b><h5>Comprobante</h5></div>
+                        <div class="col-12"><span>Folio:</span> <b>${comprobante.folio}</b></div>
+                        <div class="col-12"><span>Cliente:</span> <b>${comprobante.razonSocial}</b></div>
+                        <div class="col-12"><span>Notas:</span> <b>${comprobante.notas}</b></div>
+                        <div class="col-12"><span>Sub-Total:</span> <b>${comprobante.subTotal | currencyFormat }</b></div>
+                        <div class="col-12"><span>Total:</span> <b>${comprobante.total | currencyFormat}</b></div>
+                        <div class="col-12"><span>UUID:</span> <b>${comprobante.uuid}</b></div>
+                     </div>
+                  </div>
+                  <div class="card-item">
+                     <div class="row row-form">
+                        <div class="col-12"><b></b><h5>Viaje</h5></div>
+                        <div class="col-12"><span>Folio:</span> <b>${viaje.folio}-${viaje.serie}</b></div>
+                        <div class="col-12"><span>Cliente:</span> <b>${viaje.clienteRazonSocial}</b></div>
+                        <div class="col-12"><span>Socio:</span> <b>${viaje.socioRazonSocial}</b></div>
+                        <div class="col-12"><span>Camion:</span> <b>${viaje.camionNumero}</b></div>
+                        <div class="col-12"><span>Referencia:</span> <b>${viaje.referencia}</b></div>
+                        <div class="col-12"><span>Sub-Total:</span> <b>${viaje.subTotal | currencyFormat}</b></div>
+                        <div class="col-12"><span>Total:</span> <b>${viaje.total | currencyFormat}</b></div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </ux-dialog-body>
+      <ux-dialog-footer>
+         <button
+            class="btn btn-circle ${index < 2 ? 'btn-primary' : 'btn-success'}"
+            disabled.bind="!canNext" 
+            click.delegate="next()"
+         >
+            <em class="fas ${index < 2 ? 'fa-chevron-right' : 'fa-save'}"></em>
+         </button>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

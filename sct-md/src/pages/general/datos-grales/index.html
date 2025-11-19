@@ -1,0 +1,53 @@
+<template>
+   <div class="card shadow mb-4">
+      <div class="card-header py-3">
+         <h6 class="m-0 font-weight-bold text-primary">
+            Datos generales
+         </h6>
+      </div>
+      <div class="card-body">
+         <form class="user">
+            <div class="form-group row">
+               <div class="col-12 mb-3" as-element="input-e" prop-name="razonSocial" model.bind="info"
+                  model-error.bind="errors" label="Razón Social">
+               </div>
+               <div class="col-12 col-sm-6 col-md-4 mb-3" as-element="input-e" prop-name="rfc" model.bind="info"
+                  model-error.bind="errors" label="R.F.C.">
+               </div>
+               <div class="col-12 col-sm-6 col-md-4 mb-3" as-element="input-e" prop-name="telefono" model.bind="info"
+                  model-error.bind="errors" label="Teléfono(s)">
+               </div>
+               <div class="col-12 col-md-4 mb-3" as-element="input-e" prop-name="email" model.bind="info"
+                  model-error.bind="errors" label="Correo electrónico" type="email">
+               </div>
+               <div class="col-12 mb-3" as-element="select-cfdi-regimen-fiscal" predicate="4.0"
+                  selected.two-way="info.regimenFiscal" select-message="Seleccione regimen fiscal..."></div>
+               <div class="col-12 mb-3" as-element="input-e" prop-name="calle" model.bind="info"
+                  model-error.bind="errors" label="Calle">
+               </div>
+               <div class="col-12 col-sm-4 mb-3" as-element="input-e" prop-name="numeroExterior" model.bind="info"
+                  model-error.bind="errors" label="N° exterior">
+               </div>
+               <div class="col-12 col-sm-4 mb-3" as-element="input-e" prop-name="numeroInterior" model.bind="info"
+                  model-error.bind="errors" label="N° interior">
+               </div>
+               <div class="col-12 col-sm-4 mb-3" as-element="input-e" prop-name="codigoPostal" model.bind="info"
+                  model-error.bind="errors" label="Código postal">
+               </div>
+               <div class="col-12 col-sm-6 mb-3" as-element="input-e" prop-name="colonia" model.bind="info"
+                  model-error.bind="errors" label="Colónia">
+               </div>
+               <div class="col-12 col-sm-6 mb-3" as-element="input-e" prop-name="ciudad" model.bind="info"
+                  model-error.bind="errors" label="Ciudad">
+               </div>
+               <div class="col-12 col-sm-6 mb-3" as-element="input-e" prop-name="estado" model.bind="info"
+                  model-error.bind="errors" label="Estado">
+               </div>
+               <div class="col-12 col-sm-6 mb-3" as-element="input-e" prop-name="pais" model.bind="info"
+                  model-error.bind="errors" label="País">
+               </div>
+            </div>
+         </form>
+      </div>
+   </div>
+</template>

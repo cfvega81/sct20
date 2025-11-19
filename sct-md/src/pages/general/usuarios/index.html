@@ -1,0 +1,80 @@
+<template>
+   <div class="card shadow mb-4">
+      <div class="card-header py-3">
+         <h6 class="m-0 font-weight-bold text-primary">
+            Usuarios
+            <ul class="cfv-btn-gpo">
+               <li class="warning ${selected ? '' : 'inactive'}">
+                  <a click.trigger="edit()" data-bs-toggle="tooltip" data-bs-placement="top" title="Editar empleado">
+                     <em class="fas fa-pencil-alt"></em>
+                  </a>
+               </li>
+               <li class="warning ${selected ? '' : 'inactive'}">
+                  <a click.trigger="restore()" data-bs-toggle="tooltip" data-bs-placement="top" title="Reestablecer password">
+                     <em class="fas fa-key"></em>
+                  </a>
+               </li>
+               <li class="danger ${selected && selected.status ? '' : 'inactive'}">
+                  <a click.delegate="suspend()" data-bs-toggle="tooltip" data-bs-placement="top"
+                     title="Suspender empleado">
+                     <em class="fas fa-trash"></em>
+                  </a>
+               </li>
+               <li class="success ${selected && !selected.status ? '' : 'inactive'}">
+                  <a click.delegate="reactivate()" data-bs-toggle="tooltip" data-bs-placement="top"
+                     title="Reactivar empleado">
+                     <em class="fas fa-trash-restore"></em>
+                  </a>
+               </li>
+               <li class="primary">
+                  <a route-href="usuarios-add" data-bs-toggle="tooltip" data-bs-placement="top"
+                     title="Registrar empleado">
+                     <em class="fas fa-plus"></em>
+                  </a>
+               </li>
+            </ul>
+         </h6>
+      </div>
+      <div class="card-body">
+         <div class="table-responsive">
+            <table class="table table-striped table-sm table-hover full-width" id="${tableId}" style="width: 100%;">
+               <caption style="display: none;">&nbsp;</caption>
+               <colgroup>
+                  <col class="" />
+                  <col class="" />
+                  <col class="" />
+                  <col class="" />
+                  <col class="col-2" />
+                  <col class="col-1" />
+               </colgroup>
+               <thead class="thead-dark">
+                  <tr>
+                     <th scope="col" id="email">Correo electrónico</th>
+                     <th scope="col" id="firstname">Nombre(s)</th>
+                     <th scope="col" id="lastname_f">Apellido Paterno</th>
+                     <th scope="col" id="lastname_m">Apellido Materno</th>
+                     <th scope="col" id="phone">Telefono</th>
+                     <th scope="col" id="status">Estatus</th>
+                  </tr>
+               </thead>
+               <tbody></tbody>
+               <tfoot>
+                  <tr class="thead-light">
+                     <th scope="col"><input class="form-control" type="text"
+                           placeholder="Buscar por Correo electrónico" /></th>
+                     <th scope="col"><input class="form-control" type="text" placeholder="Buscar por Nombre(s)" /></th>
+                     <th scope="col"><input class="form-control" type="text"
+                           placeholder="Buscar por Apellido Paterno" /></th>
+                     <th scope="col"><input class="form-control" type="text"
+                           placeholder="Buscar por Apellido Materno" /></th>
+                     <th scope="col"><input class="form-control" type="text" placeholder="Buscar por Telefono" />
+                     </th>
+                     <th scope="col"><input class="form-control" type="text" placeholder="Buscar por Estatus" />
+                     </th>
+                  </tr>
+               </tfoot>
+            </table>
+         </div>
+      </div>
+   </div>
+</template>

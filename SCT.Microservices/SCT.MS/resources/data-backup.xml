@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<items>
+    <item key="generales">
+        <razonSocial type="string">ALIANZA DE CAMIONEROS DE TRANSPORTES DE CARGA Y MATERIALES DE CONSTRUCCION DE CULIACAN</razonSocial>
+        <rfc type="string">ACT600620477</rfc>
+        <telefono type="string">667-714-2023 y 667-714-1073</telefono>
+        <email type="string">alianza_600620477@hotmail.com</email>
+        <calle type="string">HILARIO MEDINA</calle>
+        <numeroExterior type="string">2144</numeroExterior>
+        <numeroInterior type="string"></numeroInterior>
+        <codigoPostal type="string">80180</codigoPostal>
+        <colonia type="string">PEMEX</colonia>
+        <ciudad type="string">CULIACAN DE ROSALES</ciudad>
+        <estado type="string">SINALOA</estado>
+        <pais type="string">MEXICO</pais>
+        <regimenFiscal type="string">624</regimenFiscal>
+    </item>
+    <item key="contable">
+        <iva>16</iva>
+        <retencion>4</retencion>
+        <cobrarPorcentajeViaje>true</cobrarPorcentajeViaje>
+        <viaje>1</viaje>
+        <cobrarManejoCuenta>true</cobrarManejoCuenta>
+        <manejoCuenta>10</manejoCuenta>
+        <cobrarNuevoIngreso>false</cobrarNuevoIngreso>
+        <nuevoIngreso>500</nuevoIngreso>
+        <ordinaria>500</ordinaria>
+        <diaOrdinaria>1</diaOrdinaria>
+        <aplicarDescuentoProntoPago>true</aplicarDescuentoProntoPago>
+        <descuentoProntoPago>50</descuentoProntoPago>
+        <diaProntoPago>15</diaProntoPago>
+        <aplicarCuotaCastigo>true</aplicarCuotaCastigo>
+        <castigo>250</castigo>
+        <diaCastigo>18</diaCastigo>
+        <serieCuota type="string">C</serieCuota>
+        <serieViaje type="string">V</serieViaje>
+        <serieViajeMigracion type="string">E</serieViajeMigracion>
+        <serieNormal type="string">N</serieNormal>
+        <serieOrdinaria type="string">A</serieOrdinaria>
+        <serieCastigo type="string">B</serieCastigo>
+        <serieExtraordinaria type="string">X</serieExtraordinaria>
+        <versionComprobante type="string">4.0</versionComprobante>
+        <seriePagoViaje type="string">PC</seriePagoViaje>
+    </item>
+    <item key="key-pass-fe">
+        <cerPath type="string"></cerPath>
+        <keyPath type="string"></keyPath>
+        <pfxPath type="string"></pfxPath>
+        <keyPass type="string"></keyPass>
+        <token type="string"></token>
+        <tokenAuth type="string"></tokenAuth>
+        <ambiente>1</ambiente>
+        <proveedor>1</proveedor>
+    </item>
+</items>

@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SCT.Data</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Platforms>AnyCPU;x86;ARM64;x64</Platforms>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>Preview</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Compile Remove="CajaData.cs" />
+    <Compile Remove="CamionData.cs" />
+    <Compile Remove="ComprobanteData.cs" />
+    <Compile Remove="CuotaData.cs" />
+    <Compile Remove="DimensionFechaData.cs" />
+    <Compile Remove="FolioData.cs" />
+    <Compile Remove="PermisoData.cs" />
+    <Compile Remove="SettingData.cs" />
+    <Compile Remove="ViajeData.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="EFCore.NamingConventions" Version="5.0.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.DynamicLinq" Version="3.2.18" />
+    <PackageReference Include="Npgsql" Version="5.0.12" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="5.0.10" />
+    <PackageReference Include="NpgsqlBulk.EFCore" Version="0.10.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SCT.Common\SCT.Common.csproj" />
+  </ItemGroup>
+</Project>

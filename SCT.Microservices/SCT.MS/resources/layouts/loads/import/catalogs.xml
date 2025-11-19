@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-entity tab="Concesiones" table="Permiso" type="load" stype="permisos" column="data" start="2" end="3000" key="Numero" pre-delete="false">
+        <datas>
+            <data name="Concesion" column="A" property="Numero" type="string" />
+            <data-value name="Estatus" property="Estatus" type="int" value="1" />
+            <data-value name="Fecha Creacion" property="CreatedOn" type="DateTime" now="" />
+            <data-value name="Token" property="TokenCreate" type="string" parameter="token" />
+            <data-value name="AuthId" property="AuthorizationId" type="int" parameter="token-auth" />
+        </datas>
+        <validations>
+            <validate property="Numero" type="string" required="" unique="" />
+        </validations>
+    </import-entity>
+    <import-entity tab="Camiones" table="Camion" type="load" stype="camiones" column="data" start="2" end="3000" key="Numero" pre-delete="false">
+        <datas>
+            <data name="Numero Economico" column="A" property="Numero" type="string" />
+            <data name="Placa" column="B" property="Placas" type="string" />
+            <data name="Clave Vehicular" column="C" property="ClaveVehicular" type="string" />
+            <data-value name="Estatus" property="Estatus" type="int" value="1" />
+            <data-value name="Fecha Creacion" property="CreatedOn" type="DateTime" now="" />
+            <data-value name="Token" property="TokenCreate" type="string" parameter="token" />
+        </datas>
+        <validations>
+            <validate property="Numero" type="string" required="" unique="" />
+        </validations>
+    </import-entity>
+    <import-entity tab="Socios" table="Socio" type="load" stype="socios" column="data" start="2" end="3000" key="Rfc" pre-delete="false">
+        <datas>
+            <data name="Nombre" column="A" property="Nombre" type="string" />
+            <data name="Apellido Paterno" column="B" property="APaterno" type="string" />
+            <data name="Apellido Materno" column="C" property="AMaterno" type="string" />
+            <data name="Razon Social" column="D" property="RazonSocial" type="string" />
+            <data name="Regimen Fiscal" column="E" property="RegimenFiscal" type="string" />
+            <data name="RFC" column="F" property="Rfc" type="string" />
+            <data name="Cuenta Contable" column="G" property="CuentaContable" type="string" />
+            <data name="Telefono" column="H" property="Telefono" type="string" />
+            <data name="Movil" column="I" property="Movil" type="string" />
+            <data name="Correo Electronico" column="J" property="EMail" type="string" />
+            <data name="Calle" column="K" property="Calle" type="string" />
+            <data name="Numero Exterior" column="L" property="NoExterior" type="string" />
+            <data name="Numero Interior" column="M" property="NoInterior" type="string" />
+            <data name="Codigo Postal" column="N" property="Cp" type="string" />
+            <data name="Colonia" column="O" property="Colonia" type="string" />
+            <data name="Ciudad" column="P" property="Ciudad" type="string" />
+            <data name="Estado" column="Q" property="Estado" type="string" />
+            <data name="Pais" column="R" property="Pais" type="string" />
+            <data name="Fecha Nacimiento" column="S" property="FechaNacimiento" type="DateTime" />
+            <data-value name="Estatus" property="Estatus" type="int" value="1" />
+            <data-value name="Fecha Creacion" property="CreatedOn" type="DateTime" now="" />
+            <data-value name="Token" property="TokenCreate" type="string" parameter="token" />
+        </datas>
+        <validations>
+            <validate property="Rfc" type="string" required="" unique="" />
+        </validations>
+    </import-entity>
+    <relation-entity tab="Relacion Socios Concesiones" start="2" end="3000">
+        <relation-socio-concesion socio="B" concesion="A" />
+    </relation-entity>
+    <relation-entity tab="Relacion Socios Camiones" start="2" end="3000">
+        <relation-socio-camion socio="B" camion="A" />
+    </relation-entity>
+    <relation-entity tab="Relacion Concesiones Camiones" start="2" end="3000">
+        <relation-concesion-camion concesion="A" camion="B" />
+    </relation-entity>
+</imports>

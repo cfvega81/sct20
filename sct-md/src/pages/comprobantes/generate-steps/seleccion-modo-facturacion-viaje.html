@@ -1,0 +1,39 @@
+<template>
+   <h1 class="text-center">¿Como quieres generar la facturación?</h1>
+   <div class="row card-fit-size">
+      <div class="col-6">
+         <div class="card border-left shadow h-90 on-over-resalt to-primary" click.delegate="modoUnico()">
+            <div class="card-body">
+               <div class="row no-gutters align-items-center">
+                  <div class="col mr-2">
+                     <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                     </div>
+                     <div class="h5 mb-0 font-weight-bold text-gray-800">Factura única</div>
+                     <p>Una única factura por todos los viajes seleccionados.</p>
+                  </div>
+                  <div class="col-auto">
+                     <em class="fas fa-file-invoice fa-6x text-gray-300"></em>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <div class="col-6">
+         <div class="card border-left shadow h-90 on-over-resalt to-orange" click.delegate="modoIndividual()">
+            <div class="card-body">
+               <div class="row no-gutters align-items-center">
+                  <div class="col mr-2">
+                     <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                     </div>
+                     <div class="h5 mb-0 font-weight-bold text-gray-800">Facturas individuales</div>
+                     <p>Una factura por cada ${model.tipoViaje == 1 ? 'contrarecibo' : 'orden de trabajo'} de viaje</p>
+                  </div>
+                  <div class="col-auto">
+                     <em class="fab fa-stack-overflow fa-6x text-gray-300"></em>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</template>

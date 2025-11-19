@@ -1,0 +1,93 @@
+:root {
+   --card-delay: 500ms;
+   --card-translate: calc(-90vw - 2px);
+}
+
+ux-dialog-overlay.active {
+   background-color: black;
+   opacity: 0.5;
+}
+
+ux-dialog {
+   display: grid;
+   grid-template-rows: auto 1fr auto;
+   height: 60vh;
+   width: 60vw;
+
+   &.x-large {
+      width: 90vw;
+      height: 80vh;
+
+      [as-element=table-e].fill-content {
+         height: 39vh;
+
+         div.cfv-table {
+            height: 39vh;
+         }
+      }
+   }
+
+   &.xx-large {
+      height: 95vh;
+      width: 85vw;
+   }
+
+   &.large {
+      width: 70vw;
+      height: 80vh;
+   }
+
+   &.small {
+      width: 50vw;
+      height: 50vh;
+   }
+
+   &.x-small {
+      width: 40vw;
+      height: 50vh;
+   }
+   ux-dialog-body {
+      overflow-x: hidden;
+
+      & .card-deck {
+         all: unset;
+      }
+
+      & .card-deck {
+         display: flex;
+         width: 268vw;
+         column-gap: 5ex;
+         height: 100%;
+
+         & .card {
+            width: 87.5vw;
+            transition: all var(--card-delay) ease-in-out;
+
+            &.card-2.active {
+               transform: translateX(calc(var(--card-translate) * 1));
+               transition: all var(--card-delay) ease-in-out;
+               z-index: 1000;
+            }
+
+            &.card-3.active {
+               transform: translateX(calc(var(--card-translate) * 2));
+               transition: all var(--card-delay) ease-in-out;
+               z-index: 1010;
+            }
+         }
+      }
+   }
+
+   .card-item {
+      width: 40vw;
+      border: 1px solid lightgray;
+      padding: 1ex;
+      margin: 1ex;
+      border-radius: 1ex;
+      box-shadow: 4px 4px 5px 0px lightgray;
+   }
+   .row-form div {
+      display: grid;
+      grid-template-columns: 100px auto;
+   }
+}

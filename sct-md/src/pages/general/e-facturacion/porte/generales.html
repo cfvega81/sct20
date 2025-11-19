@@ -1,0 +1,80 @@
+<template>
+   <require from="./catalogs/autotransporte"></require>
+   <require from="./catalogs/municipios"></require>
+   <require from="./catalogs/colonias"></require>
+   <require from="./catalogs/localidades"></require>
+   <require from="./catalogs/figuras-transporte"></require>
+   <require from="./catalogs/embalajes"></require>
+   <require from="./catalogs/permisos"></require>
+   <require from="./catalogs/remolque"></require>
+   <require from="./catalogs/transporte"></require>
+   <require from="./catalogs/unidades"></require>
+
+   <div class="row">
+      <div
+         class="form-group col-6 col-lg-6 mb-3"
+         as-element="select-carta-porte"
+         title-select="Versión de Carta Porte"
+         selected.two-way="verSelected"
+      ></div>
+      <div class="col-6">
+         <div class="col-12 mb-2">Catalogos Carta porte:</div>
+         <select class="form-control custom-select custom-select-sm col-12" value.bind="catSelected">
+            <option selected value="">Seleccione un catalogo...</option>
+            <template if.bind="verSelected == '2.0' || verSelected == '3.0' || verSelected == '3.1'">
+               <option value="AUTO">Autotransporte</option>
+               <option value="CIUD">Municipios</option>
+               <option value="COLO">Colonias</option>
+               <option value="LOCA">Localidades</option>
+               <option value="FIGT">Figuras de transporte</option>
+               <option value="EMBA">Tipos de embalajes</option>
+               <option value="PERM">Tipos de permisos</option>
+               <option value="REMO">Tipos de remolque</option>
+               <option value="TRAN">Transporte</option>
+               <option value="PESO">Unidades de peso</option>
+            </template>
+         </select>
+      </div>
+   </div>
+
+   <autotransporte
+      if.bind="catSelected == 'AUTO' && verSelected != null"
+      version.bind="verSelected"
+   ></autotransporte>
+   <municipios
+      if.bind="catSelected == 'CIUD' && verSelected != null"
+      version.bind="verSelected"
+   ></municipios>
+   <colonias
+      if.bind="catSelected == 'COLO' && verSelected != null"
+      version.bind="verSelected"
+   ></colonias>
+   <localidades
+      if.bind="catSelected == 'LOCA' && verSelected != null"
+      version.bind="verSelected"
+   ></localidades>
+   <embalajes
+      if.bind="catSelected == 'EMBA' && verSelected != null"
+      version.bind="verSelected"
+   ></embalajes>
+   <permisos
+      if.bind="catSelected == 'PERM' && verSelected != null"
+      version.bind="verSelected"
+   ></permisos>
+   <figuras-transporte
+      if.bind="catSelected == 'FIGT' && verSelected != null"
+      version.bind="verSelected"
+   ></figuras-transporte>
+   <remolque
+      if.bind="catSelected == 'REMO' && verSelected != null"
+      version.bind="verSelected"
+   ></remolque>
+   <transporte
+      if.bind="catSelected == 'TRAN' && verSelected != null"
+      version.bind="verSelected"
+   ></transporte>
+   <unidades
+      if.bind="catSelected == 'PESO' && verSelected != null"
+      version.bind="verSelected"
+   ></unidades>
+</template>

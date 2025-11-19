@@ -1,0 +1,30 @@
+<template>
+   <div class="row">
+      <div class="col-md-6">
+         <div class="card shadow mb-3">
+            <div class="card-header py-3">
+               <h6 class="m-0 font-weight-bold text-primary">
+                  Socios
+               </h6>
+            </div>
+            <div class="card-body row">
+               <form class="user">
+                  <div class="form-group row">
+                     <div class="col-12">
+                        <div class="custom-file">
+                           <input type="file" class="custom-file-input" id="customFile" value.bind="fileSociosSelected" files.bind="files" accept=".xlsx" />
+                           <label class="custom-file-label" for="customFile">${fileSociosSelected || 'Archivo de socios (.xlsx)'}</label>
+                        </div>
+                     </div>
+                  </div>
+               </form>
+               <div class="col-12 col-sm-1 col-md-12 col-lg-2">
+                  <button class="btn btn-circle btn-sm btn-info float-right btn-space" disabled.bind="!fileSociosSelected" click.trigger="cargaSocios()" title="Cargar catalogos generales">
+                     <em class="fas fa-upload"></em>
+                  </button>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</template>

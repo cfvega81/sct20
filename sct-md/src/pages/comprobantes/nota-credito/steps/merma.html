@@ -1,0 +1,228 @@
+<template>
+   <style>
+      .cardto {
+         display: none;
+         position: absolute;
+         border: 1px solid #4d4949;
+         background-color: white;
+         border-radius: 1ex;
+         top: 25vh;
+         left: 25vw;
+         right: 25vw;
+         bottom: 25vh;
+         padding: 1ex;
+         z-index: 1000;
+      }
+
+      .cardto.show {
+         display: flex;
+         flex-direction: column;
+         justify-content: space-between;
+      }
+
+      .cardto > .body {
+         display: flex;
+         flex-direction: column;
+      }
+
+      .cardto > .footer {
+         display: flex;
+         flex-direction: row;
+         justify-content: flex-end;
+      }
+   </style>
+   <div>
+      <div class="row">
+         <div
+            class="col-12 mb-2"
+            as-element="output"
+            value.bind="data.cFDI.receptor.nombre"
+            label="Razon social"
+         ></div>
+         <div
+            class="col-2"
+            as-element="output"
+            value.bind="data.comprobante.folio"
+            label="Folio"
+         ></div>
+         <div
+            class="col-1"
+            as-element="output"
+            value.bind="data.comprobante.serie"
+            label="Serie"
+         ></div>
+         <div
+            class="col-7"
+            as-element="output"
+            value.bind="data.comprobante.uUID"
+            label="UUID"
+         ></div>
+         <div
+            class="col-2 mb-2"
+            as-element="output"
+            value.bind="data.comprobante.fechaTimbrado|dateFormat"
+            label="Fecha de timbrado"
+         ></div>
+      </div>
+      <div class="row text-center" style="justify-content: center">
+         <div class="col-1_5 mb-2">
+            <label class="superindice">Importe</label>
+            <input
+               class="form-control form-control-sm text-right"
+               disabled="disabled"
+               value.bind="data.comprobante.subTotal|currencyFormat"
+            />
+         </div>
+         <div class="col-0_5 text-center mb-2">
+            <em class="fas fa-minus"></em>
+         </div>
+         <div class="col-1_5 mb-2">
+            <label class="superindice">Descuento</label>
+            <input
+               class="form-control form-control-sm text-right"
+               disabled="disabled"
+               value.bind="data.comprobante.descuento|currencyFormat"
+            />
+         </div>
+         <div class="col-0_5 text-center mb-2">
+            <em class="fas fa-plus"></em>
+         </div>
+         <div class="col-1_5 mb-2">
+            <label class="superindice">Traslados</label>
+            <input
+               class="form-control form-control-sm text-right"
+               disabled="disabled"
+               value.bind="data.comprobante.impuestosTrasladados|currencyFormat"
+            />
+         </div>
+         <div class="col-0_5 text-center mb-2">
+            <em class="fas fa-minus"></em>
+         </div>
+         <div class="col-1_5 mb-2">
+            <label class="superindice">Retenciones</label>
+            <input
+               class="form-control form-control-sm text-right"
+               disabled="disabled"
+               value.bind="data.comprobante.impuestosRetenidos|currencyFormat"
+            />
+         </div>
+         <div class="col-0_5 text-center mb-2">
+            <em class="fas fa-equals"></em>
+         </div>
+         <div class="col-1_5 justify-content-center mb-2">
+            <label class="superindice">Total</label>
+            <input
+               class="form-control form-control-sm text-right"
+               disabled="disabled"
+               value.bind="data.comprobante.total|currencyFormat"
+            />
+         </div>
+         <div class="col-0_5 text-center mb-2"></div>
+         <div class="col-1_5">
+            <button
+               class="btn btn-sm btn-primary btn-circle float-right"
+               click.delegate="agregar()"
+            >
+               <em class="fas fa-plus"></em>
+            </button>
+         </div>
+      </div>
+      <div class="row">
+         <div class="col-12 mb-2" id="grid-notas-credito-detalle-container">
+            <aurelia-slickgrid
+               grid-id="grid-notas-credito-detalle"
+               column-definitions.bind="grid.columnDefinitions"
+               grid-options.bind="grid.options"
+               dataset.bind="model.informacion.detalle"
+               on-selected-rows-changed.delegate="onSelected($event.detail.eventData, $event.detail.args)"
+               on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
+            >
+            </aurelia-slickgrid>
+         </div>
+         <div class="col-4">
+            <button
+               type="button"
+               class="btn btn-primary"
+               click.delegate="toggleConfig(true)"
+            >
+               Configuración
+            </button>
+         </div>
+         <div class="col-2 justify-content-center mb-2">
+            <label class="superindice">Sub-Total</label>
+            <input
+               class="form-control form-control-sm text-right"
+               disabled="disabled"
+               value.bind="model.informacion.subTotal|currencyFormat"
+            />
+         </div>
+         <div class="col-2 justify-content-center mb-2">
+            <label class="superindice">Traslados</label>
+            <input
+               class="form-control form-control-sm text-right"
+               disabled="disabled"
+               value.bind="model.informacion.traslados|currencyFormat"
+            />
+         </div>
+         <div class="col-2 justify-content-center mb-2">
+            <label class="superindice">Retenciones</label>
+            <input
+               class="form-control form-control-sm text-right"
+               disabled="disabled"
+               value.bind="model.informacion.retenciones|currencyFormat"
+            />
+         </div>
+         <div class="col-2 justify-content-center mb-2">
+            <label class="superindice">Total</label>
+            <input
+               class="form-control form-control-sm text-right"
+               disabled="disabled"
+               value.bind="model.informacion.total|currencyFormat"
+            />
+         </div>
+      </div>
+   </div>
+   <div class="follow">
+      <div class="cardto ${show ? 'show' : ''}">
+         <div class="body">
+            <div class="mb-2">
+               <h1>Configuración</h1>
+            </div>
+            <div class="custom-control custom-switch mb-2">
+               <input
+                  type="checkbox"
+                  class="custom-control-input"
+                  id="cs1"
+                  checked.bind="calcularImpuestos"
+               />
+               <label class="custom-control-label" for="cs1"
+                  >Calcular impuestos</label
+               >
+            </div>
+            <div class="custom-control custom-switch mb-2">
+               <input
+                  type="checkbox"
+                  class="custom-control-input"
+                  id="cs2"
+                  checked.bind="excluirRetención"
+               />
+               <label class="custom-control-label" for="cs2"
+                  >Excluir retención</label
+               >
+            </div>
+         </div>
+         <div class="footer">
+            <button
+               class="btn btn-default"
+               click.delegate="toggleConfig(false)"
+            >
+               Cerrar
+            </button>
+         </div>
+      </div>
+
+      <button class="btn btn-circle btn-success" click.delegate="next()">
+         <em class="fas fa-arrow-right"></em>
+      </button>
+   </div>
+</template>

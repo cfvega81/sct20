@@ -1,0 +1,236 @@
+<template>
+   <ux-dialog class="x-large">
+      <ux-dialog-header>
+         Información del comprobante
+      </ux-dialog-header>
+      <ux-dialog-body>
+         <form class="user">
+            <div class="form-group row mb-2">
+               <div class="col-6 col-md-3 col-lg-2 mb-2" as-element="output" value.bind='info.comprobante.folio'
+                  label='Folio'>
+               </div>
+               <div class="col-6 col-md-3 col-lg-1 mb-2" as-element="output" value.bind='info.comprobante.serie'
+                  label='Serie'>
+               </div>
+               <div class="col-6 col-md-3 col-lg-1 mb-2" as-element="output" value.bind='info.comprobante.version'
+                  label='Versión'>
+               </div>
+               <div class="col-2 mb-2" as-element="output" value.bind='info.comprobante.versionTFD' label='Versión TFD'>
+               </div>
+               <div class="col-2" as-element="output" value.bind='info.tipoDocumento|tipoDocumentoFormat'
+                  label='Tipo de documento'>
+               </div>
+               <div class="col-2" as-element="output" value.bind='info.comprobante.estatus|comprobanteEstatusFormat'
+                  label='Estatus'>
+               </div>
+               <div class="col-2 mb-2" as-element="output"
+                  value.bind='info.comprobante.tipoComprobante|tipoComprobanteFormat' label='Tipo de comprobante'>
+               </div>
+               <div class="col-4 mb-2" as-element="output" value.bind='info.comprobante.uUID|upperCase' label='UUID'>
+               </div>
+               <div class="col-12 col-md-6 col-lg-6 mb-2" as-element="output" value.bind='info.cFDI.receptor.nombre'
+                  label='Razon social'>
+               </div>
+               <div class="col-2 mb-2" as-element="output" value.bind='info.comprobante.fechaTimbrado|dateFormat'
+                  label='Fecha de timbrado'>
+               </div>
+               <div class="col-3 mb-2" as-element="output" value.bind='info.comprobante.metodoPago|metodoPagoFormat'
+                  label='Método de pago'>
+               </div>
+               <div class="col-3" as-element="output" value.bind='info.pago.estatus|comprobantePagoEstatusFormat'
+                  label='Estatus de pago'>
+               </div>
+               <div class="col-4 mb-2" as-element="output" value.bind='info.pago.uUID_Pago|upperCase'
+                  label='UUID de pago'>
+               </div>
+               <div class="col-2 mb-2">
+                  <label class="superindice">Fecha de pago</label>
+                  <input class="form-control form-control-sm text-right" disabled='disabled'
+                     value.bind="info.pago.fechaRegistro|dateFormat" />
+               </div>
+            </div>
+            <div class="form-group justify-content-center row">
+               <div class="col-2 mb-2">
+                  <label class="superindice">Importe</label>
+                  <input class="form-control form-control-sm text-right" disabled='disabled'
+                     value.bind="info.comprobante.subTotal|currencyFormat" />
+               </div>
+               <div class="col_5 text-center mb-2">
+                  <em class="fas fa-minus"></em>
+               </div>
+               <div class="col-2 mb-2">
+                  <label class="superindice">Descuento</label>
+                  <input class="form-control form-control-sm text-right" disabled='disabled'
+                     value.bind="info.comprobante.descuento|currencyFormat" />
+               </div>
+               <div class="col_5 text-center mb-2">
+                  <em class="fas fa-plus"></em>
+               </div>
+               <div class="col-2 mb-2">
+                  <label class="superindice">Traslados</label>
+                  <input class="form-control form-control-sm text-right" disabled='disabled'
+                     value.bind="info.comprobante.impuestosTrasladados|currencyFormat" />
+               </div>
+               <div class="col_5 text-center mb-2">
+                  <em class="fas fa-minus"></em>
+               </div>
+               <div class="col-2 mb-2">
+                  <label class="superindice">Retenciones</label>
+                  <input class="form-control form-control-sm text-right" disabled='disabled'
+                     value.bind="info.comprobante.impuestosRetenidos|currencyFormat" />
+               </div>
+               <div class="col_5 text-center mb-2">
+                  <em class="fas fa-equals"></em>
+               </div>
+               <div class="col-2 justify-content-center mb-2">
+                  <label class="superindice">Total</label>
+                  <input class="form-control form-control-sm text-right" disabled='disabled'
+                     value.bind="info.comprobante.total|currencyFormat" />
+               </div>
+            </div>
+            <div class="form-group row mb-2" if.bind="info.cuotas.length">
+               <div class="col-12">
+                  <h5>Cuotas</h4>
+               </div>
+               <div class="col-12">
+                  <table class="table table-sm table-striped">
+                     <thead>
+                        <th>Tipo</th>
+                        <th>Concepto</th>
+                        <th>Importe</th>
+                     </thead>
+                     <tbody>
+                        <template repeat.for="item of info.cuotas">
+                           <tr>
+                              <td>
+                                 ${item.cuota.tipoCuota|cuotaTipoFormat}
+                              </td>
+                              <td>${item.cuota.concepto}</td>
+                              <td>${item.cuota.importe|currencyFormat}</td>
+                           </tr>
+                        </template>
+                     </tbody>
+                  </table>
+               </div>
+            </div>
+            <div class="form-group row mb-2" style="height: 41vh !important; overflow: scroll"
+               if.bind="info.viajes.length">
+               <div class="col-12">
+                  <h5>Viajes</h4>
+               </div>
+               <div class="col-12" style="height: 100% !important;">
+                  <table class="table table-bordered table-sm table-striped">
+                     <thead>
+                        <th style="text-align:center; width: 7%;">Folio C.V.</th>
+                        <th style="text-align:center; width: 15%;">Referencia</th>
+                        <th style="text-align:center;">Descripción</th>
+                        <th style="text-align:center; width: 10% !important;">Sub total</th>
+                        <th style="text-align:center; width: 10% !important;">Descuento</th>
+                        <th style="text-align:center; width: 10% !important;">Imp. Trasladados</th>
+                        <th style="text-align:center; width: 10% !important;">Imp. Retenidos</th>
+                        <th style="text-align:center; width: 10% !important;">Total</th>
+                     </thead>
+                     <tbody class="overflow-auto">
+                        <template repeat.for="item of info.viajes">
+                           <tr click.delegate="item.view = !(item.view || false)">
+                              <td>
+                                 <contrarecibo-viaje-visor show-reference.bind="false"
+                                    model.bind="item.contrareciboViaje">
+                                 </contrarecibo-viaje-visor>
+                              </td>
+                              <td>
+                                 <contrarecibo-viaje-visor show-reference.bind="true"
+                                    model.bind="item.contrareciboViaje">
+                                 </contrarecibo-viaje-visor>
+                              </td>
+                              <td>
+                                 ${item.contrareciboViaje.descripcion} - ${item.contrareciboViajeDetalle.descripcion}
+                              </td>
+                              <td style="text-align: right;">${item.contrareciboViajeDetalle.subTotal|currencyFormat}
+                              </td>
+                              <td style="text-align: right;">${item.contrareciboViajeDetalle.descuento|currencyFormat}
+                              </td>
+                              <td style="text-align: right;">
+                                 ${item.contrareciboViajeDetalle.impuestosTrasladados|currencyFormat}</td>
+                              <td style="text-align: right;">
+                                 ${item.contrareciboViajeDetalle.impuestosRetenidos|currencyFormat}</td>
+                              <td style="text-align: right;">${item.contrareciboViajeDetalle.total|currencyFormat}</td>
+                           </tr>
+                           <template if.bind='item.view'>
+                              <tr class="italico">
+                                 <th>Camion/Placas</th>
+                                 <th>Socio/Rfc</th>
+                                 <th>Permiso</th>
+                              </tr>
+                              <tr class="italico">
+                                 <td>
+                                    ${item.camion.numero}
+                                 </td>
+                                 <td>
+                                    ${item.socio.razonSocial}
+                                 </td>
+                                 <td>
+                                    ${item.permiso.numero}
+                                 </td>
+                              </tr>
+                              <tr class="italico">
+                                 <td>
+                                    ${item.camion.placas}
+                                 </td>
+                                 <td>
+                                    ${item.socio.rfc}
+                                 </td>
+                                 <td>
+                                 </td>
+                              </tr>
+                           </template>
+                        </template>
+                     </tbody>
+                  </table>
+               </div>
+            </div>
+         </form>
+      </ux-dialog-body>
+      <ux-dialog-footer>
+         <div class="form-group float-left">
+            <ul class="cfv-btn-gpo">
+               <li class="info">
+                  <a click.delegate="imprimir()" data-bs-toggle="tooltip" data-bs-placement="top" title="Imprimir">
+                     <em class="fas fa-print"></em>
+                  </a>
+               </li>
+               <li class="primary">
+                  <a click.delegate="descargar()" data-bs-toggle="tooltip" data-bs-placement="top" title="Descargar">
+                     <em class="fas fa-download"></em>
+                  </a>
+               </li>
+               <li class="">
+                  <a click.delegate="enviar()" data-bs-toggle="tooltip" data-bs-placement="top" title="Enviar">
+                     <em class="fas fa-paper-plane"></em>
+                  </a>
+               </li>
+               <li class="warning">
+                  <a click.delegate="verPagos()" data-bs-toggle="tooltip" data-bs-placement="top" title="Ver pagos">
+                     <em class="fas fa-comments-dollar"></em>
+                  </a>
+               </li>
+               <li class="alarm">
+                  <a click.delegate="notaCredito()" data-bs-toggle="tooltip" data-bs-placement="top" title="Crear nota de crédito" show.bind="canCreateNC">
+                     <em class="fas fa-truck-loading"></em>
+                  </a>
+               </li>
+               <li class="danger">
+                  <a click.delegate="cancelar()" data-bs-toggle="tooltip" data-bs-placement="top" show.bind="canCancel"
+                     title="Cancelar facturas">
+                     <span class="fa-stack">
+                        <em class="fas fa-file-invoice fa-stack-1x"></em>
+                        <em class="fas fa-slash fa-stack-1x"></em>
+                     </span>
+                  </a>
+               </li>
+            </ul>
+         </div>
+         <button class="btn btn-primary" click.trigger="ok()">Cerrar</button>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

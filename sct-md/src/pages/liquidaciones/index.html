@@ -1,0 +1,136 @@
+<template>
+   <div class="card shadow mb-4">
+      <div class="card-header py-3">
+         <h6 class="m-0 font-weight-bold text-primary">
+            Listado de liquidaciones
+
+            <ul class="cfv-btn-gpo">
+               <li class="primary">
+                  <a
+                     click.trigger="verLiquidacion()"
+                     data-bs-toggle="tooltip"
+                     data-bs-placement="top"
+                     title="Ver liquidación"
+                     show.bind="selected"
+                  >
+                     <em class="fas fa-eye"></em>
+                  </a>
+               </li>
+               <li class="primary">
+                  <a click.delegate="descargar()" 
+                     data-bs-toggle="tooltip" 
+                     data-bs-placement="top"
+                     title="Descargar"
+                     show.bind="selected"
+                  >
+                     <em class="fas fa-download"></em>
+                  </a>
+               </li>
+               <li class="danger">
+                  <a
+                     click.trigger="cancelar()"
+                     data-bs-toggle="tooltip"
+                     data-bs-placement="top"
+                     title="Cancelar liquidación"
+                     show.bind="selected"
+                  >
+                     <span class="fa-stack">
+                        <em
+                           class="fas fa-hand-holding-usd mt-1 fa-stack-1x"
+                        ></em>
+                        <em class="fas fa-slash mt-1 fa-stack-1x"></em>
+                     </span>
+                  </a>
+               </li>
+               <li class="info">
+                  <a
+                     click.trigger="link()"
+                     data-bs-toggle="tooltip"
+                     data-bs-placement="top"
+                     title="Relación de Mermas de Viajes"
+                  >
+                     <em class="fas fa-tasks"></em>
+                  </a>
+               </li>
+               <li class="success">
+                  <a
+                     click.trigger="generate()"
+                     data-bs-toggle="tooltip"
+                     data-bs-placement="top"
+                     title="Generar liquidación"
+                  >
+                     <em class="fas fa-play"></em>
+                  </a>
+               </li>
+               <li class="warning">
+                  <a
+                     click.trigger="search()"
+                     data-bs-toggle="tooltip"
+                     data-bs-placement="top"
+                     title="Buscar liquidaciones"
+                  >
+                     <em class="fas fa-search"></em>
+                  </a>
+               </li>
+            </ul>
+         </h6>
+      </div>
+      <div class="card-body">
+         <div class="table-responsive">
+            <table
+               class="table table-striped table-hover table-sm table-hover full-width"
+               id="${tableId}"
+               style="width: 100%"
+            >
+               <caption style="display: none">
+                  &nbsp;
+               </caption>
+               <thead class="thead-dark">
+                  <tr role="row">
+                     <th class="col-1">Folio</th>
+                     <th class="col-2">Fecha</th>
+                     <th class="col-4">Socio</th>
+                     <th class="col-2">Sub-Total</th>
+                     <th class="col-2">Importe</th>
+                     <th class="col-2">Estatus</th>
+                  </tr>
+               </thead>
+               <tbody></tbody>
+               <tfoot>
+                  <tr class="thead-light">
+                     <th scope="col">
+                        <input
+                           class="form-control"
+                           type="text"
+                           placeholder="Buscar por liquidación"
+                        />
+                     </th>
+                     <th scope="col">
+                        <input
+                           class="form-control"
+                           type="text"
+                           placeholder="Buscar por fecha"
+                        />
+                     </th>
+                     <th scope="col">
+                        <input
+                           class="form-control"
+                           type="text"
+                           placeholder="Buscar por socio"
+                        />
+                     </th>
+                     <th scope="col" colspan="2"></th>
+                     <th scope="col">
+                        <input
+                           class="form-control"
+                           type="text"
+                           placeholder="Buscar por estatus"
+                        />
+                     </th>
+                  </tr>
+               </tfoot>
+            </table>
+         </div>
+      </div>
+   </div>
+</template>

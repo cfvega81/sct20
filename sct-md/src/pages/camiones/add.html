@@ -1,0 +1,27 @@
+<template>
+   <div class="card shadow mb-4">
+      <div class="card-header py-3">
+         <h6 class="m-0 font-weight-bold text-primary">
+            Registrar de camión
+         </h6>
+      </div>
+      <div class="card-body">
+         <form class="user">
+            <div class="form-group row">
+               <div class="col-12 mb-3 col-md-3 col-sm-6" as-element="input-e" prop-name="numero" model.bind="info"
+                  model-error.bind="errors" label="N° económico" maxlength="16">
+               </div>
+               <div class="col-12 mb-3 col-md-3 col-sm-6" as-element="input-e" prop-name="placas" model.bind="info"
+                  model-error.bind="errors" label="Placas" maxlength="16">
+               </div>
+               <div class="col-12 mb-3 col-md-3 col-sm-12" as-element="input-e" prop-name="claveVehicular"
+                  model.bind="info" model-error.bind="errors" label="Clave vehicular" maxlength="16">
+               </div>
+               <div class="col-12 mb-3 col-md-3 col-sm-12" as-element="input-e" prop-name="modelo" model.bind="info"
+                  model-error.bind="errors" label="Modelo" maxlength="4">
+               </div>
+            </div>
+         </form>
+      </div>
+   </div>
+</template>

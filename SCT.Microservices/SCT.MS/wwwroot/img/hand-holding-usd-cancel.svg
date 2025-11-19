@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="576" height="512" viewBox="0 0 576 512" xml:space="preserve">
+<g transform="matrix(1 0 0 1 289.51 254.5)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-288.01, -256)" d="M 271.06 144.3 l 54.27 14.3 a 8.59 8.59 0 0 1 6.63 8.1 c 0 4.6 -4.09 8.4 -9.12 8.4 h -35.6 a 30 30 0 0 1 -11.19 -2.2 c -5.24 -2.2 -11.28 -1.7 -15.3 2 l -19 17.5 a 11.68 11.68 0 0 0 -2.25 2.66 a 11.42 11.42 0 0 0 3.88 15.74 a 83.77 83.77 0 0 0 34.51 11.5 V 240 c 0 8.8 7.83 16 17.37 16 h 17.37 c 9.55 0 17.38 -7.2 17.38 -16 V 222.4 c 32.93 -3.6 57.84 -31 53.5 -63 c -3.15 -23 -22.46 -41.3 -46.56 -47.7 L 282.68 97.4 a 8.59 8.59 0 0 1 -6.63 -8.1 c 0 -4.6 4.09 -8.4 9.12 -8.4 h 35.6 A 30 30 0 0 1 332 83.1 c 5.23 2.2 11.28 1.7 15.3 -2 l 19 -17.5 A 11.31 11.31 0 0 0 368.47 61 a 11.43 11.43 0 0 0 -3.84 -15.78 a 83.82 83.82 0 0 0 -34.52 -11.5 V 16 c 0 -8.8 -7.82 -16 -17.37 -16 H 295.37 C 285.82 0 278 7.2 278 16 V 33.6 c -32.89 3.6 -57.85 31 -53.51 63 C 227.63 119.6 247 137.9 271.06 144.3 Z M 565.27 328.1 c -11.8 -10.7 -30.2 -10 -42.6 0 L 430.27 402 a 63.64 63.64 0 0 1 -40 14 H 272 a 16 16 0 0 1 0 -32 h 78.29 c 15.9 0 30.71 -10.9 33.25 -26.6 a 31.2 31.2 0 0 0 0.46 -5.46 A 32 32 0 0 0 352 320 H 192 a 117.66 117.66 0 0 0 -74.1 26.29 L 71.4 384 H 16 A 16 16 0 0 0 0 400 v 96 a 16 16 0 0 0 16 16 H 372.77 a 64 64 0 0 0 40 -14 L 564 377 a 32 32 0 0 0 1.28 -48.9 Z" stroke-linecap="round" />
+</g>
+<g transform="matrix(1 0 0 1 11 45)"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 2; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  x1="0" y1="0" x2="0" y2="0" />
+</g>
+<g transform="matrix(0.26 -0.29 4.56 4.16 282.88 257.5)"  >
+<polygon style="stroke: rgb(0,0,0); stroke-width: 7; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  points="-50,-50 -50,50 50,50 50,-50 " />
+</g>
+</svg>

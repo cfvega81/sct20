@@ -1,0 +1,15 @@
+<template>
+   <div class="input-group has-validation">
+      <div class="input-group-prepend" if.bind="!isAppend">
+         <span class="input-group-text">${symbol}</span>
+      </div>
+      <input type="${type ? type : 'text'}" class="form-control ${modelError[propName] ? 'is-invalid' : ''} ${!model[propName] ? '' : 'not-empty' }"
+         disabled.bind="isReadOnly" id="${propName}" maxlength="${!maxlength ? 9999 : maxlength}" aria-describedby="${propName}"
+         value.bind="model[propName]" title="${label}" />
+      <span class="form-label ${!isAppend ? 'cfv-append' : ''}">${label}</span>
+      <div class="input-group-append" if.bind="isAppend">
+         <span class="input-group-text">${symbol}</span>
+      </div>
+      <div class="invalid-feedback">${modelError[propName]}</div>
+   </div>
+</template>

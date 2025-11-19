@@ -1,0 +1,54 @@
+<template>
+    <ux-dialog>
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row">
+                <div class="col-3">
+                    <input type="text"
+                        class="form-control form-control-sm ${errors.rfc ? 'is-invalid' : ''} ${!model.rfc ? '' : 'not-empty' }"
+                        maxlength="9999" aria-describedby="rfc" value.bind="model.rfc | upperCase" />
+                    <span class="form-label">R.F.C.</span>
+                    <div class="invalid-feedback">${errors.rfc}</div>
+                </div>
+                <div class="col-3">
+                    <input type="text"
+                        class="form-control form-control-sm ${errors.nombre ? 'is-invalid' : ''} ${!model.nombre ? '' : 'not-empty' }"
+                        maxlength="9999" aria-describedby="nombre" value.bind="model.nombre | upperCase" />
+                    <span class="form-label">Nombre</span>
+                    <div class="invalid-feedback">${errors.nombre}</div>
+                </div>
+                <div class="col-3 mb-2" as-element="buscar-carta-porte-tipo-figura-transporte" id="tipo"
+                    error.bind="errors.tipo" version="${model.version}" selected.two-way="tipo">
+                </div>
+                <div class="col-3">
+                    <input type="text"
+                        class="form-control form-control-sm ${errors.numeroLicencia ? 'is-invalid' : ''} ${!model.numeroLicencia ? '' : 'not-empty' }"
+                        maxlength="9999" aria-describedby="numeroLicencia"
+                        value.bind="model.numeroLicencia | upperCase" />
+                    <span class="form-label">N° Licencia</span>
+                    <div class="invalid-feedback">${errors.numeroLicencia}</div>
+                </div>
+                <div class="col-4 mb-2" as-element="buscar-pais" id="pais" error.bind="errors.pais" if.bind="false"
+                    version="${model.version}" selected.two-way="pais">
+                </div>
+                <div class="col-4 mb-2" as-element="buscar-estado" id="estado" error.bind="errors.estado"
+                    if.bind="false" version="${model.version}" pais.bind="pais.code" selected.two-way="estado">
+                </div>
+                <div class="col-4" if.bind="false">
+                    <input type="text"
+                        class="form-control form-control-sm ${errors.codigoPostal ? 'is-invalid' : ''} ${!model.codigoPostal ? '' : 'not-empty' }"
+                        maxlength="9999" aria-describedby="codigoPostal" value.bind="model.codigoPostal" />
+                    <span class="form-label">Código Postal</span>
+                    <div class="invalid-feedback">${errors.codigoPostal}</div>
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn" click.trigger="dc.cancel()">${cancelLabel}
+            </button>
+            <button class="btn btn-success" click.trigger="ok()">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_TasaOCuota" ver="4.0" table="fe_catalogs" type="cfdi" stype="tac" column="data" start="7" end="25" pre-delete="true">
+        <data name="Rango o Fijo" column="A" property="type" type="string" />
+        <data name="c_TasaOCuota" column="B" property="minValue" type="decimal" />
+        <data name="c_TasaOCuota" column="C" property="maxValue" type="decimal" />
+        <data name="Impuesto" column="D" property="taxi" type="string" />
+        <data name="Factor" column="E" property="factor" type="string" />
+        <data name="Traslado" column="F" property="translate" type="string" />
+        <data name="Retención" column="G" property="retention" type="string" />
+    </import-fe>
+</imports>

@@ -1,0 +1,23 @@
+﻿<UserControl x:Class="SCT.Utils.Menu"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:SCT.Utils"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="100">
+    <UserControl.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Height" Value="35" />
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <StackPanel>
+            <Button Margin="3" Click="Acciones_Click" Command="{Binding Acciones}" CommandParameter="{Binding}">Acciones</Button>
+            <Button Margin="3" Click="Rutas_Click" Command="{Binding Rutas}" CommandParameter="{Binding}">Rutas</Button>
+            <Button Margin="3" Click="RutasRol_Click" Command="{Binding RutasRol}" CommandParameter="{Binding}">Rutas por Rol</Button>
+            <Button Margin="3" Click="AccesosRol_Click" Command="{Binding AccesosRol}" CommandParameter="{Binding}">Accesos por Rol</Button>
+            <Button Margin="3" Click="UsuariosRol_Click" Command="{Binding UsuariosRol}" CommandParameter="{Binding}">Usuarios por Rol</Button>
+        </StackPanel>
+    </Grid>
+</UserControl>

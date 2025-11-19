@@ -1,0 +1,111 @@
+<template>
+   <div
+      class="col-12 col-lg-6 btn-group btn-group-toggle btn-block mb-2"
+      data-toggle="buttons"
+   >
+      <label
+         class="btn btn-sm btn-secondary ${tipoBusqueda == 1 ? 'active' : ''}"
+         show.bind="showFolio"
+      >
+         <input
+            type="radio"
+            name="tipoBusqueda"
+            checked.bind="tipoBusqueda"
+            model.bind="1"
+         />
+         Folio
+      </label>
+      <label
+         class="btn btn-sm btn-secondary ${tipoBusqueda == 2 ? 'active' : ''}"
+         show.bind="showSocio"
+      >
+         <input
+            type="radio"
+            name="tipoBusqueda"
+            checked.bind="tipoBusqueda"
+            model.bind="2"
+         />
+         Socio
+      </label>
+   </div>
+   <div class="col-12 col-lg-6 mb-2" if.bind="tipoBusqueda == 1">
+      <div class="row mb-0">
+         <label for="folio" class="col-2 col-form-label col-form-label-sm mb-0"
+            >Folio</label
+         >
+         <div class="col-10 mb-0">
+            <input
+               type="text"
+               class="form-control form-control-sm"
+               name="folio"
+               id="folio"
+               aria-describedby="helpId"
+               placeholder="Escribe el folio del comprobante"
+               only-number
+               value.bind="folio | stringToNumber"
+            />
+         </div>
+      </div>
+   </div>
+   <div
+      class="col-12 col-lg-6 mb-2"
+      as-element="buscar-socio"
+      if.bind="tipoBusqueda == 2"
+   ></div>
+   <div
+      class="col-12 col-lg-4 btn-group btn-group-toggle btn-block mb-2 mt-0"
+      data-toggle="buttons"
+   >
+      <label class="btn btn-sm btn-secondary ${estatus == 0 ? 'active' : ''}">
+         <input
+            type="radio"
+            name="estatus"
+            checked.bind="estatus"
+            model.bind="0"
+         />Todos
+      </label>
+      <label class="btn btn-sm btn-secondary ${estatus == 1 ? 'active' : ''}">
+         <input
+            type="radio"
+            name="estatus"
+            checked.bind="estatus"
+            model.bind="1"
+         />Generada
+      </label>
+      <label class="btn btn-sm btn-secondary ${estatus == 3 ? 'active' : ''}">
+         <input
+            type="radio"
+            name="estatus"
+            checked.bind="estatus"
+            model.bind="2"
+         />Cancelada
+      </label>
+   </div>
+    <div class="col-12 col-lg-7 mb-2">
+        <div class="row mb-0">
+            <label for="fecha-desde" class="col-2 col-form-label col-form-label-sm mb-0">Desde:</label>
+            <div class="col-4 mb-0 pr-2">
+                <input type="date" name="fecha-desde" id="fecha-desde" class="form-control form-control-sm"
+                    placeholder="Fecha desde" aria-describedby="fecha-desde" value.bind="fechaDesde"
+                    change.delegate="validaFechaDesde()">
+            </div>
+            <label for="fecha-hasta" class="col-2 col-form-label col-form-label-sm mb-0">Hasta:</label>
+            <div class="col-4 mb-0">
+                <input type="date" name="fecha-hasta" id="fecha-hasta" class="form-control form-control-sm"
+                    placeholder="Fecha hasta" aria-describedby="fecha-hasta" value.bind="fechaHasta"
+                    change.delegate="validaFechaHasta()">
+            </div>
+        </div>
+    </div>   
+    <div class="col-12 col-lg-1">
+        <button class="btn btn-sm btn-block" click.delegate="limpiarFechas()" title="Borrar fechas">
+            <em class="fas fa-eraser"></em>
+        </button>
+    </div>
+    <div class="col-12 offset-lg-9 col-lg-3">
+        <button class="btn btn-sm btn-primary btn-block" click.delegate="buscar()">
+            <em class="fas fa-search"></em>
+            Buscar
+        </button>
+    </div>    
+</template>

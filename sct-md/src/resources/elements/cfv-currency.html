@@ -1,0 +1,7 @@
+<template bindable="value, hasError, readOnly, label, errorText, onKeyPress, onKeyUp">
+    <input type="numeric" value.bind="value"
+        class="form-control form-control-sm ${hasError ? 'is-invalid' : ''} ${!value ? '' : 'not-empty' } text-right"
+        disabled.bind="readOnly" keypress.capture="onKeyPress($event) & self" keyup.capture="onKeyUp($event) & self" />
+    <span class="form-label">${label}</span>
+    <div class="invalid-feedback">${errorText}</div>
+</template>

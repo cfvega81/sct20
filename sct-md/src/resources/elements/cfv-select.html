@@ -1,0 +1,6 @@
+<template bindable="value, label, items, name">
+    <select class="form-control form-control-sm" value.bind="value">
+        <option model.bind="null">${label}</option>
+        <option repeat.for="item of items" model.bind="item">${item[name]}</option>
+    </select>
+</template>

@@ -1,0 +1,39 @@
+<template bindable="title, ctx, data, addfn, delfn, selfn">
+   <require from="pages/layout/awesome-list.html"></require>
+   <div class="cfv-header">
+      <h4>${title}</h4>
+      <div class="row cfv-mnu">
+         <button
+            type="button"
+            data-bs-toggle="tooltip"
+            data-bs-placement="top"
+            title="Quitar"
+            click.delegate="delfn.call(ctx)"
+            class="danger"
+         >
+            <em class="fas fa-minus"></em>
+         </button>
+         <button
+            type="button"
+            data-bs-toggle="tooltip"
+            data-bs-placement="top"
+            title="Agregar"
+            click.delegate="addfn.call(ctx)"
+            class="success"
+         >
+            <em class="fas fa-plus"></em>
+         </button>
+      </div>
+   </div>
+   <div class="row cfv-body">
+      <div
+         class="card-body"
+         as-element="awesome-list"
+         items.bind="data"
+         ctx.bind="ctx"
+         prop-text=""
+         prop-selected=""
+         on-selected.bind="selfn"
+      ></div>
+   </div>
+</template>

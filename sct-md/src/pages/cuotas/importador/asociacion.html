@@ -1,0 +1,28 @@
+<template>
+    <ux-dialog>
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row">
+                <div class="col-12 mb-2">
+                    <buscar-socio selected.two-way="socio"></buscar-socio>
+                </div>
+                <div class="col-12 mb-2">
+                    <buscar-camion socio.bind="socio" selected.two-way="camion"></buscar-camion>
+                </div>
+                <div class="col-12 mb-2" id="grid-cuotas-socio-asociacion-deudor-container">
+                    <aurelia-slickgrid grid-id="grid-cuotas-socio-asociacion-deudor"
+                        on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
+                        column-definitions.bind="grid.columnDefinitions" grid-options.bind="grid.options"
+                        dataset.bind="cuotas">
+                    </aurelia-slickgrid>
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn" click.trigger="dc.cancel()">${cancelLabel}</button>
+            <button class="btn btn-success" click.trigger="ok()">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_TipoFactor" ver="3.3" table="fe_catalogs" type="cfdi" stype="tif" column="data" start="6" end="8" pre-delete="true">
+        <data name="c_TipoFactor" column="A" property="code" type="string" />
+    </import-fe>
+</imports>

@@ -1,0 +1,57 @@
+<template class="container">
+   <link
+      href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+      rel="stylesheet"
+   />
+
+   <require from="styles/styles.scss"></require>
+   <require from="pages/layout/page-top.html"></require>
+   <require from="pages/layout/page-bottom.html"></require>
+   <require from="pages/helpers/float-control"></require>
+   <require from="pages/helpers/wait-back"></require>
+
+   <div id="wrapper">
+      <router-view
+         name="sidebar"
+         class="sidebar-p bg-gradient-primary"
+      ></router-view>
+
+      <div id="content-wrapper" class="d-flex flex-column">
+         <!-- Topbar -->
+         <nav
+            class="navbar navbar-expand navbar-light mb-2 bg-white topbar static-top shadow"
+            logout.bind="logout"
+            short-name.bind="shortName"
+            version.bind="version"
+            as-element="page-top"
+         ></nav>
+
+         <!-- Main Content -->
+         <div id="content">
+            <!-- End of Topbar -->
+
+            <!-- Begin Page Content -->
+            <div class="container-fluid">
+               <router-view name="content"></router-view>
+            </div>
+            <!-- /.container-fluid -->
+         </div>
+         <!-- End of Main Content -->
+
+         <footer
+            class="bg-white ${steps ? '' : 'sticky-footer'}"
+            as-element="page-bottom"
+            steps.bind="steps"
+            current-step.bind="currentStep"
+         ></footer>
+      </div>
+   </div>
+
+   <a class="scroll-to-top rounded" href="#page-top">
+      <em class="fas fa-angle-up"></em>
+   </a>
+
+   <div class="float-control" as-element="float-control"></div>
+
+   <div as-element="wait-back"></div>
+</template>

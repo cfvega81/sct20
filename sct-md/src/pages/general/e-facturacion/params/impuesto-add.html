@@ -1,0 +1,58 @@
+<template>
+   <ux-dialog>
+      <ux-dialog-header>
+         Agregar impuesto
+      </ux-dialog-header>
+      <ux-dialog-body class="pb-2">
+         <form class="row">
+
+            <div if.bind="versionCfdi != ''" class="col-12 mb-1" as-element="buscar-impuesto" version.bind="ver"
+               selected.two-way="impuesto">
+            </div>
+
+            <div class="form-group col-4">
+               <label for="">Factor</label>
+               <select class="form-control form-control-sm" value.bind="info.factor" change.delegate="llenarTipos()">
+                  <option model.bind="null">Seleccione...</option>
+                  <option repeat.for="item of factores" model.bind="item">${item}</option>
+               </select>
+            </div>
+            <div class="form-group col-4">
+               <label for="">Tipo</label>
+               <select class="form-control form-control-sm" value.bind="info.tipo" change.delegate="llenarImportes()">
+                  <option model.bind="null">Seleccione...</option>
+                  <option repeat.for="item of tipos" model.bind="item">${item}</option>
+               </select>
+            </div>
+            <div class="form-group col-4" if.bind="mostrarFijos">
+               <label for="">Importe</label>
+               <select class="form-control" value.bind="info.importe" change.delegate="seleccionarTasa()">
+                  <option model.bind="null">Seleccione...</option>
+                  <option repeat.for="item of importes" model.bind="item">${item}</option>
+               </select>
+            </div>
+            <div class="form-group col-4" if.bind="mostrarRangos">
+               <label for="">Importe</label>
+               <div as-element="input-c" model.bind="info" model-errors.bind="errors" prop-name="importe" label="">
+               </div>
+            </div>
+            <div class="form-group col-6">
+               <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                  <label class="btn btn-sm btn-secondary ${info.tipoImpuesto == 'ret' ? 'active' : ''}"
+                     click.delegate="info.tipoImpuesto = 'ret'" if.bind="verRetencion">
+                     <input type="radio" name="afectacion"> Retención
+                  </label>
+                  <label class="btn btn-sm btn-secondary ${info.tipoImpuesto == 'tra' ? 'active' : ''}"
+                     click.delegate="info.tipoImpuesto = 'tra'" if.bind="verTraslado">
+                     <input type="radio" name="afectacion"> Traslado
+                  </label>
+               </div>
+            </div>
+         </form>
+      </ux-dialog-body>
+      <ux-dialog-footer>
+         <button class="btn" click.trigger="dc.cancel()">Cerrar</button>
+         <button class="btn btn-primary" disabled.bind="desabilitado" click.trigger="ok()">Agregar impuesto</button>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

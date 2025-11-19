@@ -1,0 +1,49 @@
+<template>
+    <ux-dialog class="small">
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row ">
+                <div class="col-12 bg-primary text-white mb-1 pt-1">
+                    <label class="form-control-label">Tipo de movimiento</label>
+                </div>
+                <div class="col-6">
+                    <div class="custom-control custom-radio">
+                        <input type="radio" name="tipo-movimiento" id="tipo-movimiento1" model.bind="1"
+                            checked.bind="info.tipo" class="custom-control-input">
+                        <span class="custom-control-indicator"></span>
+                        <label class="custom-control-label" for="tipo-movimiento1">Entrada a caja</label>
+                    </div>
+                </div>
+                <div class="col-6 mb-2">
+                    <div class="custom-control custom-radio">
+                        <input type="radio" name="tipo-movimiento" id="tipo-movimiento2" model.bind="0"
+                            checked.bind="info.tipo" class="custom-control-input">
+                        <span class="custom-control-indicator"></span>
+                        <label class="custom-control-label" for="tipo-movimiento2">Salida de caja</label>
+                    </div>
+                </div>
+                <div class="col-12 mb-2">
+                    <div as-element="input-e" model.bind="info" model-errors.bind="errors" prop-name="concepto"
+                        label="Concepto">
+                    </div>
+                </div>
+                <div class="col-12 text-right mb-1">
+                    <input type="numeric" value.bind="info.importe | currencyFormat:'($0,0.00)'"
+                        class="form-control form-control-sm ${errors.importe ? 'is-invalid' : ''} ${!info.importe ? '' : 'not-empty' } text-right"
+                        keydown.capture="cimporte.onKeyDown($event) & self"
+                        keypress.capture="cimporte.onKeyPress($event) & self"
+                        keyup.capture="cimporte.onKeyUp($event) & self" />
+                    <span class="form-label">Importe</span>
+                    <div class="invalid-feedback">${errors.importe}</div>
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn" click.trigger="dc.cancel()">${cancelLabel}
+            </button>
+            <button class="btn btn-success" disabled.bind="!canOk" click.trigger="ok()">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

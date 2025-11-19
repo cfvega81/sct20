@@ -1,0 +1,57 @@
+<template>
+    <require from="./catalogs/unidad"></require>
+    <require from="./catalogs/codigo-postal"></require>
+    <require from="./catalogs/forma-pago"></require>
+    <require from="./catalogs/impuesto"></require>
+    <require from="./catalogs/metodo-pago"></require>
+    <require from="./catalogs/moneda"></require>
+    <require from="./catalogs/pais"></require>
+    <require from="./catalogs/regimen-fiscal"></require>
+    <require from="./catalogs/tasa-cuota"></require>
+    <require from="./catalogs/tipo-comprobante"></require>
+    <require from="./catalogs/tipo-factor"></require>
+    <require from="./catalogs/tipo-relacion"></require>
+    <require from="./catalogs/uso-cfdi"></require>
+
+    <div class="row">
+        <div class="col-md-6">
+            <label>Catalogos CFDI</label>
+            <select class="custom-select custom-select-sm" value.bind="catSelected">
+                <option selected value="">Seleccione un catalogo...</option>
+                <option value="UNI">Unidad</option>
+                <option value="COP">Codigo Postal</option>
+                <option value="FDP">Forma de Pago</option>
+                <option value="IMP">Impuesto</option>
+                <option value="MDP">Metodo de Pago</option>
+                <option value="MON">Moneda</option>
+                <option value="PAI">País</option>
+                <option value="REF">Régimen Fiscal</option>
+                <option value="TAC">Tasa o Cuota</option>
+                <option value="TIC">Tipo de Comprobante</option>
+                <option value="TIF">Tipo de Factor</option>
+                <option value="TIR">Tipo de Relación</option>
+                <option value="USC">Uso de CFDI</option>
+            </select>
+        </div>
+        <div class="form-group col-6 col-lg-6 mb-3" as-element="select-cfdi" title-select="Versión del CFDI"
+            selected.two-way="versionCfdi">
+        </div>
+    </div>
+
+    <div if.bind="versionCfdi != ''">
+        <unidad version-cfdi.bind="versionCfdi" if.bind="catSelected == 'UNI'"></unidad>
+        <producto version.bind="versionCfdi" if.bind="catSelected == 'POS'"></producto>
+        <codigo-postal version-cfdi.bind="versionCfdi" if.bind="catSelected == 'COP'"></codigo-postal>
+        <forma-pago version-cfdi.bind="versionCfdi" if.bind="catSelected == 'FDP'"></forma-pago>
+        <impuesto version-cfdi.bind="versionCfdi" if.bind="catSelected == 'IMP'"></impuesto>
+        <metodo-pago version-cfdi.bind="versionCfdi" if.bind="catSelected == 'MDP'"></metodo-pago>
+        <moneda version-cfdi.bind="versionCfdi" if.bind="catSelected == 'MON'"></moneda>
+        <pais version-cfdi.bind="versionCfdi" if.bind="catSelected == 'PAI'"></pais>
+        <regimen-fiscal version-cfdi.bind="versionCfdi" if.bind="catSelected == 'REF'"></regimen-fiscal>
+        <tasa-cuota version-cfdi.bind="versionCfdi" if.bind="catSelected == 'TAC'"></tasa-cuota>
+        <tipo-comprobante version-cfdi.bind="versionCfdi" if.bind="catSelected == 'TIC'"></tipo-comprobante>
+        <tipo-factor version-cfdi.bind="versionCfdi" if.bind="catSelected == 'TIF'"></tipo-factor>
+        <tipo-relacion version-cfdi.bind="versionCfdi" if.bind="catSelected == 'TIR'"></tipo-relacion>
+        <uso-cfdi version-cfdi.bind="versionCfdi" if.bind="catSelected == 'USC'"></uso-cfdi>
+    </div>
+</template>

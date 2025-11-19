@@ -1,0 +1,58 @@
+<template>
+    <header class="text-center">
+        <h3>${title}</h3>
+    </header>
+    <content>
+        <div class="row">
+            <div class="col-12">
+                <h4>Se dará inicio al proceso de generación de comprobante de ingreso con complemtento de carta porte.
+                </h4>
+                <h4>Para agilizar el proceso asegurate de tener a la mano la siguiente información antes de empezar:
+                </h4>
+                <ul>
+                    <li>
+                        <h5>Nombre del cliente segun constancia de situación fiscal.</h5>
+                    </li>
+                    <li>
+                        <h5>Uso del CFDI.</h5>
+                    </li>
+                    <li>
+                        <h5>Ubicaciones de origen y destino.</h5>
+                    </li>
+                    <li>
+                        <h5>Distancia recorrida de un punto a otro y la distancia total recorrida.</h5>
+                    </li>
+                    <li>
+                        <h5>Descripcion del producto, de ser posible el código del catálogo.</h5>
+                    </li>
+                    <li>
+                        <h5>Cantidad exacta.</h5>
+                    </li>
+                    <li>
+                        <h5>Caracteristicas del camión</h5>
+                    </li>
+                    <li>
+                        <h5>Poliza de Seguro</h5>
+                    </li>
+                    <li>
+                        <h5>RFC del chofer</h5>
+                    </li>
+                    <li>
+                        <h5>Licencia del chofer</h5>
+                    </li>
+                    <li>
+                        <h5>Domicilio del chofer</h5>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </content>
+    <footer>
+        <div></div>
+        <action>
+            <button class="btn btn-circle btn-success" click.trigger="next()">
+                <em class="fas fa-arrow-right"></em>
+            </button>
+        </action>
+    </footer>
+</template>

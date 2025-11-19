@@ -1,0 +1,39 @@
+<template>
+   <h1 class="text-center">¿Que es lo que se va facturar?</h1>
+   <div class="row card-fit-size">
+      <div class="col-6">
+         <div class="card border-left shadow h-100 py-2 on-over-resalt to-primary" click.delegate="audienciaCuotas()">
+            <div class="card-body">
+               <div class="row no-gutters align-items-center">
+                  <div class="col mr-2">
+                     <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                     </div>
+                     <div class="h5 mb-0 font-weight-bold text-gray-800">Cuotas</div>
+                     <p>Para facturar las cuotas pagadas por los socios</p>
+                  </div>
+                  <div class="col-auto">
+                     <em class="fas fa-cash-register fa-6x text-gray-300"></em>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <div class="col-6">
+         <div class="card border-left shadow h-100 py-2 on-over-resalt to-orange" click.delegate="audienciaViajes()">
+            <div class="card-body">
+               <div class="row no-gutters align-items-center">
+                  <div class="col mr-2">
+                     <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                     </div>
+                     <div class="h5 mb-0 font-weight-bold text-gray-800">Viajes</div>
+                     <p>Para facturar los viajes generados a los clientes</p>
+                  </div>
+                  <div class="col-auto">
+                     <em class="fas fa-route fa-6x text-gray-300"></em>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</template>

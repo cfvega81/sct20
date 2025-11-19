@@ -1,0 +1,44 @@
+<template>
+    <ux-dialog class="large">
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row">
+                <div class="col-4">
+                    <input type="text" list="desc-data" autocomplete="off"
+                        class="form-control form-control-sm ${errors.nombre ? 'is-invalid' : ''} ${!modelo.nombre ? '' : 'not-empty' }"
+                        maxlength="9999" value.bind="modelo.nombre | upperCase" />
+                    <span class="form-label">Nombre(s)</span>
+                </div>
+                <div class="col-4">
+                    <input type="text" list="desc-data" autocomplete="off"
+                        class="form-control form-control-sm ${errors.apaterno ? 'is-invalid' : ''} ${!modelo.apaterno ? '' : 'not-empty' }"
+                        maxlength="9999" value.bind="modelo.apaterno | upperCase" />
+                    <span class="form-label">Apellido Paterno</span>
+                </div>
+                <div class="col-4 mb-2">
+                    <input type="text" list="desc-data" autocomplete="off"
+                        class="form-control form-control-sm ${errors.amaterno ? 'is-invalid' : ''} ${!modelo.amaterno ? '' : 'not-empty' }"
+                        maxlength="9999" value.bind="modelo.amaterno | upperCase" />
+                    <span class="form-label">Apellido Materno</span>
+                </div>
+                <div class="col-2 offset-10">
+                    <button class="btn btn-sm btn-primary btn-block" click.delegate="buscar()">Buscar</button>
+                </div>
+            </div>
+            <div class="row custom-slickgrid-container busqueda-socio">
+                <div class="col-12" id="socio-slick-grid-container">
+                    <aurelia-slickgrid grid-id="grid-socios" column-definitions.bind="columnDefinitions"
+                        on-selected-rows-changed.delegate="onSelected($event.detail.eventData, $event.detail.args)"
+                        grid-options.bind="gridOptions" dataset.bind="dataset">
+                    </aurelia-slickgrid>
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn btn-success" disabled.bind="selecteds == null || selecteds.length == 0"
+                click.trigger="dc.ok(selecteds)">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

@@ -1,0 +1,70 @@
+<template>
+   <div class="row">
+      <div class="col-12 mb-2">
+         ${title} <b>${clienteRazonSocial}</b>
+      </div>
+      <div class="col-12 input-group mb-2">
+         <input type="text" disabled="disabled" aria-describedby="button-addon1"
+            class="form-control form-control-sm ${errors.socio ? 'is-invalid' : ''} ${!socio ? '' : 'not-empty' }"
+            maxlength="9999" value.bind="socioRazonSocial | upperCase" placeholder="Buscar socios" />
+         <div class="invalid-feedback">${errors.socio}</div>
+         <div class="input-group-append">
+            <button class="btn btn-outline-secondary btn-sm" click.delegate="buscarSocio()" type="button"
+               id="button-addon1">Buscar</button>
+         </div>
+      </div>
+      <div class="col-9 mb-2">
+         <input type="text"
+            class="form-control form-control-sm ${errors.descripcion ? 'is-invalid' : ''} ${!modelo.descripcion ? '' : 'not-empty' }"
+            maxlength="9999" value.bind="modelo.descripcion | upperCase" />
+         <span class="form-label">Descripción</span>
+         <div class="invalid-feedback">${errors.descripcion}</div>
+      </div>
+      <div class="col-3 mb-2">
+         <input type="numeric" value.bind="modelo.saldo.precioUnidad | currencyFormat:'($0,0.00)'"
+            class="form-control form-control-sm ${errors.precioUnidad ? 'is-invalid' : ''} ${!modelo.saldo.precioUnidad ? '' : 'not-empty' } text-right"
+            keydown.capture="precioUnidad.onKeyDown($event) & self"
+            keypress.capture="precioUnidad.onKeyPress($event) & self"
+            keyup.capture="precioUnidad.onKeyUp($event) & self" />
+         <span class="form-label">Precio por unidad</span>
+         <div class="invalid-feedback">${errors.precioUnidad}</div>
+      </div>
+      <div class="custom-control custom-switch col-11 mb-2">
+         <input type="checkbox" class="custom-control-input" id="cs1" checked.bind="calcularRetencion" />
+         <label class="custom-control-label" for="cs1">Calcular retención</label>
+      </div>
+      <div class="col-1 mb-2">
+         <button class="btn btn-sm btn-primary btn-circle float-right" if.bind="modelo.detalle.length < 9"
+            click.delegate="agregar()">
+            <em class="fas fa-plus"></em>
+         </button>
+      </div>
+   </div>
+   <div class="row" id="viaje-generate-slickgrid-container">
+      <aurelia-slickgrid grid-id="grid-viaje" column-definitions.bind="grid.columnDefinitions"
+         grid-options.bind="grid.options" dataset.bind="modelo.detalle"
+         on-selected-rows-changed.delegate="onSelected($event.detail.eventData, $event.detail.args)"
+         on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+      </aurelia-slickgrid>
+   </div>
+   <footer style="position: absolute; bottom: 80px; right: 25px; font-weight: bold;">
+      <div class="row">
+         <div class="cfv2-float top-left offset-7 col-3" style="text-align: left;">Cantidad:</div>
+         <div class="cfv2-float top-right col-2" style="text-align: right;">${modelo.saldo.cantidad |
+            currencyFormat:'(0,0.00)'}</div>
+         <div class="cfv2-float offset-7 col-3" style="text-align: left;">Sub-Total:</div>
+         <div class="cfv2-float col-2" style="text-align: right;">${modelo.saldo.subTotal |
+            currencyFormat:'($0,0.00)'}</div>
+         <div class="cfv2-float offset-7 col-3" style="text-align: left;">Impuestos trasladados:</div>
+         <div class="cfv2-float col-2" style="text-align: right;">${modelo.saldo.impuestosTrasladados |
+            currencyFormat:'($0,0.00)'}</div>
+         <div class="cfv2-float offset-7 col-3" style="text-align: left;">Impuestos retenidos:</div>
+         <div class="cfv2-float col-2" style="text-align: right;">${modelo.saldo.impuestosRetenidos |
+            currencyFormat:'($0,0.00)'}</div>
+         <div class="cfv2-float bottom-left offset-7 col-3" style="text-align: left;">Total: </div>
+         <div class="cfv2-float bottom-right col-2" style="text-align: right;">${modelo.saldo.total |
+            currencyFormat:'($0,0.00)'}
+         </div>
+      </div>
+   </footer>
+</template>

@@ -1,0 +1,67 @@
+<template>
+   <ux-dialog>
+      <ux-dialog-header>
+         Tareas del socio ${info.razonSocial}
+      </ux-dialog-header>
+      <ux-dialog-body>
+         <div class="row h-100">
+            <div class="col-md-6 h-100">
+               <div class="card shadow mb-4 h-100">
+                  <div class="card-header">
+                     Tareas
+                  </div>
+                  <div class="card-body">
+                     <ul class="list-group">
+                        <li class="list-group-item">
+                           <div class="row">
+                              <div class="col-md-9">
+                                 <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" disabled
+                                       checked.bind="tareas.cartaCoordinado" id="customCheck1">
+                                    <label class="custom-control-label ${tareas.cartaCoordinado ? 'checked' : ''} "
+                                       for="customCheck1">Carta de
+                                       pertenencia a coordinado</label>
+                                 </div>
+                              </div>
+                              <div class="col-md-1">
+                                 <button class="btn btn-info btn-sm float-right" click.trigger="generate()"
+                                    data-bs-toggle="tooltip" data-position="top" title="Imprimir carta">
+                                    <em class="fas fa-print"></em>
+                                 </button>
+                              </div>
+                              <div class="col-md-1">
+                                 <button class="btn btn-success btn-sm float-right" click.trigger="loadLetter()"
+                                    data-bs-toggle="tooltip" data-position="top" title="Cargar carta">
+                                    <em class="fas fa-upload"></em>
+                                 </button>
+                              </div>
+                              <div class="col-md-1">
+                                 <button class="btn btn-warning btn-sm float-right" click.trigger="showLetter()"
+                                    disabled.bind="!tareas.cartaCoordinado" data-bs-toggle="tooltip" data-position="top"
+                                    title="Cargar carta">
+                                    <em class="fas fa-eye"></em>
+                                 </button>
+                              </div>
+                           </div>
+                        </li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+            <div class="col-md-6 h-100">
+               <div class="card shadow mb-4 h-100">
+                  <div class="card-header">
+                     Tareas
+                  </div>
+                  <div class="card-body">
+
+                  </div>
+               </div>
+            </div>
+         </div>
+      </ux-dialog-body>
+      <ux-dialog-footer>
+         <button class="btn btn-primary" click.trigger="dc.ok()">Cerrar</button>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

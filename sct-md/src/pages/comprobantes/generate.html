@@ -1,0 +1,48 @@
+<template>
+   <require from="pages/layout/awesome-list.html"></require>
+   <require from="./generate-steps/home"></require>
+   <require from="./generate-steps/dimm-cuota"></require>
+   <require from="./generate-steps/seleccion-cliente"></require>
+   <require from="./generate-steps/seleccion-socio"></require>
+   <require from="./generate-steps/seleccion-socios"></require>
+   <require from="./generate-steps/seleccion-cuotas-socio"></require>
+   <require from="./generate-steps/seleccion-tipo-factura-viaje"></require>
+   <require from="./generate-steps/seleccion-contrarecibos-viaje"></require>
+   <require from="./generate-steps/seleccion-modo-facturacion-viaje"></require>
+   <require from="./generate-steps/datos"></require>
+   <require from="./generate-steps/verificar"></require>
+   <require from="./generate-steps/fin"></require>
+   <require from="./generate-steps/none"></require>
+
+   <div class="card shadow mb-4">
+      <div class="card-body">
+         <div class="row">
+            <div class="col-1">
+               <button class="btn btn-circle" if.bind="flow.history.length" click.trigger="flow.back()">
+                  <em class="fas fa-arrow-left"></em>
+               </button>
+            </div>
+            <div class="col-10 breadcrumbs-paneler">
+               <div class="col-12 breadcrumbs-panels">
+                  <div class="breadcrumbs-panel first" as-element="home"></div>
+                  <div class="breadcrumbs-panel" as-element="dimm-cuota"></div>
+                  <div class="breadcrumbs-panel" as-element="seleccion-cliente"></div>
+                  <div class="breadcrumbs-panel" as-element="seleccion-socio"></div>
+                  <div class="breadcrumbs-panel" as-element="seleccion-socios"></div>
+                  <div class="breadcrumbs-panel" as-element="seleccion-cuotas-socio"></div>
+                  <div class="breadcrumbs-panel" as-element="seleccion-tipo-factura-viaje"></div>
+                  <div class="breadcrumbs-panel" as-element="seleccion-contrarecibos-viaje"></div>
+                  <div class="breadcrumbs-panel" as-element="seleccion-modo-facturacion-viaje"></div>
+                  <div class="breadcrumbs-panel" as-element="datos"></div>
+                  <div class="breadcrumbs-panel" as-element="verificar"></div>
+                  <div class="breadcrumbs-panel" as-element="fin"></div>
+                  <div class="breadcrumbs-panel" as-element="none"></div>
+               </div>
+            </div>
+            <div class="col-1">
+            </div>
+         </div>
+      </div>
+   </div>
+
+</template>

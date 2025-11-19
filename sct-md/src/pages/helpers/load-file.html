@@ -1,0 +1,26 @@
+<template>
+    <ux-dialog class="small">
+        <ux-dialog-header>
+            Carga de archivo
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <form class="user">
+                <div class="form-group row">
+                    <div class="col-12">
+                        <div class="custom-file">
+                            <input type="file" class="custom-file-input" id="customFile" value.bind="fileSelected"
+                                files.bind="files" accept.bind="info.accept" />
+                            <label class="custom-file-label" for="customFile">${fileSelected || 'Archivo (' +
+                                info.accept + ')'}</label>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn" click.trigger="dc.cancel()">Cancelar
+            </button>
+            <button class="btn btn-success" disabled.bind="!fileSelected" click.trigger="dc.ok(files)">Cargar</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

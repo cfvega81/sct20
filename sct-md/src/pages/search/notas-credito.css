@@ -1,0 +1,41 @@
+ux-dialog.buscador-notas-credito ux-dialog-body {
+   display: flex;
+   flex-direction: column;
+   gap: 1ex;
+}
+
+ux-dialog.buscador-notas-credito ux-dialog-body > div.filtros {
+   display: flex;
+   flex-direction: row;
+   justify-content: space-between;
+   gap: 1ex;
+}
+
+ux-dialog.buscador-notas-credito ux-dialog-body > div.filtros > div.campos {
+   display: flex;
+   flex-direction: row;
+   gap: 1ex;
+}
+
+ux-dialog.buscador-notas-credito ux-dialog-body > div.filtros div.input {
+   display: flex;
+   flex-direction: column;
+   width: calc(100vw / 12);
+}
+
+ux-dialog.buscador-notas-credito ux-dialog-body > div.filtros div.input.x2 {
+   width: calc((100vw / 12) * 4);
+}
+
+ux-dialog.buscador-notas-credito ux-dialog-footer {
+   display: flex;
+   flex-direction: row;
+   justify-content: space-between;
+   row-gap: 1ex;
+}
+
+ux-dialog.buscador-notas-credito ux-dialog-footer > div.actions {
+   display: flex;
+   flex-direction: row;
+   justify-content: flex-end;
+}

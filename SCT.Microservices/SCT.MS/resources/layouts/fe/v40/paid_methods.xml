@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_MetodoPago" ver="4.0" table="fe_catalogs" type="cfdi" stype="mdp" column="data" start="7" end="8" pre-delete="true">
+        <data name="c_MetodoPago" column="A" property="code" type="string" />
+        <data name="Descripción" column="B" property="name" type="string" />
+    </import-fe>
+</imports>

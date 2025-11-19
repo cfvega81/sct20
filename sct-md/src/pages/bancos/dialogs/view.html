@@ -1,0 +1,30 @@
+<template>
+    <ux-dialog>
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row">
+                <div class="col-6">
+                    <input type="text"
+                        class="form-control form-control-sm ${errors.nombre ? 'is-invalid' : ''} ${!model.nombre ? '' : 'not-empty' }"
+                        maxlength="9999" aria-describedby="nombre" disabled value.bind="model.nombre" />
+                    <span class="form-label">Nombre</span>
+                    <div class="invalid-feedback">${errors.nombre}</div>
+                </div>
+                <div class="col-6">
+                    <input type="text"
+                        class="form-control form-control-sm ${errors.cuenta ? 'is-invalid' : ''} ${!model.cuenta ? '' : 'not-empty' }"
+                        maxlength="9999" aria-describedby="cuenta" disabled value.bind="model.cuenta" />
+                    <span class="form-label">Cuenta bancaria</span>
+                    <div class="invalid-feedback">${errors.cuenta}</div>
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn" click.trigger="dc.cancel()">${cancelLabel}
+            </button>
+            <button class="btn btn-success" click.trigger="dc.ok()">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

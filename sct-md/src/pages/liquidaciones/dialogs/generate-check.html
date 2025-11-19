@@ -1,0 +1,53 @@
+<template>
+    <ux-dialog>
+        <ux-dialog-header>
+            ${title} ${socio.razonSocial}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row">
+                <div class="col-6 mb-2">
+                    <input type="date"
+                        class="form-control form-control-sm ${errors.fechaGeneracion ? 'is-invalid' : ''} ${!modelo.fechaGeneracion ? '' : 'not-empty' } text-right"
+                        keyup.capture="CaseEvent($event)" aria-describedby="fechaGeneracion"
+                        value.bind="modelo.fechaGeneracion | dateFormat:format & updateTrigger:'blur'" />
+                    <span class="form-label">Fecha de Generación</span>
+                    <div class="invalid-feedback">${errors.fechaGeneracion}</div>
+                </div>
+                <div class="col-6 mb-2">
+                    <label class="form-label" if.bind="modelo.banco">Banco</label>
+                    <select class="form-control form-control-sm ${errors.bancoId ? 'is-invalid' : ''}"
+                        value.bind="banco">
+                        <option model.bind="null">Seleccione un banco...</option>
+                        <option repeat.for="item of bancos" model.bind="item">${item.nombre} (${item.cuenta})</option>
+                    </select>
+                    <div class="invalid-feedback">${errors.bancoId}</div>
+                </div>
+                <div class="col-6 mb-2">
+                    <input type="text"
+                        class="form-control form-control-sm ${errors.cuenta ? 'is-invalid' : ''} ${!modelo.cuenta ? '' : 'not-empty' }"
+                        maxlength="9999" aria-describedby="cuenta" value.bind="modelo.cuenta" />
+                    <span class="form-label">Cuenta bancaria</span>
+                    <div class="invalid-feedback">${errors.cuenta}</div>
+                </div>
+                <div class="col-6 mb-2">
+                    <input type="text"
+                        class="form-control form-control-sm ${errors.noCheque ? 'is-invalid' : ''} ${!modelo.noCheque ? '' : 'not-empty' }"
+                        maxlength="9999" aria-describedby="cuenta" value.bind="modelo.noCheque" />
+                    <span class="form-label">N° de Cheque</span>
+                    <div class="invalid-feedback">${errors.noCheque}</div>
+                </div>
+                <div class="col-12">
+                    <span if.bind="banco">
+                        Se va a generar el cheque con n° <b>${modelo.noCheque}</b> del banco
+                        <b>${banco.nombre}</b> por la cantidad de <b>${liquidacion.total|currencyFormat}</b>.
+                    </span>
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn" click.trigger="dc.cancel()">${cancelLabel}
+            </button>
+            <button class="btn btn-success" click.trigger="ok()">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

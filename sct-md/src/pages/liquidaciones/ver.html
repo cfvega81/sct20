@@ -1,0 +1,173 @@
+<template>
+    <ux-dialog>
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body class="overflow-auto">
+            <div class="row">
+                <div class="col-2">
+                    <input type="text" class="form-control form-control-sm ${!modelo.folio ? '' : 'not-empty' }"
+                        disabled style="text-transform: uppercase;" value.bind="modelo.folio + '-' + modelo.serie" />
+                    <span class="form-label">Folio</span>
+                </div>
+                <div class="col-6">
+                    <input type="text"
+                        class="form-control form-control-sm ${!modelo.datos.razonSocial ? '' : 'not-empty' }" disabled
+                        style="text-transform: uppercase;" value.bind="modelo.datos.razonSocial" />
+                    <span class="form-label">Razon Social</span>
+                </div>
+                <div class="col-2">
+                    <a class="btn btn-block btn-sm btn-${modelo.estaImpresa ? 'success' : 'danger'}" role="button">
+                        ${modelo.estaImpresa ? 'Impresa' : 'No impresa'}
+                    </a>
+                </div>
+                <div class="col-2">
+                    <a class="btn btn-block btn-sm btn-${modelo.estatus ? 'success' : 'danger'}" role="button">
+                        ${modelo.estatus ? 'Activo' : 'Cancelada'}
+                    </a>
+                </div>
+            </div>
+            <hr class="my-2" />
+            <h6>Comprobantes</h6>
+            <div class="row">
+                <div class="col-12">
+                    <table class="table table-sm table-striped table-hover table-border">
+                        <thead>
+                            <tr>
+                                <th class="text-center" style="width: 20%">Comprobante</th>
+                                <th class="text-center" style="width: 20%">Sub-Total</th>
+                                <th class="text-center" style="width: 20%">Traslados</th>
+                                <th class="text-center" style="width: 20%">Retenciones</th>
+                                <th class="text-center" style="width: 20%">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr repeat.for="item of modelo.comprobantes">
+                                <td class="text-center">
+                                    <comprobante-visor model.bind="item"></comprobante-visor>
+                                </td>
+                                <td class="text-right">${item.subTotal|currencyFormat}</td>
+                                <td class="text-right">${item.impuestosTrasladados|currencyFormat}</td>
+                                <td class="text-right">${item.impuestosRetenidos|currencyFormat}</td>
+                                <td class="text-right">${item.total|currencyFormat}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <hr class="my-2" />
+            <h6>Deducciones</h6>
+            <div class="row">
+                <div class="col-12">
+                    <table class="table table-sm table-striped table-hover table-border">
+                        <thead>
+                            <tr>
+                                <th class="text-center" style="width: 20%">Comprobante</th>
+                                <th class="text-center" style="width: 60%">Descripción</th>
+                                <th class="text-center" style="width: 20%">Importe</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template repeat.for="item of modelo.comprobantes">
+                                <template repeat.for="ded of item.deducciones">
+                                    <tr>
+                                        <td class="text-center">
+                                            <comprobante-visor model.bind="item"></comprobante-visor>
+                                        </td>
+                                        <td>${ded.descripcion}</td>
+                                        <td class="text-right">${ded.importe|currencyFormat}</td>
+                                    </tr>
+                                </template>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <hr class="my-2" />
+            <h6>Viajes</h6>
+            <div class="row">
+                <div class="col-12">
+                    <table class="table table-sm table-striped table-hover table-border">
+                        <thead>
+                            <tr>
+                                <th class="text-center" style="width: 20%">Comprobante</th>
+                                <th class="text-center" style="width: 20%">Contrarecibo</th>
+                                <th class="text-center" style="width: 40%">Descripción</th>
+                                <th class="text-center" style="width: 20%">Importe</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template repeat.for="item of modelo.comprobantes">
+                                <template repeat.for="det of item.detalle">
+                                    <tr>
+                                        <td class="text-center">
+                                            <comprobante-visor model.bind="item"></comprobante-visor>
+                                        </td>
+                                        <td>
+                                            <contrarecibo-viaje-visor
+                                                model.bind="det.contrareciboViajeDetalle.contrareciboViaje">
+                                            </contrarecibo-viaje-visor>
+                                        </td>
+                                        <td>${det.contrareciboViajeDetalle.contrareciboViaje.descripcion},
+                                            ${det.contrareciboViajeDetalle.descripcion},
+                                            ${det.contrareciboViajeDetalle.referencia}
+                                        </td>
+                                        <td class="text-right">${det.total|currencyFormat}</td>
+                                    </tr>
+                                </template>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <div class="form-group float-left">
+                <ul class="cfv-btn-gpo">
+                    <li class="info">
+                        <a click.delegate="imprimir()" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Imprimir">
+                            <em class="fas fa-print"></em>
+                        </a>
+                    </li>
+                    <li class="primary">
+                        <a click.delegate="descargar()" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Descargar">
+                            <em class="fas fa-download"></em>
+                        </a>
+                    </li>
+                    <li class="warning">
+                        <a click.delegate="generarTransfer()" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Generar transferencia">
+                            <em class="fab fa-btc"></em>
+                        </a>
+                    </li>
+                    <li class="warning">
+                        <a click.delegate="generarCheque()" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Generar cheque">
+                            <em class="fas fa-money-check-alt"></em>
+                        </a>
+                    </li>
+                    <li class="warning">
+                        <a click.delegate="entregar()" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Entregar cheque">
+                            <em class="fas fa-hand-holding-usd"></em>
+                        </a>
+                    </li>
+                    <li class="danger">
+                        <a click.trigger="cancelar()" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Cancelar liquidación" show.bind="modelo.estatus === 1">
+                            <span class="fa-stack">
+                                <em class="fas fa-hand-holding-usd mt-1 fa-stack-1x"></em>
+                                <em class="fas fa-slash mt-1 fa-stack-1x"></em>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <button class="btn" click.trigger="dc.cancel()">${cancelLabel}
+            </button>
+            <button class="btn btn-success" click.trigger="dc.ok()">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

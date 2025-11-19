@@ -1,0 +1,59 @@
+<template>
+   <h1 class="text-center">Verificar los datos del comprobante</h1>
+   <div class="card card-fit-size">
+      <div class="card-body">
+         <div class="row">
+            <div class="col-6 informacion overflow-auto">
+               <span if.bind="model.tipo == 1 && model.cardinalidad == 1">
+                  Se generará el comprobante electrónico al siguiente socio <b>${model.resumen.socios[0]}</b> sobre las
+                  siguientes cuotas especificadas por un total de
+                  <b>${model.resumen.total|currencyFormat}</b>.
+               </span>
+               <span if.bind="model.tipo == 1 && model.cardinalidad == 2">
+                  Se generarán comprobantes electrónicos a los socios especificados sobre todas las cuotas pagadas.
+               </span>
+               <span if.bind="model.tipo == 2 && model.modo == 1">
+                  Se generará una única factura para todos los viajes seleccionados de ${model.tipoViaje == 1 ? 'los
+                  contrarecibos' : 'las ordenes de trabajo'} del cliente <b>${model.resumen.cliente}</b>.
+               </span>
+               <span if.bind="model.tipo == 2 && model.modo == 2">
+                  Se generará una factura por ${model.tipoViaje == 1 ? 'contrarecibo de viaje' : 'orden de trabajo'} de
+                  los viajes seleccionados para el cliente <b>${model.resumen.cliente}</b>.
+               </span>
+               <span>
+                  El comprobante se emitirá en la moneda <b>${model.resumen.moneda}</b>, su forma de pago es
+                  <b>${model.resumen.formaPago}</b> <span if.bind="(model.datosComprobante.cuenta || '') != ''">con
+                     cuenta destino
+                     <b>${model.datosComprobante.cuenta}</b></span>, su método de pago es
+                  <b>${model.resumen.metodoPago}</b>
+                  y el uso de CFDI es <b>${model.resumen.usoCFDI}</b>.
+               </span>
+               <span>
+                  En caso de ser correcta la información mostrada favor de avanzar para la generación del comprobante,
+                  de no ser así, favor de regresar y corregir la información.
+               </span>
+            </div>
+            <div class="col-6 informacion overflow-auto" if.bind="model.tipo == 1 && model.cardinalidad == 1">
+               <ul>
+                  <li repeat.for="item of model.resumen.aTimbrar">${item}</li>
+               </ul>
+            </div>
+            <div class="col-6 informacion overflow-auto" if.bind="model.tipo == 1 && model.cardinalidad == 2">
+               <ul>
+                  <li repeat.for="item of model.resumen.socios">${item}</li>
+               </ul>
+            </div>
+            <div class="col-6 informacion overflow-auto" if.bind="model.tipo == 2">
+               <ul>
+                  <li repeat.for="item of model.resumen.aTimbrar">${item}</li>
+               </ul>
+            </div>
+         </div>
+      </div>
+      <div class="card-footer text-right">
+         <button class="btn btn-circle btn-success" click.trigger="avanzar()">
+            <em class="fas fa-arrow-right"></em>
+         </button>
+      </div>
+   </div>
+</template>

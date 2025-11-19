@@ -1,0 +1,127 @@
+@import '../../../styles/colors.scss';
+
+$padding-y: 4px;
+$padding-x: 5px;
+$padding-action: 1px;
+$headfoot: 50px;
+$cols: 16;
+$steps: 14;
+
+.grid-steps,
+.grid-column-content {
+    display: grid;
+    gap: $padding-x;
+    grid-template-columns: 50px repeat(($cols - 1), auto);
+    grid-template-rows: repeat($cols, auto);
+    padding: $padding-y $padding-x;
+    background-color: white;
+    border: 1px lightgray solid;
+    box-shadow: calc($padding-x / 2) calc($padding-x / 2) $padding-x darkgray;
+}
+
+.grid-column-content {
+
+    //& div,
+    & content {
+        //border: 1px solid $c-gray-300;
+        border-radius: 5px;
+    }
+}
+
+.grid-column-action {
+    grid-row: 1 / span $cols;
+    display: grid;
+    padding: $padding-action;
+    gap: $padding-action;
+    grid-template-rows: repeat($cols, auto);
+}
+
+.grid-column-content {
+    display: grid;
+    grid-column: 2 / span ($cols - 1);
+    grid-row: 1 / span $cols;
+    grid-template-columns: repeat($steps, 100%) !important;
+    grid-template-rows: auto !important;
+    overflow-x: hidden;
+}
+
+.grid-content-panel {
+    grid-template-columns: auto !important;
+    grid-template-rows: calc($headfoot / 1.5) auto !important;
+    display: grid;
+    transition: all 500ms;
+    animation: appear 500ms normal;
+
+    & header {
+        grid-column: 1 / span ($cols - 1);
+    }
+
+    & content {
+        grid-column: 1 / span ($cols - 1);
+        grid-row: 2;
+
+        & .custom-slickgrid-container.full {
+            height: 100% !important;
+        }
+    }
+
+    &.footer {
+        grid-template-rows: calc($headfoot / 1.5) auto $headfoot  !important;
+
+        & footer {
+            grid-column: 1 / span ($cols - 1);
+            grid-row: 3;
+            display: grid;
+            grid-template-columns: auto $headfoot  !important;
+
+            & action {
+                vertical-align: middle !important;
+                text-align: center !important;
+                padding-top: 6px;
+            }
+        }
+    }
+}
+
+.vh-75 {
+    height: 75vh !important;
+}
+
+.table.table-viajes {
+   & thead, & tr {
+      width: 100vw;
+
+      th {
+         text-align: center;
+      }
+
+      th.col-socio, td.col-socio {
+         width: 75vw;
+      }
+
+      th.col-camion, td.col-camion {
+         width: 10vw;
+      }
+
+      th.col-total, td.col-total {
+         width: 10vw;
+      }
+
+      th.col-accion, td.col-accion {
+         width: 5vw;
+      }
+
+      td.col-socio { 
+         text-align: left;
+      }
+      td.col-camion { 
+         text-align: center;
+      }
+      td.col-total { 
+         text-align: right;
+      }
+      td.col-accion { 
+         text-align: center;
+      }
+   }
+}

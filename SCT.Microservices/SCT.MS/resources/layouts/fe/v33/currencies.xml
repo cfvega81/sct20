@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab="c_Moneda" ver="3.3" table="fe_catalogs" type="cfdi" stype="mon" column="data" start="6" end="183" pre-delete="true">
+        <data name="c_Moneda" column="A" property="code" type="string" />
+        <data name="Descripción" column="B" property="name" type="string" />
+        <data name="Decimales" column="C" property="decimals" type="int" />
+    </import-fe>
+</imports>

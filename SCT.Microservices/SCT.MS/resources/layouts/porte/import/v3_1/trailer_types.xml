@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<imports>
+    <import-fe tab=" c_SubTipoRem" table="fe_catalogs" ver="3.1" type="port" stype="remo" column="data" start="6" end="36" pre-delete="true">
+        <data name="Clave tipo remolque" column="A" property="code" type="string" />
+        <data name="Remolque o semirremolque" column="B" property="name" type="string" />
+    </import-fe>
+</imports>

@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "SCT.Sesiones": {
+      "commandName": "Project",
+      "commandLineArgs": "migrations@sct20.net"
+    }
+  }
+}

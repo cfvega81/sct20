@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+    <PropertyGroup>
+        <TargetFramework>netcoreapp3.1</TargetFramework>
+        <Platforms>AnyCPU;x64;x86;ARM64</Platforms>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Coravel" Version="4.0.5" />
+        <PackageReference Include="Microsoft.Extensions.Hosting" Version="3.1.16" />
+        <PackageReference Include="NLog.Web.AspNetCore" Version="4.14.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\SCT.Common\SCT.Common.csproj" />
+        <ProjectReference Include="..\SCT.Logic\SCT.Logic.csproj" />
+    </ItemGroup>
+</Project>

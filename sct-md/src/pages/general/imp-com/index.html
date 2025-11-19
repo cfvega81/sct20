@@ -1,0 +1,410 @@
+<template>
+   <div class="row">
+      <div class="col-1">
+         <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+            <li
+               class="nav-item"
+               role="presentation"
+               title="Impuestos y cuotas"
+               data-placement="right"
+            >
+               <a
+                  class="nav-link active"
+                  id="pills-imp-tab"
+                  data-toggle="pill"
+                  href="#pills-imp"
+                  role="tab"
+                  aria-controls="pills-imp"
+                  aria-selected="true"
+               >
+                  <em class="fas fa-percentage"></em>
+               </a>
+            </li>
+            <li
+               class="nav-item"
+               role="presentation"
+               data-placement="right"
+               title="Series"
+            >
+               <a
+                  class="nav-link"
+                  id="pills-serie-tab"
+                  data-toggle="pill"
+                  href="#pills-serie"
+                  role="tab"
+                  aria-controls="pills-serie"
+                  aria-selected="false"
+               >
+                  <em class="fas fa-barcode"></em>
+               </a>
+            </li>
+         </ul>
+      </div>
+      <div class="col-11">
+         <div class="tab-content">
+            <div
+               class="tab-pane fade show active"
+               id="pills-imp"
+               role="tabpanel"
+               aria-labelledby="pills-imp-tab"
+            >
+               <div class="row">
+                  <div class="col-12">
+                     <div class="card shadow mb-3">
+                        <div class="card-header py-3">
+                           <h6 class="m-0 font-weight-bold text-primary">
+                              Facturación
+                           </h6>
+                        </div>
+                        <div class="card-body">
+                           <div class="row mb-3">
+                              <div
+                                 class="custom-control custom-switch col-12 col-md-6 mb-2"
+                              >
+                                 <input
+                                    type="checkbox"
+                                    class="custom-control-input"
+                                    id="cs1"
+                                    checked.bind="info.cobrarManejoCuenta"
+                                 />
+                                 <label class="custom-control-label" for="cs1"
+                                    >Cobrar cuota por manejo de cuenta</label
+                                 >
+                              </div>
+                              <div
+                                 class="col-12 col-md-6 mb-2"
+                                 as-element="input-s-e"
+                                 prop-name="manejoCuenta"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="% por manejo de cuenta"
+                                 symbol="%"
+                                 is-append.bind="true"
+                                 is-read-only.bind="!info.cobrarManejoCuenta"
+                                 type="number"
+                              ></div>
+                              <div
+                                 class="custom-control custom-switch col-12 col-md-6 mb-2"
+                              >
+                                 <input
+                                    type="checkbox"
+                                    class="custom-control-input"
+                                    id="cs2"
+                                    checked.bind="info.cobrarAdministrativa"
+                                 />
+                                 <label class="custom-control-label" for="cs2"
+                                    >Cobrar cuota administrativa</label
+                                 >
+                              </div>
+                              <div
+                                 class="col-12 col-md-6"
+                                 as-element="input-s-e"
+                                 prop-name="administrativa"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="$ admistrativa"
+                                 is-read-only.bind="!info.cobrarAdministrativa"
+                                 symbol="$"
+                                 type="number"
+                              ></div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-12">
+                     <div class="card shadow">
+                        <div class="card-header py-3">
+                           <h6 class="m-0 font-weight-bold text-primary">
+                              Cuotas
+                           </h6>
+                        </div>
+                        <div class="card-body">
+                           <div class="row mb-3">
+                              <div
+                                 class="custom-control custom-switch col-12 col-sm-6 mb-2"
+                              >
+                                 <input
+                                    type="checkbox"
+                                    class="custom-control-input"
+                                    id="cs3"
+                                    checked.bind="info.cobrarNuevoIngreso"
+                                 />
+                                 <label class="custom-control-label" for="cs3"
+                                    >Cobrar nuevo ingreso</label
+                                 >
+                              </div>
+                              <div
+                                 class="col-12 col-sm-6 mb-2"
+                                 as-element="input-s-e"
+                                 prop-name="nuevoIngreso"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Nuevo ingreso"
+                                 is-read-only.bind="!info.cobrarNuevoIngreso"
+                                 symbol="$"
+                                 type="number"
+                              ></div>
+                              <div
+                                 class="col-12 col-sm-6 mb-2"
+                                 as-element="input-s-e"
+                                 prop-name="ordinaria"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Ordinaria"
+                                 symbol="$"
+                                 type="number"
+                              ></div>
+                              <div
+                                 class="col-12 col-sm-6 mb-2"
+                                 as-element="input-s-e"
+                                 prop-name="diaOrdinaria"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Día para cobro ordinaria"
+                                 symbol="#"
+                                 type="number"
+                              ></div>
+                              <div
+                                 class="custom-control custom-switch col-12 mb-2"
+                              >
+                                 <input
+                                    type="checkbox"
+                                    class="custom-control-input"
+                                    id="cs4"
+                                    checked.bind="info.aplicarDescuentoProntoPago"
+                                 />
+                                 <label class="custom-control-label" for="cs4"
+                                    >Aplicar descuento por pronto pago</label
+                                 >
+                              </div>
+                              <div
+                                 class="col-12 col-sm-6 mb-2"
+                                 as-element="input-s-e"
+                                 prop-name="descuentoProntoPago"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Descuento x pronto pago"
+                                 is-read-only.bind="!info.aplicarDescuentoProntoPago"
+                                 symbol="%"
+                                 is-append.bind="true"
+                                 type="number"
+                              ></div>
+                              <div
+                                 class="col-12 col-sm-6 mb-2"
+                                 as-element="input-s-e"
+                                 prop-name="diaProntoPago"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Días para pronto pago"
+                                 is-read-only.bind="!info.aplicarDescuentoProntoPago"
+                                 symbol="#"
+                                 type="number"
+                              ></div>
+                              <div
+                                 class="custom-control custom-switch col-12 mb-2"
+                              >
+                                 <input
+                                    type="checkbox"
+                                    class="custom-control-input"
+                                    id="cs5"
+                                    checked.bind="info.aplicarCuotaCastigo"
+                                 />
+                                 <label class="custom-control-label" for="cs5"
+                                    >Aplicar cuota castigo (atraso en
+                                    ordinaria)</label
+                                 >
+                              </div>
+                              <div
+                                 class="col-12 col-sm-6 mb-2"
+                                 as-element="input-s-e"
+                                 prop-name="castigo"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Castigo por atraso"
+                                 is-read-only.bind="!info.aplicarCuotaCastigo"
+                                 symbol="$"
+                                 type="number"
+                              ></div>
+                              <div
+                                 class="col-12 col-sm-6 mb-2"
+                                 as-element="input-s-e"
+                                 prop-name="diaCastigo"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Días para castigo"
+                                 is-read-only.bind="!info.aplicarCuotaCastigo"
+                                 symbol="#"
+                                 type="number"
+                              ></div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div
+               class="tab-pane fade"
+               id="pills-serie"
+               role="tabpanel"
+               aria-labelledby="pills-serie-tab"
+            >
+               <div class="row">
+                  <div class="col-sm-6">
+                     <div class="card shadow mb-3">
+                        <div class="card-header py-3">
+                           <h6 class="m-0 font-weight-bold text-primary">
+                              Facturas
+                           </h6>
+                        </div>
+                        <div class="card-body">
+                           <div class="row">
+                              <div
+                                 class="col-12 col-lg-4 mb-3"
+                                 as-element="input-e"
+                                 prop-name="serieCuota"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Cuota"
+                              ></div>
+                              <div
+                                 class="col-12 col-lg-4 mb-3"
+                                 as-element="input-e"
+                                 prop-name="serieViaje"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Viaje"
+                              ></div>
+                              <div
+                                 class="col-12 col-lg-4 mb-3"
+                                 as-element="input-e"
+                                 prop-name="serieViajeMigracion"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Viaje migracion"
+                              ></div>
+                              <div
+                                 class="col-12 col-lg-4 mb-3"
+                                 as-element="input-e"
+                                 prop-name="serieNormal"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Normal"
+                              ></div>
+                              <div
+                                 class="col-12 col-lg-4 mb-3"
+                                 as-element="input-e"
+                                 prop-name="serieNotaCredito"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Nota de Crédito"
+                              ></div>
+                              <div
+                                 class="col-12 col-lg-4 mb-3"
+                                 as-element="input-e"
+                                 prop-name="serieLiquidacion"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Liquidación"
+                              ></div>
+                              <div
+                                 class="form-group col-12 col-lg-4 mb-3"
+                                 as-element="select-cfdi"
+                                 title-select="CFDI"
+                                 selected.two-way="info.versionComprobante"
+                              ></div>
+                              <div
+                                 class="form-group col-12 col-lg-4 mb-3"
+                                 as-element="select-carta-porte"
+                                 title-select="Carta Porte"
+                                 selected.two-way="info.versionCartaPorte"
+                              ></div>
+                              <div class="col-12 col-lg-4 mb-3"></div>
+                              <div
+                                 class="col-12 col-sm-6 mb-2"
+                                 as-element="input-s-e"
+                                 prop-name="importe"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Importe"
+                                 symbol="#"
+                                 type="number"
+                              ></div>
+                              <div
+                                 class="col-12 col-sm-6 mb-2"
+                                 as-element="input-s-e"
+                                 prop-name="importeMXN"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Importe MXN"
+                                 symbol="#"
+                                 type="number"
+                              ></div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-sm-6">
+                     <div class="card shadow mb-3">
+                        <div class="card-header py-3">
+                           <h6 class="m-0 font-weight-bold text-primary">
+                              Cuotas
+                           </h6>
+                        </div>
+                        <div class="card-body">
+                           <div class="row">
+                              <div
+                                 class="col-12 col-lg-4 mb-3"
+                                 as-element="input-e"
+                                 prop-name="serieOrdinaria"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Ordinarias"
+                              ></div>
+                              <div
+                                 class="col-12 col-lg-4 mb-3"
+                                 as-element="input-e"
+                                 prop-name="serieCastigo"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Castigo"
+                              ></div>
+                              <div
+                                 class="col-12 col-lg-4"
+                                 as-element="input-e"
+                                 prop-name="serieExtraordinaria"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Extraordinaria"
+                              ></div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+
+                  <div class="col-sm-6">
+                     <div class="card shadow mb-3">
+                        <div class="card-header py-3">
+                           <h6 class="m-0 font-weight-bold text-primary">
+                              Pagos
+                           </h6>
+                        </div>
+                        <div class="card-body">
+                           <div class="row">
+                              <div
+                                 class="col-12 col-lg-4 mb-3"
+                                 as-element="input-e"
+                                 prop-name="seriePagoViaje"
+                                 model.bind="info"
+                                 model-error.bind="errors"
+                                 label="Pagos de viaje"
+                              ></div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</template>

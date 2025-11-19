@@ -1,0 +1,26 @@
+<template>
+   <ux-dialog>
+      <ux-dialog-header>
+         Activar camión
+      </ux-dialog-header>
+      <ux-dialog-body>
+         <form class="user">
+            <div class="form-group row">
+               <div class="col-lg-3 col-md-3" as-element="input-e" prop-name="numero" model.bind="info" model-error.bind="errors" label="N° económico"
+                  is-read-only.bind="true">
+               </div>
+               <div class="col-lg-3 col-md-3" as-element="input-e" prop-name="placas" model.bind="info" model-error.bind="errors" label="Placas"
+                  is-read-only.bind="true">
+               </div>
+               <div class="col-lg-3 col-md-3" as-element="input-e" prop-name="claveVehicular" model.bind="info" model-error.bind="errors"
+                  label="Clave vehicular" is-read-only.bind="true">
+               </div>
+            </div>
+         </form>
+      </ux-dialog-body>
+      <ux-dialog-footer>
+         <button class="btn" click.trigger="dc.cancel()">Cancelar</button>
+         <button class="btn btn-success" click.trigger="dc.ok()">Activar camión</button>
+      </ux-dialog-footer>
+   </ux-dialog>
+</template>

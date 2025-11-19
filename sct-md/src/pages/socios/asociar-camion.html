@@ -1,0 +1,28 @@
+<template>
+    <require from="pages/layout/awesome-list.html"></require>
+    <ux-dialog class="small">
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="col-xl-12 col-md-12 mb-6">
+                <div class="card shadow mb-6 limit-height-60">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            Concesiones sin asignar
+                        </h6>
+                    </div>
+                    <div class="card-body" as-element="awesome-list" items.bind="permisos" prop-text="numero"
+                        prop-selected="selected" on-selected.bind="onSelected">
+                    </div>
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn" click.trigger="dc.cancel()">${cancelLabel}
+            </button>
+            <button class="btn btn-success" disabled.bind="!selected"
+                click.trigger="dc.ok(selected)">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

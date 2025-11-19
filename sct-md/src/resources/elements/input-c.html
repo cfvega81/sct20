@@ -1,0 +1,8 @@
+<template>
+   <input type="numeric"
+      class="form-control form-control-sm ${modelError[propName] ? 'is-invalid' : ''} ${!model[propName] ? '' : 'not-empty' } text-right"
+      disabled.bind="isReadOnly" id="${propName}" maxlength.bind="maxLength" aria-describedby="${propName}"
+      keypress.capture="onKeyPress($event) & self" keyup.capture="onKeyUp($event) & self" tabindex.bind="tabIndex" />
+   <span class="form-label">${label}</span>
+   <div class="invalid-feedback">${modelError[propName]}</div>
+</template>

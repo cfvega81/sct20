@@ -1,0 +1,19 @@
+{
+  "ExtendedData": {
+    "inputs": [
+      "https://testing.solucionfactible.com/ws/services/Timbrado?wsdl"
+    ],
+    "collectionTypes": [
+      "System.Array",
+      "System.Collections.Generic.Dictionary`2"
+    ],
+    "namespaceMappings": [
+      "*, Timbrado"
+    ],
+    "references": [
+      "C:\\git\\SCT20\\SCT.Microservices\\SolucionFactible\\bin\\Debug\\netcoreapp3.1\\SCT.Common.dll"
+    ],
+    "targetFramework": "netcoreapp3.1",
+    "typeReuseMode": "All"
+  }
+}

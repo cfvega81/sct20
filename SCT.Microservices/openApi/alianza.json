@@ -1,0 +1,239 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Alianza API",
+    "description": "API use to consume preview alianza system.",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/v1/Cuotas/obtener-cuotas-pendientes-por-pagar": {
+      "get": {
+        "tags": [
+          "Cuotas"
+        ],
+        "summary": "Get all pending fees from Alianza's partners",
+        "description": "GET /obtener-cuotas-pendientes-por-pagar",
+        "responses": {
+          "200": {
+            "description": "Return the array of pending fees",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ObtenerPagoCuotasModel"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ObtenerPagoCuotasModel"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ObtenerPagoCuotasModel"
+                  }
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No fees pending"
+          },
+          "401": {
+            "description": "No has access",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Cuotas/reporte-cuotas-no-pagadas": {
+      "get": {
+        "tags": [
+          "Cuotas"
+        ],
+        "summary": "Get all pending fees to pay from Alianza's partners",
+        "description": "GET /reporte-cuotas-no-pagadas",
+        "responses": {
+          "200": {
+            "description": "Return the array of pending fees to pay",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReporteCuotaNoPagada"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReporteCuotaNoPagada"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReporteCuotaNoPagada"
+                  }
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No fees pending to pay"
+          },
+          "401": {
+            "description": "No has access",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ObtenerPagoCuotasModel": {
+        "type": "object",
+        "properties": {
+          "socioId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cuotaDetalleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "razonSocial": {
+            "type": "string",
+            "nullable": true
+          },
+          "concepto": {
+            "type": "string",
+            "nullable": true
+          },
+          "cantidad": {
+            "type": "number",
+            "format": "double"
+          },
+          "fechaCobro": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true
+          },
+          "instance": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": { }
+      },
+      "ReporteCuotaNoPagada": {
+        "type": "object",
+        "properties": {
+          "socio": {
+            "type": "string",
+            "nullable": true
+          },
+          "camion": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipoCuota": {
+            "type": "string",
+            "nullable": true
+          },
+          "anio": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mes": {
+            "type": "string",
+            "nullable": true
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "importe": {
+            "type": "number",
+            "format": "double"
+          },
+          "alianzaCuotaId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "alianzaSocioId": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

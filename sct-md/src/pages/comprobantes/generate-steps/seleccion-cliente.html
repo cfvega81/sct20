@@ -1,0 +1,16 @@
+<template>
+    <h1 class="text-center">Seleccione un cliente</h1>
+    <div class="card card-fit-size">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12 mb-3" as-element="buscar-cliente" id="cliente" selected.two-way="cliente">
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-right">
+            <button class="btn btn-circle btn-success" click.trigger="avanzar()">
+                <em class="fas fa-arrow-right"></em>
+            </button>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,52 @@
+<template>
+    <ux-dialog class="large">
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <form class="user">
+                <div class="row">
+                    <div class="col-12">
+                        <table class="table table-sm table-bordered table-hover" id="${tableId}">
+                            <caption style="display: none;"></caption>
+                            <colgroup>
+                                <col class="col-2">
+                                <col class="col-6">
+                                <col class="col-4">
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th>R.F.C.</th>
+                                    <th>Razón Social</th>
+                                    <th>Atención a</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td><input class="form-control" type="text" placeholder="Buscar por r.f.c." /></td>
+                                    <td><input class="form-control" type="text" placeholder="Buscar por razón social" />
+                                    </td>
+                                    <td><input class="form-control" type="text" placeholder="Buscar por atención a" />
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </form>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn" click.trigger="dc.cancel()">${cancelLabel}
+            </button>
+            <button class="btn btn-success" disabled.bind="selected == null"
+                click.trigger="dc.ok(selected)">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>

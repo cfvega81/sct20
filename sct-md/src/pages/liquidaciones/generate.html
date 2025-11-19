@@ -1,0 +1,40 @@
+<template>
+    <ux-dialog>
+        <ux-dialog-header>
+            ${title}
+        </ux-dialog-header>
+        <ux-dialog-body>
+            <div class="row">
+                <div class="col-12 mb-3" as-element="buscar-cliente" id="cliente" selected.two-way="model.cliente">
+                </div>
+                <div class="col-7 mb-3" as-element="buscar-socio" id="socio" selected.two-way="model.socio">
+                </div>
+                <div class="col-4 mb-3" as-element="input-e" prop-name="fechaPagoComprobante" model.bind="model"
+                    model-error.bind="errors" label="Comprobantes pagados a la fecha" type="date">
+                </div>
+                <div class="col-1 mb-3">
+                    <button class="btn btn-sm btn-icon btn-block btn-danger" title="Limpiar fecha"
+                        click.trigger="limpiarFecha()">
+                        <em class="fas fa-backspace"></em>
+                    </button>
+                </div>
+                <div class="col-6">
+                    <input type="text"
+                        class="form-control form-control-sm ${!model.folioComprobante ? '' : 'not-empty' }"
+                        maxlength="9999" aria-describedby="folioComprobante" value.bind="model.folioComprobante" />
+                    <span class="form-label">Folio de Factura</span>
+                </div>
+                <div class="col-6">
+                    <input type="text" class="form-control form-control-sm ${!model.folioPago ? '' : 'not-empty' }"
+                        maxlength="9999" aria-describedby="folioPago" value.bind="model.folioPago" />
+                    <span class="form-label">Folio de pago</span>
+                </div>
+            </div>
+        </ux-dialog-body>
+        <ux-dialog-footer>
+            <button class="btn" click.trigger="dc.cancel()">${cancelLabel}
+            </button>
+            <button class="btn btn-success" click.trigger="ok()">${okLabel}</button>
+        </ux-dialog-footer>
+    </ux-dialog>
+</template>
